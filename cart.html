@@ -13,17 +13,17 @@
     --bg:#f5f6f8;
     --card:#ffffff;
     --text:#171717;
-    --muted:#737373;
+    --muted:#747474;
     --border:#e5e5e5;
-    --shadow:0 8px 30px rgba(0,0,0,.06);
+    --shadow:0 5px 22px rgba(0,0,0,.07);
 }
 body.dark {
     --bg:#111214;
     --card:#1c1e22;
-    --text:#f5f5f5;
-    --muted:#aaa;
-    --border:#333;
-    --shadow:0 8px 30px rgba(0,0,0,.25);
+    --text:#f4f4f4;
+    --muted:#a4a4a4;
+    --border:#33363b;
+    --shadow:0 5px 22px rgba(0,0,0,.25);
 }
 * {
     margin:0;
@@ -31,17 +31,17 @@ body.dark {
     box-sizing:border-box;
 }
 body {
+    font-family:Arial,Helvetica,sans-serif;
     background:var(--bg);
     color:var(--text);
-    font-family:Arial,Helvetica,sans-serif;
-    transition:.3s;
+    transition:.25s;
 }
 a {
     text-decoration:none;
     color:inherit;
 }
-button {
-    font-family:inherit;
+button,select {
+    font:inherit;
     cursor:pointer;
 }
 header {
@@ -51,137 +51,185 @@ header {
     top:0;
     z-index:1000;
 }
-.header-inner {
-    max-width:1200px;
+.navbar {
+    max-width:1250px;
     margin:auto;
-    padding:15px 20px;
+    padding:13px 20px;
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    justify-content:space-between;
+    gap:20px;
 }
-.logo {
+.brand {
     display:flex;
     align-items:center;
     gap:10px;
-    font-size:22px;
+    font-size:21px;
     font-weight:900;
-    color:var(--red);
 }
-.logo img {
+.brand img {
     width:43px;
     height:43px;
     object-fit:contain;
+    border-radius:10px;
 }
-nav {
+.brand span {
+    color:var(--red);
+}
+.nav-links {
     display:flex;
     align-items:center;
-    gap:23px;
-}
-nav a {
+    gap:22px;
     font-size:14px;
     font-weight:600;
 }
-nav a:hover {
+.nav-links a:hover {
     color:var(--red);
 }
-.header-actions {
+.nav-actions {
     display:flex;
     align-items:center;
-    gap:13px;
+    gap:10px;
 }
 .icon-btn {
     background:var(--bg);
     border:1px solid var(--border);
     color:var(--text);
-    padding:9px 12px;
     border-radius:9px;
-    font-size:17px;
+    padding:9px 12px;
+    font-size:15px;
 }
 .cart-link {
     position:relative;
-    font-size:21px;
 }
 .cart-count {
-    position:absolute;
-    top:-10px;
-    right:-11px;
     background:var(--red);
     color:white;
-    border-radius:50%;
+    position:absolute;
+    top:-8px;
+    right:-8px;
     min-width:19px;
     height:19px;
+    border-radius:50%;
     font-size:11px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    display:grid;
+    place-items:center;
+    padding:2px;
 }
-.menu-btn {
+.hamburger {
     display:none;
 }
 .mobile-menu {
     display:none;
     background:var(--card);
-    padding:20px;
     border-top:1px solid var(--border);
+    padding:18px 22px;
+}
+.mobile-menu.open {
+    display:grid;
+    gap:17px;
 }
 .mobile-menu a {
-    display:block;
-    padding:12px 0;
-    border-bottom:1px solid var(--border);
+    font-size:14px;
     font-weight:600;
 }
+.mobile-menu a:hover {
+    color:var(--red);
+}
+.mobile-controls {
+    display:flex;
+    gap:10px;
+}
+.mobile-controls select {
+    padding:9px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    background:var(--bg);
+    color:var(--text);
+}
+/* HERO */
+.hero {
+    background:linear-gradient(120deg,#151515,#303030);
+    color:white;
+    padding:48px 20px;
+    text-align:center;
+}
+.hero h1 {
+    font-size:clamp(29px,5vw,40px);
+    margin-bottom:12px;
+}
+.hero h1 span {
+    color:#ff4857;
+}
+.hero p {
+    color:#ccc;
+    font-size:14px;
+    line-height:1.8;
+}
+/* MAIN */
 .container {
-    max-width:1150px;
+    max-width:1200px;
     margin:auto;
-    padding:35px 20px 70px;
+    padding:45px 20px 70px;
 }
 .breadcrumb {
-    color:var(--muted);
     font-size:13px;
-    margin-bottom:22px;
+    color:var(--muted);
+    margin-bottom:28px;
 }
 .breadcrumb a {
     color:var(--red);
 }
-.page-heading {
-    margin-bottom:30px;
-}
-.page-heading h1 {
-    font-size:32px;
-    margin-bottom:10px;
-}
-.page-heading p {
-    color:var(--muted);
-    font-size:14px;
-    line-height:1.7;
+.breadcrumb span {
+    margin:0 8px;
 }
 .cart-layout {
     display:grid;
-    grid-template-columns:1fr 340px;
+    grid-template-columns:1.65fr .85fr;
     gap:25px;
     align-items:start;
 }
-.cart-items {
-    display:flex;
-    flex-direction:column;
-    gap:15px;
-}
-.cart-item {
-    display:grid;
-    grid-template-columns:125px 1fr auto;
-    gap:18px;
-    align-items:center;
+.cart-panel,
+.summary-panel {
     background:var(--card);
     border:1px solid var(--border);
     border-radius:14px;
-    padding:17px;
     box-shadow:var(--shadow);
 }
+.panel-heading {
+    padding:22px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+.panel-heading h2 {
+    font-size:19px;
+}
+.panel-heading span {
+    color:var(--muted);
+    font-size:12px;
+}
+/* CART ITEMS */
+.cart-items {
+    padding:5px 22px;
+}
+.cart-item {
+    display:grid;
+    grid-template-columns:115px 1fr auto;
+    gap:18px;
+    align-items:center;
+    padding:21px 0;
+    border-bottom:1px solid var(--border);
+}
+.cart-item:last-child {
+    border-bottom:none;
+}
 .item-image {
-    width:125px;
     height:115px;
-    background:#ededed;
-    border-radius:10px;
+    background:#e9e9e9;
+    border-radius:9px;
     overflow:hidden;
     display:flex;
     align-items:center;
@@ -193,52 +241,83 @@ nav a:hover {
     object-fit:contain;
 }
 .item-info h3 {
-    font-size:17px;
+    font-size:16px;
     margin-bottom:8px;
 }
-.item-info p {
+.item-id {
+    color:var(--red);
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+.item-level {
     color:var(--muted);
-    font-size:13px;
-    margin:5px 0;
+    font-size:12px;
+    margin-bottom:10px;
 }
 .item-price {
-    color:var(--red);
-    font-size:20px;
-    font-weight:900;
-    margin-top:10px;
+    font-size:15px;
+    font-weight:bold;
+}
+.item-actions {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:13px;
+    flex-wrap:wrap;
+}
+.quantity-control {
+    display:flex;
+    align-items:center;
+    border:1px solid var(--border);
+    border-radius:7px;
+    overflow:hidden;
+}
+.quantity-control button {
+    background:var(--bg);
+    color:var(--text);
+    border:none;
+    width:30px;
+    height:29px;
+    font-size:16px;
+}
+.quantity-control span {
+    min-width:33px;
+    text-align:center;
+    font-size:12px;
+    font-weight:bold;
 }
 .remove-btn {
+    border:none;
     background:transparent;
-    border:1px solid #e5a0a0;
-    color:#d32636;
-    border-radius:8px;
-    padding:9px 12px;
+    color:var(--red);
     font-size:12px;
-    font-weight:700;
+    font-weight:bold;
+    padding:7px;
 }
-.remove-btn:hover {
-    background:#ffe5e5;
+.item-total {
+    text-align:right;
+    font-size:16px;
+    font-weight:bold;
+    white-space:nowrap;
 }
-.summary {
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:14px;
+/* SUMMARY */
+.summary-panel {
     padding:23px;
-    box-shadow:var(--shadow);
     position:sticky;
-    top:100px;
+    top:95px;
 }
-.summary h2 {
-    font-size:20px;
-    margin-bottom:20px;
+.summary-panel h2 {
+    font-size:19px;
+    margin-bottom:22px;
 }
 .summary-row {
     display:flex;
     justify-content:space-between;
-    gap:10px;
+    gap:12px;
     padding:12px 0;
+    font-size:13px;
     border-bottom:1px solid var(--border);
-    font-size:14px;
 }
 .summary-row span:first-child {
     color:var(--muted);
@@ -247,222 +326,237 @@ nav a:hover {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:20px 0;
-    font-weight:900;
-    font-size:17px;
+    gap:12px;
+    padding:19px 0;
+    font-weight:bold;
+    font-size:15px;
 }
 .summary-total strong {
     color:var(--red);
     font-size:25px;
 }
-.checkout-btn {
-    display:block;
+.summary-note {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+    margin-bottom:17px;
+}
+.checkout-btn,
+.continue-btn {
+    display:flex;
+    justify-content:center;
+    align-items:center;
     width:100%;
-    padding:16px;
+    padding:14px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:bold;
+    text-align:center;
     border:none;
-    border-radius:9px;
+}
+.checkout-btn {
     background:var(--red);
     color:white;
-    font-size:14px;
-    font-weight:900;
-    text-align:center;
-    transition:.2s;
 }
 .checkout-btn:hover {
     background:var(--red-dark);
-    transform:translateY(-2px);
 }
 .continue-btn {
-    display:block;
-    text-align:center;
-    padding:14px;
-    margin-top:12px;
+    background:var(--bg);
+    color:var(--text);
     border:1px solid var(--border);
-    border-radius:9px;
-    font-size:13px;
-    font-weight:700;
+    margin-top:11px;
 }
 .continue-btn:hover {
     border-color:var(--red);
     color:var(--red);
 }
+/* EMPTY CART */
 .empty-cart {
+    display:none;
+    text-align:center;
     background:var(--card);
     border:1px solid var(--border);
-    border-radius:15px;
-    padding:65px 20px;
-    text-align:center;
+    border-radius:14px;
+    padding:60px 20px;
     box-shadow:var(--shadow);
 }
 .empty-icon {
     font-size:55px;
-    margin-bottom:18px;
+    margin-bottom:17px;
 }
 .empty-cart h2 {
-    font-size:24px;
-    margin-bottom:12px;
+    font-size:23px;
+    margin-bottom:10px;
 }
 .empty-cart p {
     color:var(--muted);
-    font-size:14px;
-    margin-bottom:25px;
-    line-height:1.7;
+    font-size:13px;
+    line-height:1.8;
+    margin-bottom:23px;
 }
 .shop-btn {
     display:inline-block;
-    padding:14px 25px;
     background:var(--red);
     color:white;
-    border-radius:9px;
-    font-weight:800;
+    padding:13px 22px;
+    border-radius:8px;
     font-size:13px;
+    font-weight:bold;
 }
-.notice {
-    margin-top:20px;
-    padding:15px;
-    border-radius:9px;
-    background:var(--bg);
+/* TRUST */
+.trust-note {
+    margin-top:25px;
+    background:var(--card);
     border:1px solid var(--border);
+    border-radius:11px;
+    padding:19px;
+    display:flex;
+    gap:13px;
+    align-items:flex-start;
+}
+.trust-note strong {
+    display:block;
+    font-size:13px;
+    margin-bottom:6px;
+}
+.trust-note p {
     color:var(--muted);
     font-size:12px;
-    line-height:1.8;
+    line-height:1.7;
 }
-.notice strong {
-    color:var(--text);
-}
-.toast {
-    position:fixed;
-    bottom:25px;
-    right:20px;
-    background:#159447;
-    color:white;
-    padding:15px 22px;
-    border-radius:9px;
-    box-shadow:var(--shadow);
-    z-index:3000;
-    display:none;
-    font-size:14px;
-}
+/* FOOTER */
 footer {
-    background:#101010;
+    background:#111;
     color:white;
     padding:45px 20px 20px;
 }
-.footer-inner {
-    max-width:1150px;
+.footer-content {
+    max-width:1200px;
     margin:auto;
     display:grid;
-    grid-template-columns:2fr 1fr 1fr 1fr;
-    gap:30px;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:35px;
 }
-footer h3 {
-    color:white;
-    margin-bottom:17px;
+.footer-content h3 {
+    font-size:17px;
+    margin-bottom:15px;
 }
-footer p,
-footer a {
-    color:#aaa;
+.footer-content p,
+.footer-content a {
+    color:#bdbdbd;
     font-size:13px;
     line-height:2;
 }
-footer a:hover {
-    color:white;
+.footer-content a:hover {
+    color:#ff5360;
+}
+.footer-links {
+    display:grid;
+    gap:5px;
 }
 .footer-bottom {
-    max-width:1150px;
+    max-width:1200px;
     margin:30px auto 0;
-    padding-top:20px;
+    padding-top:18px;
     border-top:1px solid #333;
     text-align:center;
-    color:#999;
-    font-size:12px;
+    color:#aaa;
+    font-size:11px;
+    line-height:2;
 }
+.footer-bottom strong {
+    color:white;
+}
+/* RESPONSIVE */
 @media(max-width:900px) {
-    nav {
-        display:none;
-    }
-    .menu-btn {
-        display:block;
-    }
     .cart-layout {
         grid-template-columns:1fr;
     }
-    .summary {
+    .summary-panel {
         position:static;
     }
 }
-@media(max-width:600px) {
-    .header-inner {
-        padding:12px;
+@media(max-width:700px) {
+    .nav-links {
+        display:none;
     }
-    .logo {
+    .hamburger {
+        display:block;
+    }
+    .navbar {
+        padding:11px 15px;
+    }
+    .brand {
         font-size:18px;
     }
-    .logo img {
-        width:35px;
-        height:35px;
+    .brand img {
+        width:37px;
+        height:37px;
     }
-    .header-actions {
+    .nav-actions {
         gap:7px;
     }
     .icon-btn {
-        padding:8px;
+        padding:8px 10px;
     }
     .container {
-        padding:25px 12px 50px;
-    }
-    .page-heading h1 {
-        font-size:26px;
+        padding:30px 14px 50px;
     }
     .cart-item {
-        grid-template-columns:90px 1fr;
+        grid-template-columns:85px 1fr;
         gap:12px;
-        padding:12px;
     }
     .item-image {
-        width:90px;
-        height:100px;
+        height:90px;
+    }
+    .item-total {
+        grid-column:2;
+        text-align:left;
+    }
+    .footer-content {
+        grid-template-columns:1fr 1fr;
+    }
+    .footer-content > div:first-child {
+        grid-column:1/-1;
+    }
+}
+@media(max-width:430px) {
+    .cart-items {
+        padding:5px 13px;
+    }
+    .cart-item {
+        gap:10px;
     }
     .item-info h3 {
         font-size:14px;
     }
-    .item-price {
-        font-size:18px;
-    }
-    .remove-btn {
-        grid-column:2;
-        justify-self:start;
-    }
-    .footer-inner {
-        grid-template-columns:1fr 1fr;
-    }
-}
-@media(max-width:380px) {
-    .footer-inner {
+    .footer-content {
         grid-template-columns:1fr;
+    }
+    .footer-content > div:first-child {
+        grid-column:auto;
     }
 }
 </style>
 </head>
 <body>
 <header>
-    <div class="header-inner">
-        <a href="index.html" class="logo">
-            <img id="headerLogo" src="" alt="Foster Gaming Logo">
-            FOSTER GAMING
+    <div class="navbar">
+        <a href="index.html" class="brand">
+            <img src="D5F4AEFF-E655-4BDB-A114-BF5AAE8E7A1D.png" alt="Foster Gaming Logo">
+            <div>FOSTER <span>GAMING</span></div>
         </a>
-        <nav>
-            <a href="index.html" data-i18n="home">Home</a>
-            <a href="accounts.html" data-i18n="accounts">Accounts</a>
-            <a href="blog.html" data-i18n="blog">Blog</a>
-            <a href="about.html" data-i18n="about">About</a>
-            <a href="reviews.html" data-i18n="reviews">Reviews</a>
-            <a href="contact.html" data-i18n="contact">Contact</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="accounts.html">Available Accounts</a>
+            <a href="blog.html">Blog</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="reviews.html">Reviews</a>
         </nav>
-        <div class="header-actions">
-            <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">◐</button>
-            <select id="languageSelect" class="icon-btn"
-                    onchange="changeLanguage()" aria-label="Language">
+        <div class="nav-actions">
+            <select id="languageSelect" class="icon-btn" aria-label="Select language">
                 <option value="en">EN</option>
                 <option value="es">ES</option>
                 <option value="fr">FR</option>
@@ -472,532 +566,429 @@ footer a:hover {
                 <option value="it">IT</option>
                 <option value="zh">中文</option>
             </select>
-            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+            <a href="cart.html" class="icon-btn cart-link" aria-label="Shopping cart">
                 🛒
                 <span class="cart-count" id="cartCount">0</span>
             </a>
-            <button class="icon-btn menu-btn" onclick="toggleMenu()"
-                    aria-label="Open navigation">☰</button>
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu">☰</button>
         </div>
     </div>
     <div class="mobile-menu" id="mobileMenu">
         <a href="index.html">Home</a>
         <a href="accounts.html">Available Accounts</a>
         <a href="blog.html">Blog</a>
-        <a href="about.html">About Us</a>
-        <a href="reviews.html">Customer Reviews</a>
-        <a href="contact.html">Contact Us</a>
-        <a href="cart.html">Shopping Cart</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="reviews.html">Reviews</a>
+        <div class="mobile-controls">
+            <select id="mobileLanguageSelect" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="pt">Portuguese</option>
+                <option value="ar">Arabic</option>
+                <option value="it">Italian</option>
+                <option value="zh">Chinese</option>
+            </select>
+        </div>
     </div>
 </header>
+<section class="hero">
+    <h1>Your Shopping <span>Cart</span></h1>
+    <p>Review your selected Pokémon GO accounts before proceeding to checkout.</p>
+</section>
 <main class="container">
     <div class="breadcrumb">
-        <a href="index.html" data-i18n="home">Home</a> /
-        <span data-i18n="cart">Shopping Cart</span>
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="accounts.html">Accounts</a>
+        <span>›</span>
+        Shopping Cart
     </div>
-    <div class="page-heading">
-        <h1 data-i18n="cart">Shopping Cart</h1>
-        <p data-i18n="intro">
-            Review your selected Pokémon GO accounts before proceeding to checkout.
+    <!-- CART CONTENT -->
+    <div class="cart-layout" id="cartLayout">
+        <section class="cart-panel">
+            <div class="panel-heading">
+                <h2>Selected Accounts</h2>
+                <span id="itemCount">0 items</span>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+        </section>
+        <aside class="summary-panel">
+            <h2>Order Summary</h2>
+            <div class="summary-row">
+                <span>Accounts</span>
+                <strong id="summaryItems">0</strong>
+            </div>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="subtotal">$0.00</strong>
+            </div>
+            <div class="summary-row">
+                <span>Delivery Fee</span>
+                <strong>To be confirmed</strong>
+            </div>
+            <div class="summary-total">
+                <span>Estimated Total</span>
+                <strong id="total">$0.00</strong>
+            </div>
+            <p class="summary-note">
+                All prices are displayed in USD. Any additional charges,
+                if applicable, will be clarified before payment.
+            </p>
+            <a href="checkout.html" class="checkout-btn" id="checkoutBtn">
+                PROCEED TO CHECKOUT →
+            </a>
+            <a href="accounts.html" class="continue-btn">
+                ← Continue Shopping
+            </a>
+        </aside>
+    </div>
+    <!-- EMPTY CART -->
+    <section class="empty-cart" id="emptyCart">
+        <div class="empty-icon">🛒</div>
+        <h2>Your Cart Is Empty</h2>
+        <p>
+            You haven't added any Pokémon GO accounts yet.
+            Explore our available accounts and choose the ones you want.
         </p>
-    </div>
-    <div id="cartContent"></div>
-</main>
-<div class="toast" id="toast"></div>
-<footer>
-    <div class="footer-inner">
+        <a href="accounts.html" class="shop-btn">
+            Browse Available Accounts
+        </a>
+    </section>
+    <div class="trust-note">
+        <div>🔒</div>
         <div>
-            <h3>FOSTER GAMING</h3>
-            <p>Premium, top-level and stacked Pokémon GO accounts. Explore our collection and find your next account.</p>
+            <strong>Order Review and Customer Protection</strong>
+            <p>
+                Orders are subject to manual payment review.
+                Account credentials are provided after payment approval.
+                Please verify the account details before completing your order.
+            </p>
+        </div>
+    </div>
+</main>
+<footer>
+    <div class="footer-content">
+        <div>
+            <h3>Foster Gaming</h3>
+            <p>
+                Your destination for Pokémon GO account purchases and swaps.
+                Explore our account listings and contact us for assistance.
+            </p>
         </div>
         <div>
             <h3>Quick Links</h3>
-            <p><a href="index.html">Home</a></p>
-            <p><a href="accounts.html">Available Accounts</a></p>
-            <p><a href="blog.html">Blog</a></p>
-            <p><a href="about.html">About Us</a></p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="accounts.html">Available Accounts</a>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="blog.html">Blog</a>
+                <a href="about.html">About Us</a>
+                <a href="reviews.html">Reviews</a>
+            </div>
         </div>
         <div>
-            <h3>Customer Service</h3>
-            <p><a href="contact.html">Contact</a></p>
-            <p><a href="reviews.html">Reviews</a></p>
-            <p><a href="cart.html">Shopping Cart</a></p>
-        </div>
-        <div>
-            <h3>Connect With Us</h3>
-            <p><a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener">TikTok</a></p>
-            <p><a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener">TikTok 2</a></p>
-            <p><a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener">Snapchat</a></p>
-            <p><a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener">Discord</a></p>
-            <p><a href="mailto:harishwilliams010@gmail.com">Email Us</a></p>
+            <h3>Contact</h3>
+            <div class="footer-links">
+                <a href="mailto:harishwilliams010@gmail.com">Email Us</a>
+                <a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener">TikTok</a>
+                <a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener">TikTok 2</a>
+                <a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener">Snapchat</a>
+                <a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener">Discord</a>
+            </div>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>© <span id="year"></span> Foster Gaming. All rights reserved.</p>
-        <p>Developed by BITBRIDGE TECHNOLOGIES INC</p>
+        © <span id="year"></span> Foster Gaming. All rights reserved.<br>
+        <strong>Developed by BITBRIDGE TECHNOLOGIES INC</strong>
     </div>
 </footer>
 <script>
-/* ==========================================
-   BRAND LOGO
-   Replace this placeholder with your
-   actual RAW GitHub logo URL.
-========================================== */
-const BRAND_LOGO_URL = "REPLACE_WITH_YOUR_RAW_GITHUB_LOGO_URL";
-/* ==========================================
-   TRANSLATIONS
-========================================== */
-const translations = {
-en:{
-home:"Home",
-accounts:"Accounts",
-blog:"Blog",
-about:"About",
-reviews:"Reviews",
-contact:"Contact",
-cart:"Shopping Cart",
-intro:"Review your selected Pokémon GO accounts before proceeding to checkout.",
-empty:"Your cart is empty",
-emptyText:"You haven't added any Pokémon GO accounts to your cart yet.",
-shop:"Browse Available Accounts",
-remove:"Remove",
-level:"Level",
-accountId:"Account ID",
-orderSummary:"Order Summary",
-items:"Selected Accounts",
-subtotal:"Subtotal",
-total:"Total",
-checkout:"PROCEED TO CHECKOUT",
-continue:"Continue Shopping",
-notice:"Your order will be reviewed before payment confirmation and account delivery.",
-removed:"Account removed from cart.",
-currency:"USD"
-},
-es:{
-home:"Inicio",
-accounts:"Cuentas",
-blog:"Blog",
-about:"Nosotros",
-reviews:"Reseñas",
-contact:"Contacto",
-cart:"Carrito de compras",
-intro:"Revisa las cuentas seleccionadas antes de continuar.",
-empty:"Tu carrito está vacío",
-emptyText:"Todavía no has añadido ninguna cuenta.",
-shop:"Ver cuentas disponibles",
-remove:"Eliminar",
-level:"Nivel",
-accountId:"ID de cuenta",
-orderSummary:"Resumen del pedido",
-items:"Cuentas seleccionadas",
-subtotal:"Subtotal",
-total:"Total",
-checkout:"CONTINUAR AL PAGO",
-continue:"Seguir comprando",
-notice:"Tu pedido será revisado antes de confirmar el pago y entregar la cuenta.",
-removed:"Cuenta eliminada del carrito.",
-currency:"USD"
-},
-fr:{
-home:"Accueil",
-accounts:"Comptes",
-blog:"Blog",
-about:"À propos",
-reviews:"Avis",
-contact:"Contact",
-cart:"Panier",
-intro:"Vérifiez les comptes sélectionnés avant de continuer.",
-empty:"Votre panier est vide",
-emptyText:"Vous n'avez pas encore ajouté de compte.",
-shop:"Voir les comptes disponibles",
-remove:"Supprimer",
-level:"Niveau",
-accountId:"Identifiant",
-orderSummary:"Résumé de la commande",
-items:"Comptes sélectionnés",
-subtotal:"Sous-total",
-total:"Total",
-checkout:"PASSER À LA COMMANDE",
-continue:"Continuer les achats",
-notice:"Votre commande sera vérifiée avant la confirmation du paiement et la livraison du compte.",
-removed:"Compte supprimé du panier.",
-currency:"USD"
-},
-de:{
-home:"Startseite",
-accounts:"Konten",
-blog:"Blog",
-about:"Über uns",
-reviews:"Bewertungen",
-contact:"Kontakt",
-cart:"Warenkorb",
-intro:"Überprüfe deine ausgewählten Konten vor dem Bezahlen.",
-empty:"Dein Warenkorb ist leer",
-emptyText:"Du hast noch keine Konten hinzugefügt.",
-shop:"Verfügbare Konten ansehen",
-remove:"Entfernen",
-level:"Stufe",
-accountId:"Konto-ID",
-orderSummary:"Bestellübersicht",
-items:"Ausgewählte Konten",
-subtotal:"Zwischensumme",
-total:"Gesamt",
-checkout:"WEITER ZUM CHECKOUT",
-continue:"Weiter einkaufen",
-notice:"Deine Bestellung wird vor Zahlungsbestätigung und Kontolieferung überprüft.",
-removed:"Konto aus dem Warenkorb entfernt.",
-currency:"USD"
-},
-pt:{
-home:"Início",
-accounts:"Contas",
-blog:"Blog",
-about:"Sobre",
-reviews:"Avaliações",
-contact:"Contato",
-cart:"Carrinho",
-intro:"Revise as contas selecionadas antes de continuar.",
-empty:"Seu carrinho está vazio",
-emptyText:"Você ainda não adicionou nenhuma conta.",
-shop:"Ver contas disponíveis",
-remove:"Remover",
-level:"Nível",
-accountId:"ID da conta",
-orderSummary:"Resumo do pedido",
-items:"Contas selecionadas",
-subtotal:"Subtotal",
-total:"Total",
-checkout:"CONTINUAR PARA PAGAMENTO",
-continue:"Continuar comprando",
-notice:"Seu pedido será analisado antes da confirmação do pagamento e entrega da conta.",
-removed:"Conta removida do carrinho.",
-currency:"USD"
-},
-ar:{
-home:"الرئيسية",
-accounts:"الحسابات",
-blog:"المدونة",
-about:"من نحن",
-reviews:"التقييمات",
-contact:"اتصل بنا",
-cart:"سلة التسوق",
-intro:"راجع الحسابات التي اخترتها قبل إتمام الطلب.",
-empty:"سلة التسوق فارغة",
-emptyText:"لم تقم بإضافة أي حساب حتى الآن.",
-shop:"تصفح الحسابات المتاحة",
-remove:"إزالة",
-level:"المستوى",
-accountId:"رقم الحساب",
-orderSummary:"ملخص الطلب",
-items:"الحسابات المحددة",
-subtotal:"المجموع الفرعي",
-total:"الإجمالي",
-checkout:"متابعة إلى الدفع",
-continue:"مواصلة التسوق",
-notice:"ستتم مراجعة طلبك قبل تأكيد الدفع وتسليم الحساب.",
-removed:"تمت إزالة الحساب من السلة.",
-currency:"USD"
-},
-it:{
-home:"Home",
-accounts:"Account",
-blog:"Blog",
-about:"Chi siamo",
-reviews:"Recensioni",
-contact:"Contatti",
-cart:"Carrello",
-intro:"Controlla gli account selezionati prima di procedere.",
-empty:"Il carrello è vuoto",
-emptyText:"Non hai ancora aggiunto account.",
-shop:"Visualizza account disponibili",
-remove:"Rimuovi",
-level:"Livello",
-accountId:"ID account",
-orderSummary:"Riepilogo ordine",
-items:"Account selezionati",
-subtotal:"Subtotale",
-total:"Totale",
-checkout:"PROCEDI AL PAGAMENTO",
-continue:"Continua gli acquisti",
-notice:"L'ordine sarà verificato prima della conferma del pagamento e della consegna.",
-removed:"Account rimosso dal carrello.",
-currency:"USD"
-},
-zh:{
-home:"首页",
-accounts:"账号",
-blog:"博客",
-about:"关于我们",
-reviews:"评价",
-contact:"联系我们",
-cart:"购物车",
-intro:"请在结账前检查已选择的账号。",
-empty:"购物车为空",
-emptyText:"您还没有添加任何账号。",
-shop:"浏览可用账号",
-remove:"移除",
-level:"等级",
-accountId:"账号编号",
-orderSummary:"订单摘要",
-items:"已选账号",
-subtotal:"小计",
-total:"总计",
-checkout:"前往结账",
-continue:"继续购物",
-notice:"订单将在确认付款和交付账号之前进行审核。",
-removed:"账号已从购物车移除。",
-currency:"USD"
-}
-};
-/* ==========================================
-   LANGUAGE SYSTEM
-========================================== */
-let currentLanguage =
-    localStorage.getItem("foster_language") || "en";
-function changeLanguage(){
-    currentLanguage =
-        document.getElementById("languageSelect").value;
-    localStorage.setItem(
-        "foster_language",
-        currentLanguage
-    );
-    applyLanguage();
-    renderCart();
-}
-function applyLanguage(){
-    const lang =
-        translations[currentLanguage] || translations.en;
-    document.documentElement.lang = currentLanguage;
-    document.documentElement.dir =
-        currentLanguage === "ar" ? "rtl" : "ltr";
-    document.getElementById("languageSelect").value =
-        currentLanguage;
-    document.querySelectorAll("[data-i18n]").forEach(element=>{
-        const key = element.dataset.i18n;
-        if(lang[key]){
-            element.textContent = lang[key];
-        }
-    });
-}
-/* ==========================================
-   THEME SYSTEM
-========================================== */
-function toggleTheme(){
-    const dark =
-        document.body.classList.toggle("dark");
-    localStorage.setItem(
-        "foster_theme",
-        dark ? "dark" : "light"
-    );
-}
-if(localStorage.getItem("foster_theme")==="dark"){
-    document.body.classList.add("dark");
-}
-/* ==========================================
-   MOBILE MENU
-========================================== */
-function toggleMenu(){
-    const menu =
-        document.getElementById("mobileMenu");
-    menu.style.display =
-        menu.style.display === "block"
-        ? "none"
-        : "block";
-}
-/* ==========================================
+/* =====================================================
    CART STORAGE
-   Uses the shared foster_cart key.
-========================================== */
-function getCart(){
-    try{
+   Shared localStorage key: foster_cart
+===================================================== */
+function getCart() {
+    try {
         const cart = JSON.parse(
-            localStorage.getItem("foster_cart")
+            localStorage.getItem("foster_cart") || "[]"
         );
         return Array.isArray(cart) ? cart : [];
-    }catch(error){
+    } catch(error) {
         return [];
     }
 }
-function saveCart(cart){
+function saveCart(cart) {
     localStorage.setItem(
         "foster_cart",
         JSON.stringify(cart)
     );
     updateCartCount();
 }
-function updateCartCount(){
+/* =====================================================
+   CURRENCY FORMATTING
+===================================================== */
+function formatUSD(amount) {
+    return new Intl.NumberFormat("en-US",{
+        style:"currency",
+        currency:"USD"
+    }).format(amount);
+}
+/* =====================================================
+   CART COUNT
+===================================================== */
+function updateCartCount() {
     const cart = getCart();
-    const count = cart.reduce((sum,item)=>{
-        return sum + (Number(item.quantity) || 1);
-    },0);
+    const count = cart.reduce(
+        (total,item) =>
+            total + Math.max(1,Number(item.quantity) || 1),
+        0
+    );
     document.getElementById("cartCount").textContent = count;
 }
-/* ==========================================
-   PRICE FORMATTING
-========================================== */
-function formatPrice(amount){
-    return "$" + Number(amount).toFixed(2);
-}
-/* ==========================================
-   CART DISPLAY
-========================================== */
-function renderCart(){
+/* =====================================================
+   RENDER CART ITEMS
+===================================================== */
+function renderCart() {
     const cart = getCart();
-    const content =
-        document.getElementById("cartContent");
-    const t =
-        translations[currentLanguage] || translations.en;
-    if(cart.length===0){
-        content.innerHTML=`
-            <div class="empty-cart">
-                <div class="empty-icon">🛒</div>
-                <h2>${t.empty}</h2>
-                <p>${t.emptyText}</p>
-                <a href="accounts.html" class="shop-btn">
-                    ${t.shop}
-                </a>
-            </div>
-        `;
+    const cartLayout = document.getElementById("cartLayout");
+    const emptyCart = document.getElementById("emptyCart");
+    const cartItems = document.getElementById("cartItems");
+    if (cart.length === 0) {
+        cartLayout.style.display = "none";
+        emptyCart.style.display = "block";
+        document.getElementById("itemCount").textContent = "0 items";
+        document.getElementById("summaryItems").textContent = "0";
+        document.getElementById("subtotal").textContent = "$0.00";
+        document.getElementById("total").textContent = "$0.00";
         updateCartCount();
         return;
     }
+    cartLayout.style.display = "grid";
+    emptyCart.style.display = "none";
+    cartItems.innerHTML = "";
     let subtotal = 0;
-    let itemHTML = "";
-    cart.forEach((item,index)=>{
-        const price = Number(item.price) || 0;
+    let totalQuantity = 0;
+    cart.forEach((item,index) => {
         const quantity = Math.max(
             1,
             Number(item.quantity) || 1
         );
-        subtotal += price * quantity;
-        const image = item.image || "";
-        const safeId = String(item.id || "");
-        const safeTitle =
-            String(item.title || "Pokémon GO Account");
-        itemHTML += `
-            <div class="cart-item">
-                <div class="item-image">
-                    <img
-                        src="${escapeHTML(image)}"
-                        alt="${escapeHTML(safeTitle)}"
-                        onerror="this.style.display='none'"
-                    >
-                </div>
-                <div class="item-info">
-                    <h3>${escapeHTML(safeTitle)}</h3>
-                    <p>
-                        ${t.accountId}: <strong>${escapeHTML(safeId)}</strong>
-                    </p>
-                    <p>
-                        ${t.level}: <strong>${Number(item.level) || "—"}</strong>
-                    </p>
-                    <div class="item-price">
-                        ${formatPrice(price)}
-                    </div>
-                </div>
-                <button
-                    class="remove-btn"
-                    onclick="removeItem('${escapeHTML(safeId)}')"
-                >
-                    ✕ ${t.remove}
-                </button>
-            </div>
-        `;
+        const price = Number(item.price) || 0;
+        const itemTotal = price * quantity;
+        subtotal += itemTotal;
+        totalQuantity += quantity;
+        const article = document.createElement("article");
+        article.className = "cart-item";
+        const imageContainer = document.createElement("div");
+        imageContainer.className = "item-image";
+        const image = document.createElement("img");
+        image.src = item.image || "";
+        image.alt = item.title || item.id || "Account image";
+        image.loading = "lazy";
+        image.onerror = function() {
+            this.style.opacity = ".2";
+        };
+        imageContainer.appendChild(image);
+        const info = document.createElement("div");
+        info.className = "item-info";
+        const title = document.createElement("h3");
+        title.textContent =
+            item.title || `Pokémon GO Level ${item.level} Account`;
+        const id = document.createElement("div");
+        id.className = "item-id";
+        id.textContent = item.id || "Account";
+        const level = document.createElement("div");
+        level.className = "item-level";
+        level.textContent = `Pokémon GO Level ${item.level}`;
+        const priceElement = document.createElement("div");
+        priceElement.className = "item-price";
+        priceElement.textContent = formatUSD(price);
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+        const quantityControl = document.createElement("div");
+        quantityControl.className = "quantity-control";
+        const decrease = document.createElement("button");
+        decrease.type = "button";
+        decrease.textContent = "−";
+        decrease.setAttribute("aria-label","Decrease quantity");
+        decrease.addEventListener("click",() => {
+            changeQuantity(index,-1);
+        });
+        const quantityText = document.createElement("span");
+        quantityText.textContent = quantity;
+        const increase = document.createElement("button");
+        increase.type = "button";
+        increase.textContent = "+";
+        increase.setAttribute("aria-label","Increase quantity");
+        increase.addEventListener("click",() => {
+            changeQuantity(index,1);
+        });
+        quantityControl.append(
+            decrease,
+            quantityText,
+            increase
+        );
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove-btn";
+        remove.textContent = "Remove";
+        remove.addEventListener("click",() => {
+            removeItem(index);
+        });
+        actions.append(
+            quantityControl,
+            remove
+        );
+        info.append(
+            title,
+            id,
+            level,
+            priceElement,
+            actions
+        );
+        const itemTotalElement = document.createElement("div");
+        itemTotalElement.className = "item-total";
+        itemTotalElement.textContent = formatUSD(itemTotal);
+        article.append(
+            imageContainer,
+            info,
+            itemTotalElement
+        );
+        cartItems.appendChild(article);
     });
-    content.innerHTML=`
-        <div class="cart-layout">
-            <div class="cart-items">
-                ${itemHTML}
-            </div>
-            <aside class="summary">
-                <h2>${t.orderSummary}</h2>
-                <div class="summary-row">
-                    <span>${t.items}</span>
-                    <strong>${cart.length}</strong>
-                </div>
-                <div class="summary-row">
-                    <span>${t.subtotal}</span>
-                    <strong>${formatPrice(subtotal)}</strong>
-                </div>
-                <div class="summary-total">
-                    <span>${t.total}</span>
-                    <strong>${formatPrice(subtotal)}</strong>
-                </div>
-                <a href="checkout.html" class="checkout-btn">
-                    ${t.checkout} →
-                </a>
-                <a href="accounts.html" class="continue-btn">
-                    ${t.continue}
-                </a>
-                <div class="notice">
-                    <strong>Important:</strong><br>
-                    ${t.notice}
-                </div>
-            </aside>
-        </div>
-    `;
+    document.getElementById("itemCount").textContent =
+        `${totalQuantity} ${totalQuantity === 1 ? "item" : "items"}`;
+    document.getElementById("summaryItems").textContent =
+        totalQuantity;
+    document.getElementById("subtotal").textContent =
+        formatUSD(subtotal);
+    document.getElementById("total").textContent =
+        formatUSD(subtotal);
     updateCartCount();
 }
-/* ==========================================
-   SAFE HTML OUTPUT
-========================================== */
-function escapeHTML(value){
-    return String(value).replace(/[&<>"']/g,char=>({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
-    })[char]);
-}
-/* ==========================================
-   REMOVE ACCOUNT
-========================================== */
-function removeItem(id){
-    let cart = getCart();
-    cart = cart.filter(item=>item.id!==id);
-    saveCart(cart);
-    renderCart();
-    showToast(
-        translations[currentLanguage].removed
-    );
-}
-/* ==========================================
-   TOAST MESSAGE
-========================================== */
-function showToast(message){
-    const toast =
-        document.getElementById("toast");
-    toast.textContent = message;
-    toast.style.display = "block";
-    setTimeout(()=>{
-        toast.style.display = "none";
-    },3000);
-}
-/* ==========================================
-   BRAND LOGO
-========================================== */
-const logo =
-    document.getElementById("headerLogo");
-if(BRAND_LOGO_URL.startsWith("https://")){
-    logo.src = BRAND_LOGO_URL;
-}else{
-    logo.style.display = "none";
-}
-/* ==========================================
-   INITIALIZATION
-========================================== */
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-applyLanguage();
-renderCart();
-updateCartCount();
-/* Refresh cart if another page changes it */
-window.addEventListener("storage",event=>{
-    if(event.key==="foster_cart"){
+/* =====================================================
+   CHANGE QUANTITY
+   Individual Pokémon GO accounts are unique listings.
+   Quantity is therefore limited to one per account.
+===================================================== */
+function changeQuantity(index,change) {
+    const cart = getCart();
+    if (!cart[index]) return;
+    if (change > 0) {
+        alert(
+            "Each account is a unique listing. You cannot purchase multiple copies of the same account. Browse other accounts if you want additional accounts."
+        );
+        return;
+    }
+    if (change < 0) {
+        if (Number(cart[index].quantity || 1) <= 1) {
+            removeItem(index);
+            return;
+        }
+        cart[index].quantity = 1;
+        saveCart(cart);
         renderCart();
     }
+}
+/* =====================================================
+   REMOVE ACCOUNT
+===================================================== */
+function removeItem(index) {
+    const cart = getCart();
+    if (!cart[index]) return;
+    const confirmed = confirm(
+        `Remove ${cart[index].id} from your shopping cart?`
+    );
+    if (!confirmed) return;
+    cart.splice(index,1);
+    saveCart(cart);
+    renderCart();
+}
+/* =====================================================
+   CHECKOUT VALIDATION
+===================================================== */
+document.getElementById("checkoutBtn").addEventListener("click",event => {
+    if (getCart().length === 0) {
+        event.preventDefault();
+        alert("Your shopping cart is empty.");
+        return;
+    }
 });
+/* =====================================================
+   THEME SWITCHER
+===================================================== */
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(theme) {
+    document.body.classList.toggle(
+        "dark",
+        theme === "dark"
+    );
+    themeToggle.textContent =
+        theme === "dark" ? "☀️" : "🌙";
+    localStorage.setItem("foster_theme",theme);
+}
+applyTheme(
+    localStorage.getItem("foster_theme") || "light"
+);
+themeToggle.addEventListener("click",() => {
+    const nextTheme =
+        document.body.classList.contains("dark")
+            ? "light"
+            : "dark";
+    applyTheme(nextTheme);
+});
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+const hamburger = document.getElementById("hamburger");
+const mobileMenu = document.getElementById("mobileMenu");
+hamburger.addEventListener("click",() => {
+    mobileMenu.classList.toggle("open");
+    hamburger.textContent =
+        mobileMenu.classList.contains("open")
+            ? "✕"
+            : "☰";
+});
+/* =====================================================
+   LANGUAGE PREFERENCE
+===================================================== */
+const languageSelect = document.getElementById("languageSelect");
+const mobileLanguageSelect =
+    document.getElementById("mobileLanguageSelect");
+function setLanguage(language) {
+    const supported = [
+        "en","es","fr","de","pt","ar","it","zh"
+    ];
+    if (!supported.includes(language)) {
+        language = "en";
+    }
+    localStorage.setItem("foster_language",language);
+    languageSelect.value = language;
+    mobileLanguageSelect.value = language;
+    document.documentElement.lang = language;
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+}
+setLanguage(
+    localStorage.getItem("foster_language") || "en"
+);
+languageSelect.addEventListener("change",event => {
+    setLanguage(event.target.value);
+});
+mobileLanguageSelect.addEventListener("change",event => {
+    setLanguage(event.target.value);
+});
+/* =====================================================
+   FOOTER YEAR
+===================================================== */
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+/* INITIALIZE */
+renderCart();
 </script>
 </body>
 </html>
