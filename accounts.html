@@ -1,1624 +1,4103 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Explore premium Pokémon GO accounts at Foster Gaming. Browse available and sold accounts, compare levels and prices, and view detailed screenshots.">
-<meta name="theme-color" content="#e32636">
+
 <title>Available Pokémon GO Accounts | Foster Gaming</title>
+
+<meta name="description" content="Browse premium Pokémon GO accounts at Foster Gaming. Explore levels, account screenshots, prices and availability.">
+
+<meta name="theme-color" content="#e32636">
+
 <style>
+
+/* =================================
+   GLOBAL VARIABLES
+================================= */
+
 :root {
+
     --red:#e32636;
     --red-dark:#bd1726;
     --green:#159447;
+    --black:#111111;
+    --white:#ffffff;
+
     --bg:#f5f6f8;
-    --card:#ffffff;
-    --text:#17191f;
-    --muted:#747985;
-    --border:#e7e8ec;
-    --shadow:0 8px 28px rgba(0,0,0,.07);
+    --surface:#ffffff;
+    --surface2:#f0f1f4;
+    --text:#171717;
+    --muted:#747474;
+    --border:#e5e5e5;
+
+    --shadow:0 8px 30px rgba(0,0,0,.07);
+
+    --radius:15px;
+
 }
-[data-theme="dark"] {
-    --bg:#101116;
-    --card:#191b23;
-    --text:#f4f4f6;
-    --muted:#a2a5af;
-    --border:#30323c;
-    --shadow:0 8px 28px rgba(0,0,0,.25);
+
+body.dark {
+
+    --bg:#101114;
+    --surface:#191b20;
+    --surface2:#23252c;
+    --text:#f5f5f5;
+    --muted:#a5a5a5;
+    --border:#30323a;
+
+    --shadow:0 8px 30px rgba(0,0,0,.25);
+
 }
+
 * {
+
     margin:0;
     padding:0;
     box-sizing:border-box;
+
 }
+
+html {
+
+    scroll-behavior:smooth;
+
+}
+
 body {
+
     font-family:Arial,Helvetica,sans-serif;
+
     background:var(--bg);
+
     color:var(--text);
+
     line-height:1.6;
-    transition:.25s;
-}
-button,input,select {
-    font:inherit;
-}
-button,a {
-    -webkit-tap-highlight-color:transparent;
-}
-a {
-    text-decoration:none;
-    color:inherit;
-}
-button {
-    cursor:pointer;
-}
-.container {
-    width:min(1180px,92%);
-    margin:auto;
-}
-.btn {
-    display:inline-flex;
-    justify-content:center;
-    align-items:center;
-    gap:7px;
-    border:0;
-    border-radius:8px;
-    padding:11px 16px;
-    font-weight:700;
-    transition:.2s;
-}
-.btn-red {
-    background:var(--red);
-    color:white;
-}
-.btn-red:hover {
-    background:var(--red-dark);
-    transform:translateY(-2px);
-}
-.btn-outline {
-    background:var(--card);
-    color:var(--text);
-    border:1px solid var(--border);
-}
-.btn-outline:hover {
-    border-color:var(--red);
-    color:var(--red);
-}
-.btn:disabled {
-    opacity:.5;
-    cursor:not-allowed;
-    transform:none;
-}
-.topbar {
-    background:#101116;
-    color:white;
-    text-align:center;
-    padding:9px;
-    font-size:12px;
-}
-.topbar span {
-    color:#75e09a;
-}
-/* HEADER */
-header {
-    background:var(--card);
-    border-bottom:1px solid var(--border);
-    position:sticky;
-    top:0;
-    z-index:1000;
-}
-.header-inner {
-    min-height:76px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:18px;
-}
-.brand {
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-.brand img {
-    width:45px;
-    height:45px;
-    object-fit:contain;
-}
-.brand-name {
-    font-size:20px;
-    font-weight:900;
-}
-.brand-name span {
-    color:var(--red);
-}
-nav {
-    display:flex;
-    align-items:center;
-    gap:20px;
-}
-nav a {
-    font-size:12px;
-    font-weight:700;
-    color:var(--muted);
-}
-nav a:hover,
-nav a.active {
-    color:var(--red);
-}
-.header-actions {
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-.icon-btn {
-    background:transparent;
-    border:0;
-    color:var(--text);
-    font-size:21px;
-    padding:6px;
-    position:relative;
-}
-.cart-count {
-    position:absolute;
-    top:-2px;
-    right:-5px;
-    background:var(--red);
-    color:white;
-    width:17px;
-    height:17px;
-    display:grid;
-    place-items:center;
-    border-radius:50%;
-    font-size:10px;
-}
-.language-select {
-    max-width:90px;
-    background:var(--bg);
-    color:var(--text);
-    border:1px solid var(--border);
-    padding:8px;
-    border-radius:7px;
-    font-size:11px;
-}
-.menu-toggle {
-    display:none;
-}
-/* MOBILE DRAWER */
-.mobile-drawer {
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.55);
-    z-index:2000;
-    visibility:hidden;
-    opacity:0;
-    transition:.25s;
-}
-.mobile-drawer.open {
-    visibility:visible;
-    opacity:1;
-}
-.drawer-panel {
-    width:min(320px,85%);
-    height:100%;
-    padding:25px;
-    background:var(--card);
-    transform:translateX(-100%);
-    transition:.25s;
-}
-.mobile-drawer.open .drawer-panel {
-    transform:translateX(0);
-}
-.drawer-top {
-    display:flex;
-    justify-content:space-between;
-    margin-bottom:25px;
-}
-.drawer-links {
-    display:grid;
-}
-.drawer-links a {
-    padding:13px 5px;
-    border-bottom:1px solid var(--border);
-    font-weight:bold;
-}
-.drawer-settings {
-    margin-top:25px;
-    display:grid;
-    gap:12px;
-}
-/* PAGE HERO */
-.page-hero {
-    padding:65px 0;
-    background:
-    radial-gradient(circle at 85% 20%,rgba(227,38,54,.16),transparent 30%),
-    linear-gradient(120deg,var(--card),var(--bg));
-}
-.breadcrumb {
-    font-size:12px;
-    color:var(--muted);
-    margin-bottom:16px;
-}
-.breadcrumb a {
-    color:var(--red);
-}
-.page-hero h1 {
-    font-size:clamp(30px,5vw,47px);
-    line-height:1.15;
-    margin-bottom:13px;
-}
-.page-hero h1 span {
-    color:var(--red);
-}
-.page-hero p {
-    color:var(--muted);
-    max-width:650px;
-}
-.page-stats {
-    display:flex;
-    flex-wrap:wrap;
-    gap:14px;
-    margin-top:25px;
-}
-.page-stat {
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:10px;
-    padding:12px 19px;
-}
-.page-stat strong {
-    display:block;
-    font-size:20px;
-}
-.page-stat small {
-    color:var(--muted);
-    font-size:11px;
-}
-/* MARKETPLACE */
-.marketplace {
-    padding:55px 0 80px;
-}
-.marketplace-heading {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:15px;
-    margin-bottom:25px;
-}
-.marketplace-heading h2 {
-    font-size:25px;
-}
-.results-count {
-    color:var(--muted);
-    font-size:13px;
-}
-/* FILTERS */
-.filter-panel {
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:15px;
-    padding:22px;
-    margin-bottom:30px;
-    box-shadow:var(--shadow);
-}
-.filter-top {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:18px;
-}
-.filter-top h3 {
-    font-size:16px;
-}
-.filter-grid {
-    display:grid;
-    grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;
-    gap:13px;
-}
-.filter-group label {
-    display:block;
-    font-size:11px;
-    color:var(--muted);
-    font-weight:bold;
-    margin-bottom:7px;
-}
-.filter-group input,
-.filter-group select {
-    width:100%;
-    padding:12px;
-    border:1px solid var(--border);
-    border-radius:8px;
-    background:var(--bg);
-    color:var(--text);
-    outline:none;
-    font-size:12px;
-}
-.filter-group input:focus,
-.filter-group select:focus {
-    border-color:var(--red);
-}
-.filter-bottom {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:15px;
-    margin-top:16px;
-}
-.price-range {
-    display:flex;
-    align-items:center;
-    gap:9px;
-}
-.price-range input {
-    width:105px;
-    padding:10px;
-    border:1px solid var(--border);
-    border-radius:7px;
-    background:var(--bg);
-    color:var(--text);
-}
-/* LEVEL QUICK FILTERS */
-.level-section {
-    margin-bottom:28px;
-}
-.level-section h3 {
-    font-size:13px;
-    margin-bottom:12px;
-}
-.level-buttons {
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-}
-.level-btn {
-    background:var(--card);
-    border:1px solid var(--border);
-    color:var(--text);
-    padding:8px 13px;
-    border-radius:8px;
-    font-size:12px;
-    font-weight:bold;
-    transition:.2s;
-}
-.level-btn:hover,
-.level-btn.active {
-    background:var(--red);
-    border-color:var(--red);
-    color:white;
-}
-/* STATUS TABS */
-.status-tabs {
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-    margin-bottom:25px;
-}
-.status-tab {
-    background:var(--card);
-    color:var(--muted);
-    border:1px solid var(--border);
-    padding:10px 17px;
-    border-radius:8px;
-    font-size:12px;
-    font-weight:bold;
-}
-.status-tab.active {
-    background:var(--red);
-    color:white;
-    border-color:var(--red);
-}
-/* ACCOUNT GRID */
-.account-grid {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:23px;
-}
-.account-card {
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:15px;
-    overflow:hidden;
-    box-shadow:var(--shadow);
-    transition:.25s;
-    min-width:0;
-}
-.account-card:hover {
-    transform:translateY(-5px);
-}
-.account-image {
-    height:250px;
-    padding:12px;
-    position:relative;
-    display:grid;
-    place-items:center;
-    background:var(--bg);
-    overflow:hidden;
-}
-.account-image img {
-    width:100%;
-    height:100%;
-    object-fit:contain;
-    border-radius:8px;
-}
-.level-badge {
-    position:absolute;
-    top:13px;
-    left:13px;
-    background:var(--red);
-    color:white;
-    padding:7px 11px;
-    border-radius:7px;
-    font-size:11px;
-    font-weight:900;
-    z-index:2;
-}
-.status-badge {
-    position:absolute;
-    top:13px;
-    right:13px;
-    background:var(--green);
-    color:white;
-    padding:7px 10px;
-    border-radius:7px;
-    font-size:10px;
-    font-weight:900;
-    z-index:2;
-}
-.status-badge.sold {
-    background:#5b5d65;
-}
-.image-fallback {
-    width:100%;
-    height:100%;
-    background:var(--card);
-    border:1px dashed var(--border);
-    border-radius:9px;
-    display:grid;
-    place-items:center;
-    text-align:center;
-    color:var(--muted);
-    padding:15px;
-    font-size:12px;
-}
-.account-content {
-    padding:19px;
-}
-.account-content h3 {
-    font-size:17px;
-    margin-bottom:5px;
-}
-.account-id {
-    color:var(--muted);
-    font-size:11px;
-    margin-bottom:12px;
-}
-.account-description {
-    color:var(--muted);
-    font-size:12px;
-    min-height:40px;
-    margin-bottom:15px;
-}
-.account-info {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:13px 0;
-    border-top:1px solid var(--border);
-    border-bottom:1px solid var(--border);
-}
-.account-price {
-    color:var(--red);
-    font-size:22px;
-    font-weight:900;
-}
-.account-price small {
-    display:block;
-    color:var(--muted);
-    font-size:10px;
-    font-weight:normal;
-}
-.level-text {
-    color:var(--muted);
-    font-size:11px;
-}
-.card-actions {
-    display:flex;
-    gap:8px;
-    margin-top:14px;
-}
-.card-actions .btn {
-    flex:1;
-    font-size:11px;
-    padding:11px 8px;
-}
-.sold-notice {
-    background:rgba(100,100,100,.09);
-    color:var(--muted);
-    padding:10px;
-    border-radius:7px;
-    text-align:center;
-    font-size:11px;
-    font-weight:bold;
-    margin-top:14px;
-}
-/* EMPTY STATE */
-.empty-state {
-    grid-column:1/-1;
-    text-align:center;
-    padding:65px 20px;
-    background:var(--card);
-    border:1px dashed var(--border);
-    border-radius:15px;
-}
-.empty-state .empty-icon {
-    font-size:45px;
-    margin-bottom:15px;
-}
-.empty-state h3 {
-    margin-bottom:8px;
-}
-.empty-state p {
-    color:var(--muted);
-    font-size:13px;
-}
-/* NOTICE */
-.market-notice {
-    background:rgba(21,148,71,.08);
-    border:1px solid rgba(21,148,71,.2);
-    padding:18px;
-    border-radius:11px;
-    margin-top:35px;
-    font-size:12px;
-    color:var(--muted);
-}
-.market-notice strong {
-    color:var(--green);
-}
-/* FOOTER */
-footer {
-    background:#101116;
-    color:white;
-    padding:55px 0 20px;
-}
-.footer-grid {
-    display:grid;
-    grid-template-columns:1.5fr 1fr 1fr 1fr;
-    gap:30px;
-    margin-bottom:40px;
-}
-.footer-brand {
-    font-size:22px;
-    font-weight:900;
-    margin-bottom:13px;
-}
-.footer-brand span {
-    color:#ff4655;
-}
-.footer-about {
-    color:#a9abb5;
-    font-size:12px;
-    max-width:290px;
-}
-.footer-column h3 {
-    font-size:14px;
-    margin-bottom:15px;
-}
-.footer-column a {
-    display:block;
-    color:#a9abb5;
-    font-size:12px;
-    margin-bottom:10px;
-}
-.footer-column a:hover {
-    color:white;
-}
-.footer-bottom {
-    border-top:1px solid #30323c;
-    padding-top:20px;
-    display:flex;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:12px;
-    font-size:11px;
-    color:#a9abb5;
-}
-.developer {
-    color:white;
-}
-.developer strong {
-    color:#ff4655;
-}
-/* TOAST */
-.toast {
-    position:fixed;
-    bottom:22px;
-    right:20px;
-    z-index:3000;
-    background:#17191f;
-    color:white;
-    padding:14px 20px;
-    border-radius:9px;
-    box-shadow:var(--shadow);
-    transform:translateY(100px);
-    opacity:0;
+
     transition:.3s;
+
+}
+
+button,input,select {
+
+    font:inherit;
+
+}
+
+button {
+
+    cursor:pointer;
+
+}
+
+a {
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+img {
+
+    max-width:100%;
+
+}
+
+.container {
+
+    width:92%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+}
+
+.btn {
+
+    display:inline-flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:11px 17px;
+
+    border:none;
+
+    border-radius:8px;
+
     font-size:13px;
+
+    font-weight:bold;
+
+    transition:.25s;
+
+    cursor:pointer;
+
 }
+
+.btn-primary {
+
+    background:var(--red);
+
+    color:white;
+
+}
+
+.btn-primary:hover {
+
+    background:var(--red-dark);
+
+    transform:translateY(-2px);
+
+}
+
+.btn-outline {
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    color:var(--text);
+
+}
+
+.btn-outline:hover {
+
+    border-color:var(--red);
+
+    color:var(--red);
+
+}
+
+.btn:disabled {
+
+    opacity:.5;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.header {
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    background:var(--surface);
+
+    border-bottom:1px solid var(--border);
+
+}
+
+.navbar {
+
+    min-height:75px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+}
+
+.brand {
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    flex-shrink:0;
+
+}
+
+.brand img {
+
+    width:45px;
+
+    height:45px;
+
+    object-fit:contain;
+
+}
+
+.brand-name {
+
+    font-size:21px;
+
+    font-weight:900;
+
+}
+
+.brand-name span {
+
+    color:var(--red);
+
+}
+
+.nav-links {
+
+    display:flex;
+
+    align-items:center;
+
+    gap:22px;
+
+}
+
+.nav-links a {
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    transition:.2s;
+
+}
+
+.nav-links a:hover,
+
+.nav-links a.active {
+
+    color:var(--red);
+
+}
+
+.nav-actions {
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.icon-btn {
+
+    width:39px;
+
+    height:39px;
+
+    border:1px solid var(--border);
+
+    border-radius:9px;
+
+    background:var(--surface2);
+
+    color:var(--text);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:18px;
+
+    position:relative;
+
+}
+
+.cart-count {
+
+    position:absolute;
+
+    top:-7px;
+
+    right:-7px;
+
+    background:var(--red);
+
+    color:white;
+
+    min-width:18px;
+
+    height:18px;
+
+    border-radius:50px;
+
+    font-size:10px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.cart-count:empty {
+
+    display:none;
+
+}
+
+.language-select {
+
+    width:65px;
+
+    padding:8px 4px;
+
+    border-radius:8px;
+
+    background:var(--surface2);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+
+    font-size:12px;
+
+}
+
+.menu-toggle {
+
+    display:none;
+
+}
+
+
+/* =================================
+   MOBILE DRAWER
+================================= */
+
+.drawer-overlay {
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    z-index:1100;
+
+    display:none;
+
+}
+
+.drawer-overlay.active {
+
+    display:block;
+
+}
+
+.drawer {
+
+    position:fixed;
+
+    top:0;
+
+    right:-320px;
+
+    width:290px;
+
+    max-width:85%;
+
+    height:100vh;
+
+    background:var(--surface);
+
+    z-index:1200;
+
+    padding:25px;
+
+    transition:.3s;
+
+    overflow-y:auto;
+
+}
+
+.drawer.active {
+
+    right:0;
+
+}
+
+.drawer-header {
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.drawer-links {
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.drawer-links a {
+
+    padding:13px 8px;
+
+    border-bottom:1px solid var(--border);
+
+    font-weight:bold;
+
+    font-size:14px;
+
+}
+
+.drawer-links a:hover {
+
+    color:var(--red);
+
+}
+
+.drawer-settings {
+
+    margin-top:25px;
+
+}
+
+.drawer-settings label {
+
+    display:block;
+
+    margin:12px 0 5px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+
+.drawer-settings select {
+
+    width:100%;
+
+    padding:10px;
+
+    border:1px solid var(--border);
+
+    border-radius:8px;
+
+    background:var(--surface2);
+
+    color:var(--text);
+
+}
+
+
+/* =================================
+   PAGE HERO
+================================= */
+
+.page-hero {
+
+    padding:65px 0;
+
+    background:
+
+    radial-gradient(
+        circle at 85% 30%,
+        rgba(227,38,54,.16),
+        transparent 35%
+    ),
+
+    linear-gradient(
+        120deg,
+        var(--surface),
+        var(--bg)
+    );
+
+}
+
+.breadcrumb {
+
+    font-size:12px;
+
+    color:var(--muted);
+
+    margin-bottom:15px;
+
+}
+
+.breadcrumb a {
+
+    color:var(--red);
+
+}
+
+.page-hero h1 {
+
+    font-size:clamp(32px,5vw,48px);
+
+    line-height:1.2;
+
+    margin-bottom:12px;
+
+}
+
+.page-hero h1 span {
+
+    color:var(--red);
+
+}
+
+.page-hero p {
+
+    color:var(--muted);
+
+    max-width:650px;
+
+    font-size:15px;
+
+}
+
+
+/* =================================
+   MARKETPLACE STATISTICS
+================================= */
+
+.statistics {
+
+    padding:25px 0;
+
+    background:var(--surface);
+
+    border-top:1px solid var(--border);
+
+    border-bottom:1px solid var(--border);
+
+}
+
+.stats-grid {
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:15px;
+
+}
+
+.stat-box {
+
+    text-align:center;
+
+    padding:10px;
+
+}
+
+.stat-box strong {
+
+    display:block;
+
+    font-size:27px;
+
+    color:var(--red);
+
+}
+
+.stat-box span {
+
+    font-size:12px;
+
+    color:var(--muted);
+
+}
+
+
+/* =================================
+   MARKETPLACE LAYOUT
+================================= */
+
+.marketplace {
+
+    padding:55px 0 80px;
+
+}
+
+.marketplace-heading {
+
+    margin-bottom:25px;
+
+}
+
+.marketplace-heading h2 {
+
+    font-size:27px;
+
+    margin-bottom:5px;
+
+}
+
+.marketplace-heading p {
+
+    font-size:13px;
+
+    color:var(--muted);
+
+}
+
+
+/* =================================
+   FILTER PANEL
+================================= */
+
+.filter-panel {
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    padding:22px;
+
+    margin-bottom:30px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.filter-top {
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+.filter-top h3 {
+
+    font-size:17px;
+
+}
+
+.clear-filter {
+
+    background:none;
+
+    border:none;
+
+    color:var(--red);
+
+    font-size:12px;
+
+    font-weight:bold;
+
+}
+
+.filter-grid {
+
+    display:grid;
+
+    grid-template-columns:1.2fr 1fr 1fr 1fr 1.3fr;
+
+    gap:15px;
+
+}
+
+.filter-group label {
+
+    display:block;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+    margin-bottom:7px;
+
+}
+
+.filter-group select,
+
+.filter-group input {
+
+    width:100%;
+
+    padding:11px;
+
+    border:1px solid var(--border);
+
+    border-radius:8px;
+
+    outline:none;
+
+    background:var(--surface2);
+
+    color:var(--text);
+
+    font-size:12px;
+
+}
+
+.filter-group select:focus,
+
+.filter-group input:focus {
+
+    border-color:var(--red);
+
+}
+
+.search-group {
+
+    position:relative;
+
+}
+
+.search-group input {
+
+    padding-left:34px;
+
+}
+
+.search-icon {
+
+    position:absolute;
+
+    left:11px;
+
+    top:34px;
+
+    font-size:13px;
+
+    color:var(--muted);
+
+}
+
+
+/* =================================
+   CATEGORY BUTTONS
+================================= */
+
+.category-row {
+
+    display:flex;
+
+    gap:9px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:25px;
+
+}
+
+.category-btn {
+
+    padding:9px 16px;
+
+    border:1px solid var(--border);
+
+    border-radius:50px;
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    font-size:12px;
+
+    font-weight:bold;
+
+    transition:.2s;
+
+}
+
+.category-btn.active {
+
+    background:var(--red);
+
+    border-color:var(--red);
+
+    color:white;
+
+}
+
+.category-btn:hover {
+
+    border-color:var(--red);
+
+}
+
+
+/* =================================
+   ACCOUNT GRID
+================================= */
+
+.account-grid {
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:22px;
+
+}
+
+.account-card {
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    transition:.25s;
+
+    min-width:0;
+
+}
+
+.account-card:hover {
+
+    transform:translateY(-5px);
+
+    box-shadow:var(--shadow);
+
+    border-color:rgba(227,38,54,.45);
+
+}
+
+
+/* =================================
+   ACCOUNT IMAGE
+
+   Supports:
+   - Pokémon GO screenshots
+   - Portrait images
+   - Landscape images
+   - Normal images
+================================= */
+
+.account-image {
+
+    height:215px;
+
+    background:var(--surface2);
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    overflow:hidden;
+
+    padding:8px;
+
+}
+
+.account-image img {
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+    object-position:center;
+
+    display:block;
+
+    transition:.3s;
+
+}
+
+.account-card:hover .account-image img {
+
+    transform:scale(1.035);
+
+}
+
+
+/* =================================
+   BADGES
+================================= */
+
+.level-badge {
+
+    position:absolute;
+
+    top:12px;
+
+    left:12px;
+
+    padding:6px 11px;
+
+    background:var(--red);
+
+    color:white;
+
+    border-radius:50px;
+
+    font-size:11px;
+
+    font-weight:bold;
+
+}
+
+.status-badge {
+
+    position:absolute;
+
+    top:12px;
+
+    right:12px;
+
+    padding:6px 10px;
+
+    border-radius:50px;
+
+    font-size:10px;
+
+    font-weight:bold;
+
+}
+
+.status-available {
+
+    background:#dcfce7;
+
+    color:#15803d;
+
+}
+
+.status-sold {
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+}
+
+.image-type {
+
+    position:absolute;
+
+    bottom:12px;
+
+    left:12px;
+
+    background:rgba(0,0,0,.72);
+
+    color:white;
+
+    padding:5px 8px;
+
+    border-radius:5px;
+
+    font-size:9px;
+
+    font-weight:bold;
+
+}
+
+
+/* =================================
+   ACCOUNT INFORMATION
+================================= */
+
+.account-info {
+
+    padding:17px;
+
+}
+
+.account-info h3 {
+
+    font-size:16px;
+
+    margin-bottom:5px;
+
+}
+
+.account-id {
+
+    font-size:11px;
+
+    color:var(--muted);
+
+    margin-bottom:9px;
+
+}
+
+.account-description {
+
+    color:var(--muted);
+
+    font-size:12px;
+
+    min-height:42px;
+
+}
+
+.account-meta {
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin:15px 0;
+
+}
+
+.account-price {
+
+    font-size:22px;
+
+    font-weight:900;
+
+    color:var(--red);
+
+}
+
+.account-level-text {
+
+    font-size:11px;
+
+    color:var(--muted);
+
+}
+
+.card-buttons {
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:8px;
+
+}
+
+.card-buttons .btn {
+
+    padding:10px 5px;
+
+    font-size:11px;
+
+}
+
+
+/* =================================
+   SOLD ACCOUNT APPEARANCE
+================================= */
+
+.account-card.sold {
+
+    opacity:.88;
+
+}
+
+.account-card.sold .account-image img {
+
+    filter:grayscale(35%);
+
+}
+
+.account-card.sold .account-price {
+
+    color:var(--muted);
+
+}
+
+.sold-message {
+
+    background:var(--surface2);
+
+    padding:10px;
+
+    text-align:center;
+
+    font-size:11px;
+
+    font-weight:bold;
+
+    color:var(--red);
+
+    border-radius:7px;
+
+    margin-top:10px;
+
+}
+
+
+/* =================================
+   EMPTY RESULTS
+================================= */
+
+.empty-results {
+
+    text-align:center;
+
+    padding:65px 20px;
+
+    background:var(--surface);
+
+    border:1px dashed var(--border);
+
+    border-radius:15px;
+
+    display:none;
+
+}
+
+.empty-results .empty-icon {
+
+    font-size:45px;
+
+    margin-bottom:15px;
+
+}
+
+.empty-results h3 {
+
+    margin-bottom:7px;
+
+}
+
+.empty-results p {
+
+    color:var(--muted);
+
+    font-size:13px;
+
+}
+
+
+/* =================================
+   RESULTS INFORMATION
+================================= */
+
+.results-info {
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+}
+
+.results-info p {
+
+    font-size:12px;
+
+    color:var(--muted);
+
+}
+
+.results-info strong {
+
+    color:var(--red);
+
+}
+
+
+/* =================================
+   INFORMATION SECTION
+================================= */
+
+.information-section {
+
+    background:var(--surface);
+
+    padding:55px 0;
+
+}
+
+.information-grid {
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+.information-card {
+
+    padding:23px;
+
+    border:1px solid var(--border);
+
+    border-radius:13px;
+
+}
+
+.information-card .info-icon {
+
+    font-size:27px;
+
+    margin-bottom:12px;
+
+}
+
+.information-card h3 {
+
+    font-size:15px;
+
+    margin-bottom:8px;
+
+}
+
+.information-card p {
+
+    font-size:12px;
+
+    color:var(--muted);
+
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+
+    background:#111;
+
+    color:white;
+
+    padding:55px 0 20px;
+
+}
+
+.footer-grid {
+
+    display:grid;
+
+    grid-template-columns:1.5fr 1fr 1fr 1.2fr;
+
+    gap:30px;
+
+    margin-bottom:35px;
+
+}
+
+.footer-brand {
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:15px;
+
+}
+
+.footer-brand img {
+
+    width:42px;
+
+    height:42px;
+
+    object-fit:contain;
+
+}
+
+.footer-brand strong {
+
+    font-size:19px;
+
+}
+
+.footer-description {
+
+    color:#aaa;
+
+    font-size:12px;
+
+    max-width:270px;
+
+}
+
+.footer h3 {
+
+    font-size:14px;
+
+    margin-bottom:15px;
+
+}
+
+.footer-links {
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.footer-links a {
+
+    font-size:12px;
+
+    color:#aaa;
+
+}
+
+.footer-links a:hover {
+
+    color:var(--red);
+
+}
+
+.footer-bottom {
+
+    border-top:1px solid #333;
+
+    padding-top:20px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    color:#999;
+
+    font-size:11px;
+
+}
+
+.developer-credit {
+
+    color:white;
+
+}
+
+.developer-credit span {
+
+    color:var(--red);
+
+    font-weight:bold;
+
+}
+
+
+/* =================================
+   TOAST
+================================= */
+
+.toast {
+
+    position:fixed;
+
+    bottom:25px;
+
+    right:20px;
+
+    background:#171717;
+
+    color:white;
+
+    padding:14px 20px;
+
+    border-radius:9px;
+
+    z-index:2000;
+
+    opacity:0;
+
+    transform:translateY(20px);
+
+    pointer-events:none;
+
+    transition:.3s;
+
+    font-size:13px;
+
+}
+
 .toast.show {
-    transform:translateY(0);
+
     opacity:1;
+
+    transform:translateY(0);
+
 }
-[dir="rtl"] .account-content,
-[dir="rtl"] .filter-group,
-[dir="rtl"] .account-id {
-    text-align:right;
+
+
+/* =================================
+   RTL
+================================= */
+
+html[dir="rtl"] body {
+
+    direction:rtl;
+
 }
-[dir="rtl"] .level-badge {
+
+html[dir="rtl"] .level-badge {
+
     left:auto;
-    right:13px;
+
+    right:12px;
+
 }
-[dir="rtl"] .status-badge {
+
+html[dir="rtl"] .status-badge {
+
     right:auto;
-    left:13px;
+
+    left:12px;
+
 }
-/* RESPONSIVE */
-@media(max-width:1050px) {
-    nav {
-        gap:12px;
-    }
-    nav a {
-        font-size:10px;
-    }
-    .filter-grid {
+
+html[dir="rtl"] .search-group input {
+
+    padding-left:11px;
+
+    padding-right:34px;
+
+}
+
+html[dir="rtl"] .search-icon {
+
+    left:auto;
+
+    right:11px;
+
+}
+
+html[dir="rtl"] .drawer {
+
+    right:auto;
+
+    left:-320px;
+
+}
+
+html[dir="rtl"] .drawer.active {
+
+    left:0;
+
+}
+
+html[dir="rtl"] .toast {
+
+    right:auto;
+
+    left:20px;
+
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media(max-width:1100px) {
+
+    .account-grid {
+
         grid-template-columns:repeat(3,1fr);
+
     }
-    .account-grid {
-        grid-template-columns:repeat(2,1fr);
+
+    .filter-grid {
+
+        grid-template-columns:repeat(3,1fr);
+
     }
-    .footer-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
+
 }
-@media(max-width:760px) {
-    nav {
+
+@media(max-width:850px) {
+
+    .nav-links {
+
         display:none;
+
     }
+
     .menu-toggle {
-        display:block;
+
+        display:flex;
+
     }
-    .header-inner {
-        min-height:66px;
-    }
-    .brand img {
-        width:39px;
-        height:39px;
-    }
-    .brand-name {
-        font-size:17px;
-    }
-    .header-actions {
-        gap:4px;
-    }
-    .language-select {
-        max-width:70px;
-        font-size:10px;
-    }
-    .page-hero {
-        padding:45px 0;
-    }
-    .filter-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
-    .filter-grid .filter-group:first-child {
-        grid-column:1/-1;
-    }
-}
-@media(max-width:480px) {
+
     .account-grid {
-        grid-template-columns:1fr;
+
+        grid-template-columns:repeat(2,1fr);
+
     }
-    .account-image {
-        height:270px;
-    }
-    .filter-grid {
-        grid-template-columns:1fr;
-    }
-    .filter-grid .filter-group:first-child {
-        grid-column:auto;
-    }
-    .filter-bottom {
-        align-items:stretch;
-    }
-    .price-range {
-        flex-wrap:wrap;
-    }
-    .marketplace-heading h2 {
-        font-size:21px;
-    }
+
     .footer-grid {
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .filter-grid {
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:550px) {
+
+    .container {
+
+        width:93%;
+
+    }
+
+    .brand-name {
+
+        font-size:16px;
+
+    }
+
+    .brand img {
+
+        width:38px;
+
+        height:38px;
+
+    }
+
+    .nav-actions {
+
+        gap:6px;
+
+    }
+
+    .nav-actions .language-select {
+
+        display:none;
+
+    }
+
+    .page-hero {
+
+        padding:45px 0;
+
+    }
+
+    .page-hero h1 {
+
+        font-size:34px;
+
+    }
+
+    .stats-grid {
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .stat-box strong {
+
+        font-size:23px;
+
+    }
+
+    .marketplace {
+
+        padding:40px 0 60px;
+
+    }
+
+    .filter-grid {
+
         grid-template-columns:1fr 1fr;
+
+        gap:12px;
+
+    }
+
+    .account-grid {
+
+        gap:12px;
+
+    }
+
+    .account-image {
+
+        height:155px;
+
+    }
+
+    .account-info {
+
+        padding:11px;
+
+    }
+
+    .account-info h3 {
+
+        font-size:13px;
+
+    }
+
+    .account-description {
+
+        font-size:10px;
+
+        min-height:48px;
+
+    }
+
+    .account-price {
+
+        font-size:17px;
+
+    }
+
+    .card-buttons {
+
+        grid-template-columns:1fr;
+
+    }
+
+    .card-buttons .btn {
+
+        padding:9px 3px;
+
+    }
+
+    .level-badge,
+
+    .status-badge {
+
+        font-size:9px;
+
+        padding:5px 7px;
+
+    }
+
+    .image-type {
+
+        font-size:8px;
+
+    }
+
+    .information-grid {
+
+        grid-template-columns:1fr;
+
+    }
+
+    .footer-grid {
+
+        grid-template-columns:1fr 1fr;
+
         gap:25px 15px;
+
     }
-    .footer-grid > div:first-child {
-        grid-column:1/-1;
+
+    .footer-bottom {
+
+        flex-direction:column;
+
     }
+
 }
+
+@media(max-width:360px) {
+
+    .account-grid {
+
+        grid-template-columns:1fr;
+
+    }
+
+    .account-image {
+
+        height:220px;
+
+    }
+
+}
+
 </style>
+
 </head>
+
+
 <body>
-<div class="topbar">
-    Premium Pokémon GO Accounts <span>| Buy • Sell • Swap</span>
-</div>
-<header>
-<div class="container header-inner">
+
+
+<!-- =================================
+     HEADER
+================================= -->
+
+<header class="header">
+
+<div class="container navbar">
+
 <a href="index.html" class="brand">
-    <img id="brandLogo" alt="Foster Gaming Logo">
-    <div class="brand-name">FOSTER <span>GAMING</span></div>
+
+<img
+src="D5F4AEFF-E655-4BDB-A114-BF5AAE8E7A1D.png"
+alt="Foster Gaming Logo">
+
+<div class="brand-name">
+FOSTER <span>GAMING</span>
+</div>
+
 </a>
-<nav>
-    <a href="index.html" data-i18n="home">Home</a>
-    <a href="accounts.html" class="active" data-i18n="accounts">Available Accounts</a>
-    <a href="blog.html" data-i18n="blog">Blog</a>
-    <a href="about.html" data-i18n="about">About</a>
-    <a href="contact.html" data-i18n="contact">Contact</a>
-    <a href="reviews.html" data-i18n="reviews">Reviews</a>
+
+
+<nav class="nav-links">
+
+<a href="index.html" data-i18n="home">Home</a>
+
+<a href="accounts.html" class="active" data-i18n="accounts">Accounts</a>
+
+<a href="blog.html" data-i18n="blog">Blog</a>
+
+<a href="about.html" data-i18n="about">About</a>
+
+<a href="contact.html" data-i18n="contact">Contact</a>
+
+<a href="reviews.html" data-i18n="reviews">Reviews</a>
+
 </nav>
-<div class="header-actions">
-    <select class="language-select" id="languageSelect" aria-label="Language">
-        <option value="en">🇬🇧 EN</option>
-        <option value="es">🇪🇸 ES</option>
-        <option value="fr">🇫🇷 FR</option>
-        <option value="de">🇩🇪 DE</option>
-        <option value="pt">🇵🇹 PT</option>
-        <option value="ar">🇸🇦 AR</option>
-        <option value="it">🇮🇹 IT</option>
-        <option value="zh">🇨🇳 中文</option>
-    </select>
-    <button class="icon-btn" id="themeButton" aria-label="Toggle theme">🌙</button>
-    <a href="cart.html" class="icon-btn" aria-label="Shopping cart">
-        🛒
-        <span class="cart-count" id="cartCount">0</span>
-    </a>
-    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+
+<div class="nav-actions">
+
+<select class="language-select" id="headerLanguage">
+
+<option value="en">EN</option>
+<option value="es">ES</option>
+<option value="fr">FR</option>
+<option value="de">DE</option>
+<option value="pt">PT</option>
+<option value="ar">AR</option>
+<option value="it">IT</option>
+<option value="zh">中文</option>
+
+</select>
+
+
+<button class="icon-btn" id="themeButton">
+
+☾
+
+</button>
+
+
+<a href="cart.html" class="icon-btn">
+
+🛒
+
+<span class="cart-count" id="cartCount"></span>
+
+</a>
+
+
+<button class="icon-btn menu-toggle" id="menuToggle">
+
+☰
+
+</button>
+
 </div>
+
 </div>
+
 </header>
-<div class="mobile-drawer" id="mobileDrawer">
-<div class="drawer-panel">
-<div class="drawer-top">
-    <strong>FOSTER <span style="color:var(--red)">GAMING</span></strong>
-    <button class="icon-btn" id="closeDrawer">✕</button>
+
+
+<!-- =================================
+     MOBILE DRAWER
+================================= -->
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+
+<aside class="drawer" id="drawer">
+
+<div class="drawer-header">
+
+<div class="brand-name">
+FOSTER <span>GAMING</span>
 </div>
-<div class="drawer-links">
-    <a href="index.html" data-i18n="home">Home</a>
-    <a href="accounts.html" data-i18n="accounts">Available Accounts</a>
-    <a href="blog.html" data-i18n="blog">Blog</a>
-    <a href="about.html" data-i18n="about">About</a>
-    <a href="contact.html" data-i18n="contact">Contact</a>
-    <a href="reviews.html" data-i18n="reviews">Reviews</a>
-    <a href="cart.html" data-i18n="cart">Shopping Cart</a>
+
+<button class="icon-btn" id="closeDrawer">✕</button>
+
 </div>
+
+
+<nav class="drawer-links">
+
+<a href="index.html" data-i18n="home">Home</a>
+
+<a href="accounts.html" data-i18n="accounts">Accounts</a>
+
+<a href="blog.html" data-i18n="blog">Blog</a>
+
+<a href="about.html" data-i18n="about">About</a>
+
+<a href="contact.html" data-i18n="contact">Contact</a>
+
+<a href="reviews.html" data-i18n="reviews">Reviews</a>
+
+<a href="cart.html" data-i18n="cart">Shopping Cart</a>
+
+</nav>
+
+
 <div class="drawer-settings">
-    <label data-i18n="language">Language</label>
-    <select class="language-select language-mobile">
-        <option value="en">English</option>
-        <option value="es">Español</option>
-        <option value="fr">Français</option>
-        <option value="de">Deutsch</option>
-        <option value="pt">Português</option>
-        <option value="ar">العربية</option>
-        <option value="it">Italiano</option>
-        <option value="zh">中文</option>
-    </select>
-    <button class="btn btn-outline" id="drawerTheme">🌙 Dark / Light Mode</button>
+
+<label data-i18n="language">Language</label>
+
+<select id="drawerLanguage">
+
+<option value="en">English</option>
+<option value="es">Español</option>
+<option value="fr">Français</option>
+<option value="de">Deutsch</option>
+<option value="pt">Português</option>
+<option value="ar">العربية</option>
+<option value="it">Italiano</option>
+<option value="zh">中文</option>
+
+</select>
+
+
+<label data-i18n="appearance">Appearance</label>
+
+<select id="drawerTheme">
+
+<option value="light">Light Mode</option>
+<option value="dark">Dark Mode</option>
+
+</select>
+
 </div>
-</div>
-</div>
-<!-- PAGE HERO -->
+
+</aside>
+
+
+<!-- =================================
+     PAGE HERO
+================================= -->
+
 <section class="page-hero">
+
 <div class="container">
+
 <div class="breadcrumb">
-    <a href="index.html" data-i18n="home">Home</a>
-    /
-    <span data-i18n="accounts">Available Accounts</span>
+
+<a href="index.html" data-i18n="home">Home</a>
+
+&nbsp; / &nbsp;
+
+<span data-i18n="accounts">Accounts</span>
+
 </div>
-<h1 data-i18n="pageTitle">Explore Our <span>Pokémon GO Accounts</span></h1>
+
+
+<h1 data-i18n="pageTitle">
+
+Available <span>Pokémon GO Accounts</span>
+
+</h1>
+
+
 <p data-i18n="pageDescription">
-    Discover premium Pokémon GO accounts, compare account levels, inspect screenshots and choose the account that suits you.
+
+Explore our available Pokémon GO accounts.
+Compare levels, prices and screenshots before choosing
+the account you want.
+
 </p>
-<div class="page-stats">
-    <div class="page-stat">
-        <strong>19</strong>
-        <small data-i18n="availableCount">Available Accounts</small>
-    </div>
-    <div class="page-stat">
-        <strong>5</strong>
-        <small data-i18n="soldCount">Sold Accounts</small>
-    </div>
-    <div class="page-stat">
-        <strong>65–80</strong>
-        <small data-i18n="levelRange">Account Level Range</small>
-    </div>
+
 </div>
-</div>
+
 </section>
-<!-- MARKETPLACE -->
+
+
+<!-- =================================
+     STATISTICS
+================================= -->
+
+<section class="statistics">
+
+<div class="container stats-grid">
+
+
+<div class="stat-box">
+
+<strong id="availableStat">19</strong>
+
+<span data-i18n="availableAccounts">Available Accounts</span>
+
+</div>
+
+
+<div class="stat-box">
+
+<strong id="soldStat">5</strong>
+
+<span data-i18n="soldAccounts">Sold Accounts</span>
+
+</div>
+
+
+<div class="stat-box">
+
+<strong>65–80</strong>
+
+<span data-i18n="accountLevels">Account Levels</span>
+
+</div>
+
+
+<div class="stat-box">
+
+<strong>6</strong>
+
+<span data-i18n="screenshots">Screenshots Per Account</span>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =================================
+     MARKETPLACE
+================================= -->
+
 <section class="marketplace">
+
 <div class="container">
+
+
 <div class="marketplace-heading">
-    <h2 data-i18n="marketTitle">Account Marketplace</h2>
-    <div class="results-count" id="resultsCount">Showing 19 available accounts</div>
+
+<h2 data-i18n="marketTitle">
+
+Explore Our Accounts
+
+</h2>
+
+<p data-i18n="marketDescription">
+
+Browse, search and filter the available and sold accounts.
+
+</p>
+
 </div>
+
+
 <!-- FILTER PANEL -->
+
 <div class="filter-panel">
-    <div class="filter-top">
-        <h3>⚙️ <span data-i18n="filterTitle">Find Your Account</span></h3>
-        <button class="btn btn-outline" id="resetFilters" data-i18n="reset">Reset Filters</button>
-    </div>
-    <div class="filter-grid">
-        <div class="filter-group">
-            <label data-i18n="searchLabel">Search Accounts</label>
-            <input
-                type="search"
-                id="searchInput"
-                placeholder="Search ID or account level..."
-                data-i18n-placeholder="searchPlaceholder"
-            >
-        </div>
-        <div class="filter-group">
-            <label data-i18n="levelLabel">Account Level</label>
-            <select id="levelFilter">
-                <option value="all">All Levels</option>
-            </select>
-        </div>
-        <div class="filter-group">
-            <label data-i18n="statusLabel">Availability</label>
-            <select id="statusFilter">
-                <option value="all">All Statuses</option>
-                <option value="available">Available</option>
-                <option value="sold">Sold</option>
-            </select>
-        </div>
-        <div class="filter-group">
-            <label data-i18n="sortLabel">Sort By</label>
-            <select id="sortFilter">
-                <option value="default">Default</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
-                <option value="level-low">Level: Low to High</option>
-                <option value="level-high">Level: High to Low</option>
-            </select>
-        </div>
-        <div class="filter-group">
-            <label data-i18n="priceCategory">Price Category</label>
-            <select id="priceCategory">
-                <option value="all">All Prices</option>
-                <option value="65">$65 Accounts</option>
-                <option value="78">$78 Accounts</option>
-            </select>
-        </div>
-    </div>
-    <div class="filter-bottom">
-        <div class="price-range">
-            <strong style="font-size:12px" data-i18n="customPrice">Custom Price:</strong>
-            <input type="number" id="minPrice" placeholder="Min $" min="0">
-            <span>—</span>
-            <input type="number" id="maxPrice" placeholder="Max $" min="0">
-        </div>
-        <span style="font-size:11px;color:var(--muted)" data-i18n="priceNote">
-            All account prices are displayed in USD.
-        </span>
-    </div>
+
+
+<div class="filter-top">
+
+<h3 data-i18n="filterTitle">Filter Accounts</h3>
+
+<button class="clear-filter" id="clearFilters" data-i18n="clearFilters">
+
+Clear All Filters
+
+</button>
+
 </div>
-<!-- LEVEL QUICK FILTERS -->
-<div class="level-section">
-    <h3 data-i18n="quickLevel">Quick Level Selection</h3>
-    <div class="level-buttons" id="levelButtons"></div>
+
+
+<div class="filter-grid">
+
+
+<div class="filter-group">
+
+<label data-i18n="levelFilter">Account Level</label>
+
+<select id="levelFilter">
+
+<option value="all" data-i18n="allLevels">All Levels</option>
+
+</select>
+
 </div>
-<!-- STATUS TABS -->
-<div class="status-tabs">
-    <button class="status-tab active" data-status="available" data-i18n="availableTab">
-        Available (19)
-    </button>
-    <button class="status-tab" data-status="sold" data-i18n="soldTab">
-        Sold (5)
-    </button>
-    <button class="status-tab" data-status="all" data-i18n="allTab">
-        All Accounts (24)
-    </button>
+
+
+<div class="filter-group">
+
+<label data-i18n="statusFilter">Account Status</label>
+
+<select id="statusFilter">
+
+<option value="all" data-i18n="allStatus">All Accounts</option>
+
+<option value="available" data-i18n="available">Available</option>
+
+<option value="sold" data-i18n="sold">Sold</option>
+
+</select>
+
 </div>
-<!-- ACCOUNT LISTINGS -->
-<div class="account-grid" id="accountGrid"></div>
-<div class="market-notice">
-    <strong data-i18n="important">Important:</strong>
-    <span data-i18n="noticeText">
-        All listed prices are in US dollars. Sold accounts are displayed for reference only and cannot be purchased. Payment is subject to manual review.
-    </span>
+
+
+<div class="filter-group">
+
+<label data-i18n="priceFilter">Price Range</label>
+
+<select id="priceFilter">
+
+<option value="all" data-i18n="allPrices">All Prices</option>
+
+<option value="65">$65</option>
+
+<option value="78">$78</option>
+
+</select>
+
 </div>
+
+
+<div class="filter-group">
+
+<label data-i18n="sortFilter">Sort By</label>
+
+<select id="sortFilter">
+
+<option value="default" data-i18n="defaultSort">Default</option>
+
+<option value="low">Price: Low to High</option>
+
+<option value="high">Price: High to Low</option>
+
+<option value="levelLow">Level: Low to High</option>
+
+<option value="levelHigh">Level: High to Low</option>
+
+</select>
+
 </div>
+
+
+<div class="filter-group search-group">
+
+<label data-i18n="searchLabel">Search Accounts</label>
+
+<span class="search-icon">⌕</span>
+
+<input
+type="search"
+id="searchInput"
+placeholder="Search ID or level..."
+data-i18n-placeholder="searchPlaceholder"
+>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- CATEGORY BUTTONS -->
+
+<div class="category-row">
+
+<button class="category-btn active" data-category="all" data-i18n="allAccounts">
+
+All Accounts
+
+</button>
+
+<button class="category-btn" data-category="available" data-i18n="available">
+
+Available
+
+</button>
+
+<button class="category-btn" data-category="sold" data-i18n="sold">
+
+Sold
+
+</button>
+
+</div>
+
+
+<!-- RESULTS -->
+
+<div class="results-info">
+
+<p>
+
+<span data-i18n="showing">Showing</span>
+
+<strong id="resultsCount">24</strong>
+
+<span data-i18n="results">accounts</span>
+
+</p>
+
+
+<p data-i18n="priceNotice">
+
+All prices are displayed in USD.
+
+</p>
+
+</div>
+
+
+<!-- ACCOUNT CARDS -->
+
+<div class="account-grid" id="accountGrid">
+
+</div>
+
+
+<!-- EMPTY RESULTS -->
+
+<div class="empty-results" id="emptyResults">
+
+<div class="empty-icon">🔍</div>
+
+<h3 data-i18n="noResults">No accounts found</h3>
+
+<p data-i18n="noResultsDesc">
+
+Try changing your filters or search for another account.
+
+</p>
+
+</div>
+
+
+</div>
+
 </section>
-<!-- FOOTER -->
-<footer>
+
+
+<!-- =================================
+     INFORMATION SECTION
+================================= -->
+
+<section class="information-section">
+
 <div class="container">
+
+<div class="marketplace-heading">
+
+<h2 data-i18n="importantTitle">
+
+Important Account Information
+
+</h2>
+
+<p data-i18n="importantDescription">
+
+Information to help you understand our account listings.
+
+</p>
+
+</div>
+
+
+<div class="information-grid">
+
+
+<div class="information-card">
+
+<div class="info-icon">📸</div>
+
+<h3 data-i18n="info1Title">Account Screenshots</h3>
+
+<p data-i18n="info1Text">
+
+Each account has six individual screenshots.
+View the account details page to examine the full gallery.
+
+</p>
+
+</div>
+
+
+<div class="information-card">
+
+<div class="info-icon">💰</div>
+
+<h3 data-i18n="info2Title">Account Pricing</h3>
+
+<p data-i18n="info2Text">
+
+Levels 65–70 cost $65.
+Levels 71–80 cost $78.
+
+</p>
+
+</div>
+
+
+<div class="information-card">
+
+<div class="info-icon">🔴</div>
+
+<h3 data-i18n="info3Title">Sold Accounts</h3>
+
+<p data-i18n="info3Text">
+
+Sold accounts remain visible for reference but cannot
+be purchased or added to the shopping cart.
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer class="footer">
+
+<div class="container">
+
+
 <div class="footer-grid">
-    <div>
-        <div class="footer-brand">FOSTER <span>GAMING</span></div>
-        <p class="footer-about" data-i18n="footerDescription">
-            Your destination for premium, top-level and stacked Pokémon GO accounts. Buy, sell and explore account swapping opportunities.
-        </p>
-    </div>
-    <div class="footer-column">
-        <h3 data-i18n="quickLinks">Quick Links</h3>
-        <a href="index.html" data-i18n="home">Home</a>
-        <a href="accounts.html" data-i18n="accounts">Available Accounts</a>
-        <a href="blog.html" data-i18n="blog">Blog</a>
-        <a href="about.html" data-i18n="about">About</a>
-        <a href="reviews.html" data-i18n="reviews">Reviews</a>
-    </div>
-    <div class="footer-column">
-        <h3 data-i18n="categories">Account Levels</h3>
-        <a href="accounts.html?level=65">Level 65</a>
-        <a href="accounts.html?level=70">Level 70</a>
-        <a href="accounts.html?level=75">Level 75</a>
-        <a href="accounts.html?level=80">Level 80</a>
-        <a href="accounts.html">All Levels</a>
-    </div>
-    <div class="footer-column">
-        <h3 data-i18n="connect">Connect With Us</h3>
-        <a href="mailto:harishwilliams010@gmail.com">Business Email</a>
-        <a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener">TikTok 1</a>
-        <a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener">TikTok 2</a>
-        <a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener">Snapchat</a>
-        <a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener">Discord</a>
-        <a href="contact.html" data-i18n="contact">Contact Us</a>
-    </div>
+
+
+<div>
+
+<div class="footer-brand">
+
+<img
+src="D5F4AEFF-E655-4BDB-A114-BF5AAE8E7A1D.png"
+alt="Foster Gaming Logo">
+
+<strong>FOSTER GAMING</strong>
+
 </div>
+
+
+<p class="footer-description" data-i18n="footerDescription">
+
+Foster Gaming sells and swaps premium, high-level
+and stacked Pokémon GO accounts.
+
+</p>
+
+</div>
+
+
+<div>
+
+<h3 data-i18n="quickLinks">Quick Links</h3>
+
+<div class="footer-links">
+
+<a href="index.html" data-i18n="home">Home</a>
+
+<a href="accounts.html" data-i18n="accounts">Accounts</a>
+
+<a href="blog.html" data-i18n="blog">Blog</a>
+
+<a href="about.html" data-i18n="about">About</a>
+
+</div>
+
+</div>
+
+
+<div>
+
+<h3 data-i18n="customerService">Customer Service</h3>
+
+<div class="footer-links">
+
+<a href="contact.html" data-i18n="contact">Contact Us</a>
+
+<a href="cart.html" data-i18n="cart">Shopping Cart</a>
+
+<a href="reviews.html" data-i18n="reviews">Reviews</a>
+
+</div>
+
+</div>
+
+
+<div>
+
+<h3 data-i18n="connectWithUs">Connect With Us</h3>
+
+<div class="footer-links">
+
+<a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener noreferrer">TikTok 1</a>
+
+<a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener noreferrer">TikTok 2</a>
+
+<a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener noreferrer">Snapchat</a>
+
+<a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener noreferrer">Discord</a>
+
+<a href="mailto:harishwilliams010@gmail.com">Email Us</a>
+
+</div>
+
+</div>
+
+
+</div>
+
+
 <div class="footer-bottom">
-    <div>© <span id="currentYear"></span> Foster Gaming. <span data-i18n="rights">All rights reserved.</span></div>
-    <div class="developer">Developed by <strong>BITBRIDGE TECHNOLOGIES INC</strong></div>
+
+<p>
+
+© <span id="currentYear"></span> Foster Gaming.
+All Rights Reserved.
+
+</p>
+
+
+<p class="developer-credit">
+
+Developed by <span>BITBRIDGE TECHNOLOGIES INC</span>
+
+</p>
+
 </div>
+
+
 </div>
+
 </footer>
+
+
+<!-- TOAST -->
+
 <div class="toast" id="toast"></div>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
 <script>
-/* ==========================================
-   FOSTER GAMING IMAGE CONFIGURATION
-   ========================================== */
-/*
-IMAGE HOSTING RULES:
-FG001: ACTUAL IMAGES.
-FG002: ACTUAL IMAGES.
-FG003-FG019: DEMO IMAGE URLS.
-FGS001-FGS005: DEMO IMAGE URLS.
-Replace demo links when actual screenshots
-are uploaded to the separate GitHub repository.
-No account images are stored locally.
-*/
-const IMAGE_CONFIG = {
-    // DEMO LOGO URL: Replace with actual RAW GitHub URL.
-    LOGO_URL:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Assets/main/logo.png",
-    DEMO_AVAILABLE_BASE:
-    "https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Account-Images/refs/heads/main/",
-    DEMO_SOLD_BASE:
-    "https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Account-Images/refs/heads/main/"
+
+
+/* =================================
+   BUSINESS CONFIGURATION
+================================= */
+
+const BUSINESS_EMAIL = "harishwilliams010@gmail.com";
+
+const LOGO_URL = "D5F4AEFF-E655-4BDB-A114-BF5AAE8E7A1D.png";
+
+
+/* =================================
+   ACTUAL IMAGE CONFIGURATION
+
+   FG001 and FG002 use actual URLs.
+
+   DO NOT REPLACE THESE WITH DEMO LINKS.
+================================= */
+
+const ACTUAL_ACCOUNT_IMAGES = {
+
+FG001: [
+
+"https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2913.jpeg",
+
+"https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2914.jpeg",
+
+"https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2915.jpeg",
+
+"https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2916.jpeg",
+
+"https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2917.jpeg",
+
+"https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2918.jpeg"
+
+],
+
+
+FG002: [
+
+"https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2920.jpeg",
+
+"https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2921.jpeg",
+
+"https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2922.jpeg",
+
+"https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2923.jpeg",
+
+"https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2924.jpeg",
+
+"https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2925.jpeg"
+
+]
+
 };
-/* ==========================================
-   AVAILABLE ACCOUNTS
-   ========================================== */
-const AVAILABLE_ACCOUNTS = [
-    {
-        id:"FG001",
-        level:65,
-        title:"Premium Level 65 Account",
-        description:"Premium Pokémon GO account. Explore the six screenshots for a closer look.",
-        images:[
-            "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2913.jpeg",
-            "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2914.jpeg",
-            "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2915.jpeg",
-            "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2916.jpeg",
-            "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2917.jpeg",
-            "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2918.jpeg"
-        ],
-        demo:false
-    },
-    {
-        id:"FG002",
-        level:66,
-        title:"Premium Level 66 Account",
-        description:"Premium Pokémon GO account. Explore the six screenshots for a closer look.",
-        images:[
-            "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2920.jpeg",
-            "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2921.jpeg",
-            "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2922.jpeg",
-            "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2923.jpeg",
-            "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2924.jpeg",
-            "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2925.jpeg"
-        ],
-        demo:false
-    },
-    {id:"FG003",level:67},
-    {id:"FG004",level:68},
-    {id:"FG005",level:69},
-    {id:"FG006",level:70},
-    {id:"FG007",level:70},
-    {id:"FG008",level:70},
-    {id:"FG009",level:70},
-    {id:"FG010",level:71},
-    {id:"FG011",level:72},
-    {id:"FG012",level:73},
-    {id:"FG013",level:74},
-    {id:"FG014",level:75},
-    {id:"FG015",level:76},
-    {id:"FG016",level:77},
-    {id:"FG017",level:80},
-    {id:"FG018",level:80},
-    {id:"FG019",level:80}
+
+
+/* =================================
+   AVAILABLE ACCOUNT DISTRIBUTION
+
+   EXACTLY 19 ACCOUNTS.
+
+   DO NOT CHANGE.
+================================= */
+
+const ACCOUNT_LEVELS = [
+
+["FG001",65],
+["FG002",66],
+["FG003",67],
+["FG004",68],
+["FG005",69],
+
+["FG006",70],
+["FG007",70],
+["FG008",70],
+["FG009",70],
+
+["FG010",71],
+["FG011",72],
+["FG012",73],
+["FG013",74],
+["FG014",75],
+["FG015",76],
+["FG016",77],
+
+["FG017",80],
+["FG018",80],
+["FG019",80]
+
 ];
-/* ==========================================
-   SOLD ACCOUNTS
-   ========================================== */
-const SOLD_ACCOUNTS = [
-    {id:"FGS001",level:65},
-    {id:"FGS002",level:67},
-    {id:"FGS003",level:69},
-    {id:"FGS004",level:70},
-    {id:"FGS005",level:71}
+
+
+/* =================================
+   DEMO IMAGE GENERATOR
+
+   These are DEMO URLs.
+
+   Replace FG003-FG019 folders with
+   your actual image repositories
+   when your screenshots are ready.
+================================= */
+
+function generateDemoImages(accountId) {
+
+    return Array.from({length:6}, (_,index) => {
+
+        return `https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Account-Images/refs/heads/main/${accountId}/${index+1}.jpeg`;
+
+    });
+
+}
+
+
+/* =================================
+   AVAILABLE ACCOUNT DATABASE
+================================= */
+
+const AVAILABLE_ACCOUNTS = ACCOUNT_LEVELS.map(([id,level]) => {
+
+    const actualImages = ACTUAL_ACCOUNT_IMAGES[id];
+
+    return {
+
+        id:id,
+
+        level:level,
+
+        title:`Pokémon GO Level ${level} Account`,
+
+        description:`Explore ${id}, a Level ${level} Pokémon GO account. Examine its screenshots and account information before ordering.`,
+
+        price:level <= 70 ? 65 : 78,
+
+        status:"available",
+
+        imageType:actualImages ? "ACTUAL" : "DEMO",
+
+        images:actualImages || generateDemoImages(id)
+
+    };
+
+});
+
+
+/* =================================
+   SOLD ACCOUNT CONFIGURATION
+
+   ALL SOLD IMAGES ARE DEMO LINKS.
+================================= */
+
+const SOLD_ACCOUNT_LEVELS = [
+
+["FGS001",65],
+["FGS002",67],
+["FGS003",69],
+["FGS004",70],
+["FGS005",71]
+
 ];
-/* ==========================================
-   ACCOUNT DATA GENERATION
-   ========================================== */
-AVAILABLE_ACCOUNTS.forEach(account => {
-    if(!account.images) {
-        account.images = Array.from({length:6},(_,index) =>
-            `${IMAGE_CONFIG.DEMO_AVAILABLE_BASE}${account.id}/${index+1}.jpeg`
-        );
-        account.demo = true;
-    }
-    account.title = account.title || `Premium Level ${account.level} Account`;
-    account.description = account.description ||
-        `Explore this Level ${account.level} Pokémon GO account. View all six screenshots before ordering.`;
-    // Level 70 belongs to the $65 category.
-    account.price = account.level <= 70 ? 65 : 78;
-    account.status = "available";
+
+
+const SOLD_ACCOUNTS = SOLD_ACCOUNT_LEVELS.map(([id,level]) => {
+
+    return {
+
+        id:id,
+
+        level:level,
+
+        title:`Pokémon GO Level ${level} Account`,
+
+        description:`${id} is a previously sold Level ${level} Pokémon GO account.`,
+
+        price:level <= 70 ? 65 : 78,
+
+        status:"sold",
+
+        imageType:"DEMO",
+
+        images:generateDemoImages(id)
+
+    };
+
 });
-SOLD_ACCOUNTS.forEach(account => {
-    account.title = `Level ${account.level} Pokémon GO Account`;
-    account.description =
-        `This Level ${account.level} Pokémon GO account has been sold. It remains available for viewing only.`;
-    account.price = account.level <= 70 ? 65 : 78;
-    account.images = Array.from({length:6},(_,index) =>
-        `${IMAGE_CONFIG.DEMO_SOLD_BASE}${account.id}/${index+1}.jpeg`
-    );
-    account.demo = true;
-    account.status = "sold";
-});
+
+
+/* =================================
+   COMBINED ACCOUNT DATABASE
+================================= */
+
 const ALL_ACCOUNTS = [
+
     ...AVAILABLE_ACCOUNTS,
+
     ...SOLD_ACCOUNTS
+
 ];
-/* ==========================================
-   ACCOUNT DISTRIBUTION VALIDATION
-   ========================================== */
-console.assert(AVAILABLE_ACCOUNTS.length === 19,"Available account count error.");
-console.assert(SOLD_ACCOUNTS.length === 5,"Sold account count error.");
-console.assert(ALL_ACCOUNTS.length === 24,"Total account count error.");
-ALL_ACCOUNTS.forEach(account => {
-    console.assert(account.images.length === 6,`Image count error: ${account.id}`);
-});
+
+
+/* =================================
+   ACCOUNT DATA VALIDATION
+================================= */
+
 console.assert(
-    AVAILABLE_ACCOUNTS.filter(a => a.level === 70).length === 4,
-    "Level 70 distribution error."
+    AVAILABLE_ACCOUNTS.length === 19,
+    "Available account count must be 19."
 );
+
 console.assert(
-    AVAILABLE_ACCOUNTS.filter(a => a.level === 80).length === 3,
-    "Level 80 distribution error."
+    SOLD_ACCOUNTS.length === 5,
+    "Sold account count must be 5."
 );
-/* ==========================================
-   TRANSLATIONS
-   ========================================== */
+
+console.assert(
+    ALL_ACCOUNTS.every(account => account.images.length === 6),
+    "Every account must have exactly six images."
+);
+
+
+/* =================================
+   TRANSLATION CONFIGURATION
+================================= */
+
 const TRANSLATIONS = {
-en:{
-home:"Home",accounts:"Available Accounts",blog:"Blog",about:"About",contact:"Contact",reviews:"Reviews",cart:"Shopping Cart",language:"Language",
-pageTitle:'Explore Our <span>Pokémon GO Accounts</span>',
-pageDescription:"Discover premium Pokémon GO accounts, compare account levels, inspect screenshots and choose the account that suits you.",
-availableCount:"Available Accounts",soldCount:"Sold Accounts",levelRange:"Account Level Range",
-marketTitle:"Account Marketplace",filterTitle:"Find Your Account",reset:"Reset Filters",
-searchLabel:"Search Accounts",searchPlaceholder:"Search ID or account level...",
-levelLabel:"Account Level",statusLabel:"Availability",sortLabel:"Sort By",
-priceCategory:"Price Category",customPrice:"Custom Price:",priceNote:"All account prices are displayed in USD.",
-quickLevel:"Quick Level Selection",
-availableTab:"Available (19)",soldTab:"Sold (5)",allTab:"All Accounts (24)",
-important:"Important:",noticeText:"All listed prices are in US dollars. Sold accounts are displayed for reference only and cannot be purchased. Payment is subject to manual review.",
-footerDescription:"Your destination for premium, top-level and stacked Pokémon GO accounts. Buy, sell and explore account swapping opportunities.",
-quickLinks:"Quick Links",categories:"Account Levels",connect:"Connect With Us",rights:"All rights reserved."
+
+en: {
+
+home:"Home",
+accounts:"Accounts",
+blog:"Blog",
+about:"About",
+contact:"Contact",
+reviews:"Reviews",
+cart:"Shopping Cart",
+language:"Language",
+appearance:"Appearance",
+
+pageTitle:'Available <span>Pokémon GO Accounts</span>',
+pageDescription:"Explore our available Pokémon GO accounts. Compare levels, prices and screenshots before choosing the account you want.",
+
+availableAccounts:"Available Accounts",
+soldAccounts:"Sold Accounts",
+accountLevels:"Account Levels",
+screenshots:"Screenshots Per Account",
+
+marketTitle:"Explore Our Accounts",
+marketDescription:"Browse, search and filter the available and sold accounts.",
+
+filterTitle:"Filter Accounts",
+clearFilters:"Clear All Filters",
+
+levelFilter:"Account Level",
+allLevels:"All Levels",
+
+statusFilter:"Account Status",
+allStatus:"All Accounts",
+
+available:"Available",
+sold:"Sold",
+
+priceFilter:"Price Range",
+allPrices:"All Prices",
+
+sortFilter:"Sort By",
+defaultSort:"Default",
+
+searchLabel:"Search Accounts",
+searchPlaceholder:"Search ID or level...",
+
+allAccounts:"All Accounts",
+
+showing:"Showing",
+results:"accounts",
+
+priceNotice:"All prices are displayed in USD.",
+
+noResults:"No accounts found",
+noResultsDesc:"Try changing your filters or search for another account.",
+
+importantTitle:"Important Account Information",
+importantDescription:"Information to help you understand our account listings.",
+
+info1Title:"Account Screenshots",
+info1Text:"Each account has six individual screenshots. View the account details page to examine the full gallery.",
+
+info2Title:"Account Pricing",
+info2Text:"Levels 65–70 cost $65. Levels 71–80 cost $78.",
+
+info3Title:"Sold Accounts",
+info3Text:"Sold accounts remain visible for reference but cannot be purchased or added to the shopping cart.",
+
+quickLinks:"Quick Links",
+customerService:"Customer Service",
+connectWithUs:"Connect With Us",
+
+footerDescription:"Foster Gaming sells and swaps premium, high-level and stacked Pokémon GO accounts."
+
 },
-es:{
-home:"Inicio",accounts:"Cuentas disponibles",blog:"Blog",about:"Nosotros",contact:"Contacto",reviews:"Opiniones",cart:"Carrito",language:"Idioma",
-pageTitle:'Explora nuestras cuentas de <span>Pokémon GO</span>',
-pageDescription:"Descubre cuentas Pokémon GO premium, compara niveles y consulta las capturas.",
-availableCount:"Cuentas disponibles",soldCount:"Cuentas vendidas",levelRange:"Niveles de cuenta",
-marketTitle:"Mercado de cuentas",filterTitle:"Encuentra tu cuenta",reset:"Restablecer filtros",
-searchLabel:"Buscar cuentas",searchPlaceholder:"Buscar ID o nivel...",
-levelLabel:"Nivel de cuenta",statusLabel:"Disponibilidad",sortLabel:"Ordenar",
-priceCategory:"Categoría de precio",customPrice:"Precio personalizado:",priceNote:"Todos los precios están en USD.",
-quickLevel:"Seleccionar nivel",
-availableTab:"Disponibles (19)",soldTab:"Vendidas (5)",allTab:"Todas (24)",
-important:"Importante:",noticeText:"Los precios están en dólares estadounidenses. Las cuentas vendidas solo se muestran como referencia y no se pueden comprar. Los pagos se revisan manualmente.",
-footerDescription:"Tu destino para cuentas Pokémon GO premium y de alto nivel.",
-quickLinks:"Enlaces rápidos",categories:"Niveles",connect:"Contáctanos",rights:"Todos los derechos reservados."
+
+es: {
+
+home:"Inicio",
+accounts:"Cuentas",
+blog:"Blog",
+about:"Nosotros",
+contact:"Contacto",
+reviews:"Reseñas",
+cart:"Carrito",
+language:"Idioma",
+appearance:"Apariencia",
+
+pageTitle:'Cuentas disponibles de <span>Pokémon GO</span>',
+pageDescription:"Explora nuestras cuentas disponibles de Pokémon GO. Compara niveles, precios y capturas antes de elegir.",
+
+availableAccounts:"Cuentas disponibles",
+soldAccounts:"Cuentas vendidas",
+accountLevels:"Niveles de cuenta",
+screenshots:"Capturas por cuenta",
+
+marketTitle:"Explora nuestras cuentas",
+marketDescription:"Busca y filtra las cuentas disponibles y vendidas.",
+
+filterTitle:"Filtrar cuentas",
+clearFilters:"Borrar filtros",
+
+levelFilter:"Nivel de cuenta",
+allLevels:"Todos los niveles",
+
+statusFilter:"Estado",
+allStatus:"Todas las cuentas",
+
+available:"Disponible",
+sold:"Vendida",
+
+priceFilter:"Precio",
+allPrices:"Todos los precios",
+
+sortFilter:"Ordenar",
+defaultSort:"Predeterminado",
+
+searchLabel:"Buscar cuentas",
+searchPlaceholder:"Buscar ID o nivel...",
+
+allAccounts:"Todas las cuentas",
+
+showing:"Mostrando",
+results:"cuentas",
+
+priceNotice:"Todos los precios están en USD.",
+
+noResults:"No se encontraron cuentas",
+noResultsDesc:"Cambia los filtros o intenta otra búsqueda.",
+
+importantTitle:"Información importante",
+importantDescription:"Información sobre nuestras cuentas.",
+
+info1Title:"Capturas de cuentas",
+info1Text:"Cada cuenta tiene seis capturas individuales. Consulta la página de detalles para ver la galería completa.",
+
+info2Title:"Precios",
+info2Text:"Los niveles 65–70 cuestan $65. Los niveles 71–80 cuestan $78.",
+
+info3Title:"Cuentas vendidas",
+info3Text:"Las cuentas vendidas permanecen visibles, pero no se pueden comprar.",
+
+quickLinks:"Enlaces rápidos",
+customerService:"Atención al cliente",
+connectWithUs:"Conéctate con nosotros",
+
+footerDescription:"Foster Gaming vende e intercambia cuentas premium de Pokémon GO."
+
 },
-fr:{
-home:"Accueil",accounts:"Comptes disponibles",blog:"Blog",about:"À propos",contact:"Contact",reviews:"Avis",cart:"Panier",language:"Langue",
-pageTitle:'Explorez nos comptes <span>Pokémon GO</span>',
-pageDescription:"Découvrez des comptes premium, comparez les niveaux et consultez les captures.",
-availableCount:"Comptes disponibles",soldCount:"Comptes vendus",levelRange:"Niveaux des comptes",
-marketTitle:"Marché des comptes",filterTitle:"Trouvez votre compte",reset:"Réinitialiser",
-searchLabel:"Rechercher",searchPlaceholder:"Rechercher un ID ou un niveau...",
-levelLabel:"Niveau",statusLabel:"Disponibilité",sortLabel:"Trier",
-priceCategory:"Catégorie de prix",customPrice:"Prix personnalisé:",priceNote:"Tous les prix sont en USD.",
-quickLevel:"Sélection rapide du niveau",
-availableTab:"Disponibles (19)",soldTab:"Vendus (5)",allTab:"Tous (24)",
-important:"Important:",noticeText:"Les prix sont en dollars américains. Les comptes vendus sont affichés uniquement à titre informatif et ne peuvent pas être achetés. Les paiements sont vérifiés manuellement.",
-footerDescription:"Votre destination pour les comptes Pokémon GO premium.",
-quickLinks:"Liens rapides",categories:"Niveaux",connect:"Contact",rights:"Tous droits réservés."
+
+fr: {
+
+home:"Accueil",
+accounts:"Comptes",
+blog:"Blog",
+about:"À propos",
+contact:"Contact",
+reviews:"Avis",
+cart:"Panier",
+language:"Langue",
+appearance:"Apparence",
+
+pageTitle:'Comptes <span>Pokémon GO disponibles</span>',
+pageDescription:"Découvrez nos comptes Pokémon GO disponibles. Comparez les niveaux, les prix et les captures d'écran.",
+
+availableAccounts:"Comptes disponibles",
+soldAccounts:"Comptes vendus",
+accountLevels:"Niveaux des comptes",
+screenshots:"Captures par compte",
+
+marketTitle:"Explorer nos comptes",
+marketDescription:"Recherchez et filtrez les comptes disponibles et vendus.",
+
+filterTitle:"Filtrer les comptes",
+clearFilters:"Effacer les filtres",
+
+levelFilter:"Niveau du compte",
+allLevels:"Tous les niveaux",
+
+statusFilter:"Disponibilité",
+allStatus:"Tous les comptes",
+
+available:"Disponible",
+sold:"Vendu",
+
+priceFilter:"Prix",
+allPrices:"Tous les prix",
+
+sortFilter:"Trier",
+defaultSort:"Par défaut",
+
+searchLabel:"Rechercher",
+searchPlaceholder:"Rechercher ID ou niveau...",
+
+allAccounts:"Tous les comptes",
+
+showing:"Affichage de",
+results:"comptes",
+
+priceNotice:"Tous les prix sont en USD.",
+
+noResults:"Aucun compte trouvé",
+noResultsDesc:"Modifiez les filtres ou essayez une autre recherche.",
+
+importantTitle:"Informations importantes",
+importantDescription:"Informations sur nos comptes.",
+
+info1Title:"Captures des comptes",
+info1Text:"Chaque compte possède six captures individuelles. Consultez la page de détails pour voir la galerie complète.",
+
+info2Title:"Tarification",
+info2Text:"Les niveaux 65–70 coûtent 65 $. Les niveaux 71–80 coûtent 78 $.",
+
+info3Title:"Comptes vendus",
+info3Text:"Les comptes vendus restent visibles mais ne peuvent pas être achetés.",
+
+quickLinks:"Liens rapides",
+customerService:"Service client",
+connectWithUs:"Nous contacter",
+
+footerDescription:"Foster Gaming vend et échange des comptes Pokémon GO premium."
+
 },
-de:{
-home:"Startseite",accounts:"Verfügbare Konten",blog:"Blog",about:"Über uns",contact:"Kontakt",reviews:"Bewertungen",cart:"Warenkorb",language:"Sprache",
-pageTitle:'Entdecke unsere <span>Pokémon GO Accounts</span>',
-pageDescription:"Entdecke Premium-Accounts, vergleiche Level und sieh dir Screenshots an.",
-availableCount:"Verfügbare Accounts",soldCount:"Verkaufte Accounts",levelRange:"Account-Level",
-marketTitle:"Account-Marktplatz",filterTitle:"Finde deinen Account",reset:"Filter zurücksetzen",
-searchLabel:"Accounts suchen",searchPlaceholder:"ID oder Level suchen...",
-levelLabel:"Account-Level",statusLabel:"Verfügbarkeit",sortLabel:"Sortieren",
-priceCategory:"Preiskategorie",customPrice:"Eigener Preis:",priceNote:"Alle Preise werden in USD angezeigt.",
-quickLevel:"Level auswählen",
-availableTab:"Verfügbar (19)",soldTab:"Verkauft (5)",allTab:"Alle Accounts (24)",
-important:"Wichtig:",noticeText:"Alle Preise sind in US-Dollar. Verkaufte Accounts dienen nur zur Ansicht und können nicht gekauft werden. Zahlungen werden manuell geprüft.",
-footerDescription:"Deine Anlaufstelle für hochwertige Pokémon GO Accounts.",
-quickLinks:"Schnelllinks",categories:"Account-Level",connect:"Kontakt",rights:"Alle Rechte vorbehalten."
+
+de: {
+
+home:"Startseite",
+accounts:"Konten",
+blog:"Blog",
+about:"Über uns",
+contact:"Kontakt",
+reviews:"Bewertungen",
+cart:"Warenkorb",
+language:"Sprache",
+appearance:"Darstellung",
+
+pageTitle:'Verfügbare <span>Pokémon GO Konten</span>',
+pageDescription:"Entdecke unsere verfügbaren Pokémon GO Konten. Vergleiche Stufen, Preise und Screenshots.",
+
+availableAccounts:"Verfügbare Konten",
+soldAccounts:"Verkaufte Konten",
+accountLevels:"Kontostufen",
+screenshots:"Screenshots pro Konto",
+
+marketTitle:"Unsere Konten entdecken",
+marketDescription:"Durchsuche und filtere verfügbare und verkaufte Konten.",
+
+filterTitle:"Konten filtern",
+clearFilters:"Filter löschen",
+
+levelFilter:"Kontostufe",
+allLevels:"Alle Stufen",
+
+statusFilter:"Kontostatus",
+allStatus:"Alle Konten",
+
+available:"Verfügbar",
+sold:"Verkauft",
+
+priceFilter:"Preis",
+allPrices:"Alle Preise",
+
+sortFilter:"Sortieren",
+defaultSort:"Standard",
+
+searchLabel:"Konten suchen",
+searchPlaceholder:"ID oder Stufe suchen...",
+
+allAccounts:"Alle Konten",
+
+showing:"Anzeigen",
+results:"Konten",
+
+priceNotice:"Alle Preise sind in USD.",
+
+noResults:"Keine Konten gefunden",
+noResultsDesc:"Ändere die Filter oder starte eine neue Suche.",
+
+importantTitle:"Wichtige Informationen",
+importantDescription:"Informationen zu unseren Konten.",
+
+info1Title:"Konto-Screenshots",
+info1Text:"Jedes Konto verfügt über sechs Screenshots. Die vollständige Galerie findest du auf der Detailseite.",
+
+info2Title:"Preise",
+info2Text:"Stufen 65–70 kosten 65 $. Stufen 71–80 kosten 78 $.",
+
+info3Title:"Verkaufte Konten",
+info3Text:"Verkaufte Konten bleiben sichtbar, können aber nicht gekauft werden.",
+
+quickLinks:"Schnelllinks",
+customerService:"Kundenservice",
+connectWithUs:"Kontakt",
+
+footerDescription:"Foster Gaming verkauft und tauscht hochwertige Pokémon GO Konten."
+
 },
-pt:{
-home:"Início",accounts:"Contas disponíveis",blog:"Blog",about:"Sobre",contact:"Contato",reviews:"Avaliações",cart:"Carrinho",language:"Idioma",
-pageTitle:'Explore nossas contas <span>Pokémon GO</span>',
-pageDescription:"Descubra contas premium, compare níveis e veja capturas de tela.",
-availableCount:"Contas disponíveis",soldCount:"Contas vendidas",levelRange:"Níveis das contas",
-marketTitle:"Mercado de contas",filterTitle:"Encontre sua conta",reset:"Limpar filtros",
-searchLabel:"Pesquisar contas",searchPlaceholder:"Pesquisar ID ou nível...",
-levelLabel:"Nível da conta",statusLabel:"Disponibilidade",sortLabel:"Ordenar",
-priceCategory:"Categoria de preço",customPrice:"Preço personalizado:",priceNote:"Todos os preços estão em USD.",
-quickLevel:"Seleção rápida de nível",
-availableTab:"Disponíveis (19)",soldTab:"Vendidas (5)",allTab:"Todas (24)",
-important:"Importante:",noticeText:"Os preços estão em dólares americanos. Contas vendidas são apenas para visualização e não podem ser compradas. Os pagamentos são revisados manualmente.",
-footerDescription:"Seu destino para contas Pokémon GO premium.",
-quickLinks:"Links rápidos",categories:"Níveis",connect:"Contato",rights:"Todos os direitos reservados."
+
+pt: {
+
+home:"Início",
+accounts:"Contas",
+blog:"Blog",
+about:"Sobre",
+contact:"Contato",
+reviews:"Avaliações",
+cart:"Carrinho",
+language:"Idioma",
+appearance:"Aparência",
+
+pageTitle:'Contas <span>Pokémon GO disponíveis</span>',
+pageDescription:"Explore nossas contas disponíveis de Pokémon GO. Compare níveis, preços e capturas de tela.",
+
+availableAccounts:"Contas disponíveis",
+soldAccounts:"Contas vendidas",
+accountLevels:"Níveis das contas",
+screenshots:"Capturas por conta",
+
+marketTitle:"Explore nossas contas",
+marketDescription:"Pesquise e filtre contas disponíveis e vendidas.",
+
+filterTitle:"Filtrar contas",
+clearFilters:"Limpar filtros",
+
+levelFilter:"Nível da conta",
+allLevels:"Todos os níveis",
+
+statusFilter:"Status da conta",
+allStatus:"Todas as contas",
+
+available:"Disponível",
+sold:"Vendida",
+
+priceFilter:"Faixa de preço",
+allPrices:"Todos os preços",
+
+sortFilter:"Ordenar",
+defaultSort:"Padrão",
+
+searchLabel:"Pesquisar contas",
+searchPlaceholder:"Pesquisar ID ou nível...",
+
+allAccounts:"Todas as contas",
+
+showing:"Mostrando",
+results:"contas",
+
+priceNotice:"Todos os preços estão em USD.",
+
+noResults:"Nenhuma conta encontrada",
+noResultsDesc:"Altere os filtros ou tente outra pesquisa.",
+
+importantTitle:"Informações importantes",
+importantDescription:"Informações sobre nossas contas.",
+
+info1Title:"Capturas das contas",
+info1Text:"Cada conta possui seis capturas individuais. Acesse a página de detalhes para visualizar a galeria completa.",
+
+info2Title:"Preços",
+info2Text:"Níveis 65–70 custam $65. Níveis 71–80 custam $78.",
+
+info3Title:"Contas vendidas",
+info3Text:"As contas vendidas permanecem visíveis, mas não podem ser compradas.",
+
+quickLinks:"Links rápidos",
+customerService:"Atendimento ao cliente",
+connectWithUs:"Conecte-se conosco",
+
+footerDescription:"Foster Gaming vende e troca contas premium de Pokémon GO."
+
 },
-ar:{
-home:"الرئيسية",accounts:"الحسابات المتاحة",blog:"المدونة",about:"من نحن",contact:"اتصل بنا",reviews:"التقييمات",cart:"السلة",language:"اللغة",
-pageTitle:'استكشف حسابات <span>Pokémon GO</span>',
-pageDescription:"اكتشف الحسابات المميزة وقارن المستويات وشاهد الصور.",
-availableCount:"الحسابات المتاحة",soldCount:"الحسابات المباعة",levelRange:"مستويات الحسابات",
-marketTitle:"سوق الحسابات",filterTitle:"ابحث عن حسابك",reset:"إعادة ضبط الفلاتر",
-searchLabel:"البحث عن الحسابات",searchPlaceholder:"ابحث عن المعرف أو المستوى...",
-levelLabel:"مستوى الحساب",statusLabel:"التوفر",sortLabel:"الترتيب",
-priceCategory:"فئة السعر",customPrice:"سعر مخصص:",priceNote:"جميع الأسعار بالدولار الأمريكي.",
-quickLevel:"اختيار المستوى",
-availableTab:"متاح (19)",soldTab:"مباع (5)",allTab:"جميع الحسابات (24)",
-important:"مهم:",noticeText:"الأسعار بالدولار الأمريكي. الحسابات المباعة معروضة للمشاهدة فقط ولا يمكن شراؤها. تتم مراجعة المدفوعات يدوياً.",
-footerDescription:"وجهتك للحسابات المميزة في Pokémon GO.",
-quickLinks:"روابط سريعة",categories:"مستويات الحسابات",connect:"تواصل معنا",rights:"جميع الحقوق محفوظة."
+
+ar: {
+
+home:"الرئيسية",
+accounts:"الحسابات",
+blog:"المدونة",
+about:"من نحن",
+contact:"اتصل بنا",
+reviews:"التقييمات",
+cart:"سلة التسوق",
+language:"اللغة",
+appearance:"المظهر",
+
+pageTitle:'حسابات <span>Pokémon GO المتاحة</span>',
+pageDescription:"استكشف حسابات Pokémon GO المتاحة وقارن المستويات والأسعار ولقطات الشاشة.",
+
+availableAccounts:"الحسابات المتاحة",
+soldAccounts:"الحسابات المباعة",
+accountLevels:"مستويات الحسابات",
+screenshots:"صور لكل حساب",
+
+marketTitle:"استكشف حساباتنا",
+marketDescription:"ابحث وقم بتصفية الحسابات المتاحة والمباعة.",
+
+filterTitle:"تصفية الحسابات",
+clearFilters:"مسح جميع الفلاتر",
+
+levelFilter:"مستوى الحساب",
+allLevels:"جميع المستويات",
+
+statusFilter:"حالة الحساب",
+allStatus:"جميع الحسابات",
+
+available:"متاح",
+sold:"مباع",
+
+priceFilter:"نطاق السعر",
+allPrices:"جميع الأسعار",
+
+sortFilter:"ترتيب",
+defaultSort:"افتراضي",
+
+searchLabel:"البحث عن الحسابات",
+searchPlaceholder:"ابحث عن المعرف أو المستوى...",
+
+allAccounts:"جميع الحسابات",
+
+showing:"عرض",
+results:"حسابات",
+
+priceNotice:"جميع الأسعار بالدولار الأمريكي.",
+
+noResults:"لم يتم العثور على حسابات",
+noResultsDesc:"غيّر الفلاتر أو حاول البحث مرة أخرى.",
+
+importantTitle:"معلومات مهمة",
+importantDescription:"معلومات حول حساباتنا.",
+
+info1Title:"صور الحسابات",
+info1Text:"يحتوي كل حساب على ست صور منفصلة. افتح صفحة التفاصيل لمشاهدة المعرض الكامل.",
+
+info2Title:"أسعار الحسابات",
+info2Text:"المستويات 65–70 بسعر 65 دولاراً. والمستويات 71–80 بسعر 78 دولاراً.",
+
+info3Title:"الحسابات المباعة",
+info3Text:"تبقى الحسابات المباعة ظاهرة ولكن لا يمكن شراؤها.",
+
+quickLinks:"روابط سريعة",
+customerService:"خدمة العملاء",
+connectWithUs:"تواصل معنا",
+
+footerDescription:"تبيع Foster Gaming حسابات Pokémon GO المميزة وتتبادلها."
+
 },
-it:{
-home:"Home",accounts:"Account disponibili",blog:"Blog",about:"Chi siamo",contact:"Contatti",reviews:"Recensioni",cart:"Carrello",language:"Lingua",
-pageTitle:'Esplora i nostri account <span>Pokémon GO</span>',
-pageDescription:"Scopri account premium, confronta i livelli e visualizza gli screenshot.",
-availableCount:"Account disponibili",soldCount:"Account venduti",levelRange:"Livelli account",
-marketTitle:"Mercato account",filterTitle:"Trova il tuo account",reset:"Reimposta filtri",
-searchLabel:"Cerca account",searchPlaceholder:"Cerca ID o livello...",
-levelLabel:"Livello",statusLabel:"Disponibilità",sortLabel:"Ordina",
-priceCategory:"Categoria prezzo",customPrice:"Prezzo personalizzato:",priceNote:"Tutti i prezzi sono in USD.",
-quickLevel:"Selezione rapida livello",
-availableTab:"Disponibili (19)",soldTab:"Venduti (5)",allTab:"Tutti (24)",
-important:"Importante:",noticeText:"I prezzi sono in dollari USA. Gli account venduti sono solo per visualizzazione e non possono essere acquistati. I pagamenti vengono verificati manualmente.",
-footerDescription:"La tua destinazione per account Pokémon GO premium.",
-quickLinks:"Link rapidi",categories:"Livelli account",connect:"Contattaci",rights:"Tutti i diritti riservati."
+
+it: {
+
+home:"Home",
+accounts:"Account",
+blog:"Blog",
+about:"Chi siamo",
+contact:"Contatti",
+reviews:"Recensioni",
+cart:"Carrello",
+language:"Lingua",
+appearance:"Aspetto",
+
+pageTitle:'Account <span>Pokémon GO disponibili</span>',
+pageDescription:"Esplora gli account Pokémon GO disponibili. Confronta livelli, prezzi e screenshot.",
+
+availableAccounts:"Account disponibili",
+soldAccounts:"Account venduti",
+accountLevels:"Livelli degli account",
+screenshots:"Screenshot per account",
+
+marketTitle:"Esplora i nostri account",
+marketDescription:"Cerca e filtra gli account disponibili e venduti.",
+
+filterTitle:"Filtra account",
+clearFilters:"Cancella filtri",
+
+levelFilter:"Livello account",
+allLevels:"Tutti i livelli",
+
+statusFilter:"Stato account",
+allStatus:"Tutti gli account",
+
+available:"Disponibile",
+sold:"Venduto",
+
+priceFilter:"Fascia di prezzo",
+allPrices:"Tutti i prezzi",
+
+sortFilter:"Ordina",
+defaultSort:"Predefinito",
+
+searchLabel:"Cerca account",
+searchPlaceholder:"Cerca ID o livello...",
+
+allAccounts:"Tutti gli account",
+
+showing:"Visualizzazione",
+results:"account",
+
+priceNotice:"Tutti i prezzi sono in USD.",
+
+noResults:"Nessun account trovato",
+noResultsDesc:"Modifica i filtri o prova un'altra ricerca.",
+
+importantTitle:"Informazioni importanti",
+importantDescription:"Informazioni sui nostri account.",
+
+info1Title:"Screenshot degli account",
+info1Text:"Ogni account dispone di sei screenshot individuali. Visita la pagina dei dettagli per la galleria completa.",
+
+info2Title:"Prezzi",
+info2Text:"I livelli 65–70 costano $65. I livelli 71–80 costano $78.",
+
+info3Title:"Account venduti",
+info3Text:"Gli account venduti restano visibili ma non possono essere acquistati.",
+
+quickLinks:"Link rapidi",
+customerService:"Servizio clienti",
+connectWithUs:"Contattaci",
+
+footerDescription:"Foster Gaming vende e scambia account Pokémon GO premium."
+
 },
-zh:{
-home:"首页",accounts:"可用账号",blog:"博客",about:"关于我们",contact:"联系我们",reviews:"客户评价",cart:"购物车",language:"语言",
-pageTitle:'探索我们的 <span>Pokémon GO</span> 账号',
-pageDescription:"探索高级账号，比较等级并查看账号截图。",
-availableCount:"可用账号",soldCount:"已售账号",levelRange:"账号等级",
-marketTitle:"账号市场",filterTitle:"查找你的账号",reset:"重置筛选",
-searchLabel:"搜索账号",searchPlaceholder:"搜索ID或等级...",
-levelLabel:"账号等级",statusLabel:"状态",sortLabel:"排序",
-priceCategory:"价格类别",customPrice:"自定义价格:",priceNote:"所有价格均以美元显示。",
-quickLevel:"快速选择等级",
-availableTab:"可用 (19)",soldTab:"已售 (5)",allTab:"全部 (24)",
-important:"重要提示:",noticeText:"所有价格均为美元。已售账号仅供查看，无法购买。付款需要人工审核。",
-footerDescription:"你的高级 Pokémon GO 账号购买目的地。",
-quickLinks:"快速链接",categories:"账号等级",connect:"联系我们",rights:"版权所有。"
+
+zh: {
+
+home:"首页",
+accounts:"账号",
+blog:"博客",
+about:"关于我们",
+contact:"联系我们",
+reviews:"评价",
+cart:"购物车",
+language:"语言",
+appearance:"外观",
+
+pageTitle:'可用的 <span>Pokémon GO 账号</span>',
+pageDescription:"浏览可用的 Pokémon GO 账号，比较等级、价格和截图。",
+
+availableAccounts:"可用账号",
+soldAccounts:"已售账号",
+accountLevels:"账号等级",
+screenshots:"每个账号的截图",
+
+marketTitle:"浏览我们的账号",
+marketDescription:"搜索和筛选可用及已售账号。",
+
+filterTitle:"筛选账号",
+clearFilters:"清除所有筛选",
+
+levelFilter:"账号等级",
+allLevels:"所有等级",
+
+statusFilter:"账号状态",
+allStatus:"所有账号",
+
+available:"可用",
+sold:"已售",
+
+priceFilter:"价格范围",
+allPrices:"所有价格",
+
+sortFilter:"排序",
+defaultSort:"默认",
+
+searchLabel:"搜索账号",
+searchPlaceholder:"搜索编号或等级...",
+
+allAccounts:"所有账号",
+
+showing:"显示",
+results:"个账号",
+
+priceNotice:"所有价格均以美元显示。",
+
+noResults:"没有找到账号",
+noResultsDesc:"请更改筛选条件或尝试其他搜索。",
+
+importantTitle:"重要账号信息",
+importantDescription:"帮助您了解账号列表的信息。",
+
+info1Title:"账号截图",
+info1Text:"每个账号都有六张独立截图。请打开账号详情页面查看完整图片库。",
+
+info2Title:"账号价格",
+info2Text:"等级65–70价格为65美元。等级71–80价格为78美元。",
+
+info3Title:"已售账号",
+info3Text:"已售账号仍然显示，但不能购买或加入购物车。",
+
+quickLinks:"快速链接",
+customerService:"客户服务",
+connectWithUs:"联系我们",
+
+footerDescription:"Foster Gaming 销售和交换高级 Pokémon GO 账号。"
+
 }
+
 };
-/* ==========================================
-   THEME
-   ========================================== */
-function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme",theme);
-    localStorage.setItem("foster_theme",theme);
-    document.getElementById("themeButton").textContent =
-        theme === "dark" ? "☀️" : "🌙";
-}
-function toggleTheme() {
-    const current = localStorage.getItem("foster_theme") || "light";
-    applyTheme(current === "dark" ? "light" : "dark");
-}
-applyTheme(localStorage.getItem("foster_theme") || "light");
-document.getElementById("themeButton").addEventListener("click",toggleTheme);
-document.getElementById("drawerTheme").addEventListener("click",toggleTheme);
-/* ==========================================
-   LANGUAGE
-   ========================================== */
-function changeLanguage(language) {
-    const dictionary = TRANSLATIONS[language] || TRANSLATIONS.en;
+
+
+/* =================================
+   LANGUAGE MANAGEMENT
+================================= */
+
+function setLanguage(language) {
+
+    if (!TRANSLATIONS[language]) {
+
+        language = "en";
+
+    }
+
     localStorage.setItem("foster_language",language);
+
     document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+    document.documentElement.dir =
+    language === "ar" ? "rtl" : "ltr";
+
+
     document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        if(dictionary[key]) {
-            element.innerHTML = dictionary[key];
+
+        const key = element.getAttribute("data-i18n");
+
+        const translated = TRANSLATIONS[language][key];
+
+        if (translated !== undefined) {
+
+            element.innerHTML = translated;
+
         }
+
     });
+
+
     document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-        const key = element.dataset.i18nPlaceholder;
-        if(dictionary[key]) {
-            element.placeholder = dictionary[key];
+
+        const key = element.getAttribute("data-i18n-placeholder");
+
+        const translated = TRANSLATIONS[language][key];
+
+        if (translated !== undefined) {
+
+            element.placeholder = translated;
+
         }
+
     });
-    document.getElementById("languageSelect").value = language;
-    document.querySelectorAll(".language-mobile").forEach(select => {
-        select.value = language;
-    });
+
+
+    document.getElementById("headerLanguage").value = language;
+
+    document.getElementById("drawerLanguage").value = language;
+
+
+    renderAccounts();
+
 }
-document.getElementById("languageSelect").addEventListener("change",e => {
-    changeLanguage(e.target.value);
-});
-document.querySelectorAll(".language-mobile").forEach(select => {
-    select.addEventListener("change",e => changeLanguage(e.target.value));
-});
-changeLanguage(localStorage.getItem("foster_language") || "en");
-/* ==========================================
-   CART
-   ========================================== */
-function getCart() {
-    try {
-        return JSON.parse(localStorage.getItem("foster_cart")) || [];
-    } catch(error) {
-        return [];
+
+
+/* =================================
+   THEME MANAGEMENT
+================================= */
+
+function setTheme(theme) {
+
+    if (theme !== "dark") {
+
+        theme = "light";
+
     }
-}
-function saveCart(cart) {
-    localStorage.setItem("foster_cart",JSON.stringify(cart));
-    updateCartCount();
-}
-function updateCartCount() {
-    const count = getCart().reduce(
-        (total,item) => total + (Number(item.quantity) || 1),
-        0
+
+    document.body.classList.toggle(
+        "dark",
+        theme === "dark"
     );
-    document.getElementById("cartCount").textContent = count;
+
+    localStorage.setItem("foster_theme",theme);
+
+    document.getElementById("themeButton").textContent =
+    theme === "dark" ? "☀" : "☾";
+
+    document.getElementById("drawerTheme").value = theme;
+
 }
-function addToCart(accountId) {
-    const account = AVAILABLE_ACCOUNTS.find(item => item.id === accountId);
-    // Sold accounts cannot be added to the cart.
-    if(!account) {
-        showToast("This account is unavailable for purchase.");
-        return;
+
+
+/* =================================
+   CART MANAGEMENT
+
+   Shared with other website pages.
+================================= */
+
+function getCart() {
+
+    try {
+
+        const cart = JSON.parse(
+            localStorage.getItem("foster_cart") || "[]"
+        );
+
+        return Array.isArray(cart) ? cart : [];
+
     }
+
+    catch(error) {
+
+        return [];
+
+    }
+
+}
+
+
+function updateCartCount() {
+
     const cart = getCart();
-    if(cart.some(item => item.id === accountId)) {
+
+    const count = cart.reduce((total,item) => {
+
+        return total + (Number(item.quantity) || 1);
+
+    },0);
+
+    document.getElementById("cartCount").textContent =
+    count > 0 ? count : "";
+
+}
+
+
+function addToCart(accountId) {
+
+    const account = AVAILABLE_ACCOUNTS.find(
+        item => item.id === accountId
+    );
+
+    if (!account || account.status !== "available") {
+
+        showToast("This account is not available.");
+
+        return;
+
+    }
+
+
+    let cart = getCart();
+
+
+    const existing = cart.find(
+        item => item.id === accountId
+    );
+
+
+    if (existing) {
+
         showToast("This account is already in your cart.");
+
         return;
+
     }
+
+
     cart.push({
+
         id:account.id,
+
         level:account.level,
+
         title:account.title,
+
         price:account.price,
+
         image:account.images[0],
+
         quantity:1
+
     });
-    saveCart(cart);
-    showToast(account.id + " added to your cart!");
+
+
+    localStorage.setItem(
+        "foster_cart",
+        JSON.stringify(cart)
+    );
+
+
+    updateCartCount();
+
+    showToast("Account added to your cart!");
+
 }
-/* ==========================================
-   FILTER ELEMENTS
-   ========================================== */
-const searchInput = document.getElementById("searchInput");
-const levelFilter = document.getElementById("levelFilter");
-const statusFilter = document.getElementById("statusFilter");
-const sortFilter = document.getElementById("sortFilter");
-const priceCategory = document.getElementById("priceCategory");
-const minPrice = document.getElementById("minPrice");
-const maxPrice = document.getElementById("maxPrice");
-const accountGrid = document.getElementById("accountGrid");
-let activeStatus = "available";
-let activeLevel = "all";
-/* ==========================================
-   GENERATE ALL LEVEL OPTIONS
-   ========================================== */
-function generateLevelFilters() {
-    for(let level=65;level<=80;level++) {
+
+
+/* =================================
+   ACCOUNT LEVEL FILTERS
+
+   Every level 65-80 appears,
+   including levels 78 and 79.
+================================= */
+
+function initializeLevelFilters() {
+
+    const select = document.getElementById("levelFilter");
+
+    for(let level=65; level<=80; level++) {
+
         const option = document.createElement("option");
+
         option.value = level;
+
         option.textContent = `Level ${level}`;
-        levelFilter.appendChild(option);
+
+        select.appendChild(option);
+
     }
-    const buttons = document.getElementById("levelButtons");
-    buttons.innerHTML = `<button class="level-btn active" data-level="all">All</button>`;
-    for(let level=65;level<=80;level++) {
-        const button = document.createElement("button");
-        button.className = "level-btn";
-        button.dataset.level = level;
-        button.textContent = level;
-        buttons.appendChild(button);
-    }
+
 }
-generateLevelFilters();
-/* ==========================================
-   ACCOUNT CARD DISPLAY
-   ========================================== */
-function renderAccounts() {
-    const search = searchInput.value.trim().toLowerCase();
-    let results = ALL_ACCOUNTS.filter(account => {
-        const matchesSearch =
-            account.id.toLowerCase().includes(search) ||
-            account.title.toLowerCase().includes(search) ||
-            String(account.level).includes(search);
-        const matchesLevel =
-            activeLevel === "all" ||
-            account.level === Number(activeLevel);
-        const matchesStatus =
-            activeStatus === "all" ||
-            account.status === activeStatus;
-        const matchesPrice =
-            priceCategory.value === "all" ||
-            account.price === Number(priceCategory.value);
-        const matchesMin =
-            minPrice.value === "" ||
-            account.price >= Number(minPrice.value);
-        const matchesMax =
-            maxPrice.value === "" ||
-            account.price <= Number(maxPrice.value);
-        return (
-            matchesSearch &&
-            matchesLevel &&
-            matchesStatus &&
-            matchesPrice &&
-            matchesMin &&
-            matchesMax
-        );
-    });
-    /* SORTING */
-    switch(sortFilter.value) {
-        case "price-low":
-            results.sort((a,b) => a.price-b.price);
-            break;
-        case "price-high":
-            results.sort((a,b) => b.price-a.price);
-            break;
-        case "level-low":
-            results.sort((a,b) => a.level-b.level);
-            break;
-        case "level-high":
-            results.sort((a,b) => b.level-a.level);
-            break;
+
+
+/* =================================
+   FILTER STATE
+================================= */
+
+let activeCategory = "all";
+
+
+/* =================================
+   ACCOUNT FILTERING
+================================= */
+
+function getFilteredAccounts() {
+
+    let accounts = [...ALL_ACCOUNTS];
+
+
+    const level =
+    document.getElementById("levelFilter").value;
+
+    const status =
+    document.getElementById("statusFilter").value;
+
+    const price =
+    document.getElementById("priceFilter").value;
+
+    const search =
+    document.getElementById("searchInput").value
+    .trim()
+    .toLowerCase();
+
+    const sort =
+    document.getElementById("sortFilter").value;
+
+
+    if(level !== "all") {
+
+        accounts = accounts.filter(account => {
+
+            return account.level === Number(level);
+
+        });
+
     }
-    /* RESULTS COUNT */
-    document.getElementById("resultsCount").textContent =
-        `Showing ${results.length} of ${ALL_ACCOUNTS.length} accounts`;
-    /* EMPTY STATE */
-    if(results.length === 0) {
-        accountGrid.innerHTML = `
-            <div class="empty-state">
-                <div class="empty-icon">🔎</div>
-                <h3>No accounts found</h3>
-                <p>Try changing your search or filter settings.</p>
+
+
+    if(status !== "all") {
+
+        accounts = accounts.filter(account => {
+
+            return account.status === status;
+
+        });
+
+    }
+
+
+    if(activeCategory !== "all") {
+
+        accounts = accounts.filter(account => {
+
+            return account.status === activeCategory;
+
+        });
+
+    }
+
+
+    if(price !== "all") {
+
+        accounts = accounts.filter(account => {
+
+            return account.price === Number(price);
+
+        });
+
+    }
+
+
+    if(search) {
+
+        accounts = accounts.filter(account => {
+
+            const searchable = [
+
+                account.id,
+
+                account.title,
+
+                account.level.toString(),
+
+                account.description
+
+            ].join(" ").toLowerCase();
+
+            return searchable.includes(search);
+
+        });
+
+    }
+
+
+    if(sort === "low") {
+
+        accounts.sort((a,b) => a.price-b.price);
+
+    }
+
+    else if(sort === "high") {
+
+        accounts.sort((a,b) => b.price-a.price);
+
+    }
+
+    else if(sort === "levelLow") {
+
+        accounts.sort((a,b) => a.level-b.level);
+
+    }
+
+    else if(sort === "levelHigh") {
+
+        accounts.sort((a,b) => b.level-a.level);
+
+    }
+
+
+    return accounts;
+
+}
+
+
+/* =================================
+   ACCOUNT CARD GENERATOR
+================================= */
+
+function createAccountCard(account) {
+
+    const sold = account.status === "sold";
+
+    const description =
+    account.description;
+
+    const imageLabel =
+    account.imageType === "ACTUAL"
+    ? "ACTUAL IMAGES"
+    : "DEMO IMAGES";
+
+
+    return `
+
+    <article class="account-card ${sold ? "sold" : ""}">
+
+
+        <div class="account-image">
+
+
+            <img
+
+                src="${account.images[0]}"
+
+                alt="${account.id} Pokémon GO account screenshot"
+
+                loading="lazy"
+
+                onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22250%22 viewBox=%220 0 400 250%22%3E%3Crect width=%22400%22 height=%22250%22 fill=%22%23eeeeee%22/%3E%3Ctext x=%22200%22 y=%22125%22 text-anchor=%22middle%22 fill=%22%23777777%22 font-size=%2220%22%3EImage unavailable%3C/text%3E%3C/svg%3E';"
+
+            >
+
+
+            <span class="level-badge">
+
+                LEVEL ${account.level}
+
+            </span>
+
+
+            <span class="status-badge ${sold ? "status-sold" : "status-available"}">
+
+                ${sold ? "SOLD" : "AVAILABLE"}
+
+            </span>
+
+
+            <span class="image-type">
+
+                ${imageLabel}
+
+            </span>
+
+
+        </div>
+
+
+        <div class="account-info">
+
+
+            <h3>
+
+                Pokémon GO Level ${account.level}
+
+            </h3>
+
+
+            <div class="account-id">
+
+                ACCOUNT ID: ${account.id}
+
             </div>
-        `;
-        return;
-    }
-    /* RENDER CARDS */
-    accountGrid.innerHTML = results.map(account => {
-        const isSold = account.status === "sold";
-        return `
-            <article class="account-card">
-                <div class="account-image">
-                    <span class="level-badge">
-                        LEVEL ${account.level}
-                    </span>
-                    <span class="status-badge ${isSold ? "sold" : ""}">
-                        ${isSold ? "SOLD" : "AVAILABLE"}
-                    </span>
-                    <img
-                        src="${account.images[0]}"
-                        alt="${account.id} Pokémon GO account screenshot"
-                        loading="lazy"
-                        onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
+
+
+            <p class="account-description">
+
+                ${description}
+
+            </p>
+
+
+            <div class="account-meta">
+
+
+                <div class="account-price">
+
+                    $${account.price}
+
+                </div>
+
+
+                <div class="account-level-text">
+
+                    Level ${account.level}
+
+                </div>
+
+
+            </div>
+
+
+            <div class="card-buttons">
+
+
+                <a
+
+                    href="account-details.html?id=${account.id}"
+
+                    class="btn btn-outline"
+
+                >
+
+                    View Details
+
+                </a>
+
+
+                ${
+                    sold
+
+                    ?
+
+                    `<button class="btn btn-outline" disabled>
+
+                        SOLD OUT
+
+                    </button>`
+
+                    :
+
+                    `<button
+
+                        class="btn btn-primary"
+
+                        onclick="addToCart('${account.id}')"
+
                     >
-                    <div class="image-fallback" style="display:none">
-                        <div>
-                            📷<br><br>
-                            Screenshot unavailable.<br>
-                            Check the GitHub image URL.
-                        </div>
-                    </div>
-                </div>
-                <div class="account-content">
-                    <h3>${account.title}</h3>
-                    <div class="account-id">
-                        ${account.id} • Level ${account.level}
-                    </div>
-                    <p class="account-description">
-                        ${account.description}
-                    </p>
-                    <div class="account-info">
-                        <div class="account-price">
-                            $${account.price}
-                            <small>USD</small>
-                        </div>
-                        <div class="level-text">
-                            Level ${account.level}
-                        </div>
-                    </div>
-                    <div class="card-actions">
-                        <a
-                            class="btn btn-outline"
-                            href="account-details.html?id=${account.id}"
-                        >
-                            View Details
-                        </a>
-                        ${
-                            isSold
-                            ?
-                            `<button class="btn btn-outline" disabled>SOLD</button>`
-                            :
-                            `<button class="btn btn-red" onclick="addToCart('${account.id}')">+ Add to Cart</button>`
-                        }
-                    </div>
-                    ${
-                        isSold
-                        ?
-                        `<div class="sold-notice">This account has already been sold.</div>`
-                        :
-                        ``
-                    }
-                </div>
-            </article>
-        `;
-    }).join("");
+
+                        Add to Cart
+
+                    </button>`
+
+                }
+
+
+            </div>
+
+
+            ${
+                sold
+
+                ?
+
+                `<div class="sold-message">
+
+                    THIS ACCOUNT HAS BEEN SOLD
+
+                </div>`
+
+                :
+
+                ""
+
+            }
+
+
+        </div>
+
+
+    </article>
+
+    `;
+
 }
-/* ==========================================
-   FILTER EVENT LISTENERS
-   ========================================== */
-searchInput.addEventListener("input",renderAccounts);
-levelFilter.addEventListener("change",() => {
-    activeLevel = levelFilter.value;
-    syncLevelButtons();
-    renderAccounts();
-});
-statusFilter.addEventListener("change",() => {
-    activeStatus = statusFilter.value;
-    syncStatusTabs();
-    renderAccounts();
-});
-sortFilter.addEventListener("change",renderAccounts);
-priceCategory.addEventListener("change",renderAccounts);
-minPrice.addEventListener("input",renderAccounts);
-maxPrice.addEventListener("input",renderAccounts);
-/* ==========================================
-   QUICK LEVEL BUTTONS
-   ========================================== */
-document.getElementById("levelButtons").addEventListener("click",e => {
-    const button = e.target.closest("[data-level]");
-    if(!button) return;
-    activeLevel = button.dataset.level;
-    levelFilter.value = activeLevel;
-    syncLevelButtons();
-    renderAccounts();
-});
-function syncLevelButtons() {
-    document.querySelectorAll(".level-btn").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.level === String(activeLevel)
-        );
-    });
-}
-/* ==========================================
-   STATUS TABS
-   ========================================== */
-document.querySelectorAll(".status-tab").forEach(button => {
-    button.addEventListener("click",() => {
-        activeStatus = button.dataset.status;
-        statusFilter.value = activeStatus;
-        syncStatusTabs();
-        renderAccounts();
-    });
-});
-function syncStatusTabs() {
-    document.querySelectorAll(".status-tab").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.status === activeStatus
-        );
-    });
-}
-/* ==========================================
-   RESET FILTERS
-   ========================================== */
-document.getElementById("resetFilters").addEventListener("click",() => {
-    searchInput.value = "";
-    levelFilter.value = "all";
-    statusFilter.value = "available";
-    sortFilter.value = "default";
-    priceCategory.value = "all";
-    minPrice.value = "";
-    maxPrice.value = "";
-    activeLevel = "all";
-    activeStatus = "available";
-    syncLevelButtons();
-    syncStatusTabs();
-    renderAccounts();
-});
-/* ==========================================
-   URL LEVEL FILTER SUPPORT
-   ========================================== */
-const urlParameters = new URLSearchParams(window.location.search);
-const requestedLevel = urlParameters.get("level");
-if(requestedLevel && Number(requestedLevel)>=65 && Number(requestedLevel)<=80) {
-    activeLevel = requestedLevel;
-    levelFilter.value = requestedLevel;
-    syncLevelButtons();
-}
-/* ==========================================
-   MOBILE NAVIGATION
-   ========================================== */
-const drawer = document.getElementById("mobileDrawer");
-document.getElementById("menuToggle").addEventListener("click",() => {
-    drawer.classList.add("open");
-});
-document.getElementById("closeDrawer").addEventListener("click",() => {
-    drawer.classList.remove("open");
-});
-drawer.addEventListener("click",e => {
-    if(e.target === drawer) {
-        drawer.classList.remove("open");
+
+
+/* =================================
+   RENDER ACCOUNTS
+================================= */
+
+function renderAccounts() {
+
+    const grid = document.getElementById("accountGrid");
+
+    const empty = document.getElementById("emptyResults");
+
+    const resultsCount = document.getElementById("resultsCount");
+
+
+    const filtered = getFilteredAccounts();
+
+
+    resultsCount.textContent = filtered.length;
+
+
+    if(filtered.length === 0) {
+
+        grid.innerHTML = "";
+
+        empty.style.display = "block";
+
+        return;
+
     }
-});
-/* ==========================================
-   NOTIFICATIONS
-   ========================================== */
-let toastTimer;
-function showToast(message) {
-    const toast = document.getElementById("toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-    },2800);
+
+
+    empty.style.display = "none";
+
+
+    grid.innerHTML = filtered.map(account => {
+
+        return createAccountCard(account);
+
+    }).join("");
+
 }
-/* ==========================================
-   INITIALIZATION
-   ========================================== */
-document.getElementById("currentYear").textContent = new Date().getFullYear();
-const logo = document.getElementById("brandLogo");
-logo.src = IMAGE_CONFIG.LOGO_URL;
-logo.onerror = function() {
-    this.style.display = "none";
-};
-updateCartCount();
-renderAccounts();
+
+
+/* =================================
+   CATEGORY BUTTONS
+================================= */
+
+document.querySelectorAll(".category-btn").forEach(button => {
+
+    button.addEventListener("click",function() {
+
+        document.querySelectorAll(".category-btn").forEach(item => {
+
+            item.classList.remove("active");
+
+        });
+
+
+        this.classList.add("active");
+
+
+        activeCategory = this.dataset.category;
+
+
+        document.getElementById("statusFilter").value = "all";
+
+
+        renderAccounts();
+
+    });
+
+});
+
+
+/* =================================
+   FILTER EVENT LISTENERS
+================================= */
+
+document.getElementById("levelFilter")
+.addEventListener("change",renderAccounts);
+
+
+document.getElementById("statusFilter")
+.addEventListener("change",function() {
+
+    activeCategory = "all";
+
+    document.querySelectorAll(".category-btn").forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.category === "all"
+        );
+
+    });
+
+    renderAccounts();
+
+});
+
+
+document.getElementById("priceFilter")
+.addEventListener("change",renderAccounts);
+
+
+document.getElementById("sortFilter")
+.addEventListener("change",renderAccounts);
+
+
+document.getElementById("searchInput")
+.addEventListener("input",renderAccounts);
+
+
+/* =================================
+   CLEAR FILTERS
+================================= */
+
+document.getElementById("clearFilters")
+.addEventListener("click",function() {
+
+    document.getElementById("levelFilter").value = "all";
+
+    document.getElementById("statusFilter").value = "all";
+
+    document.getElementById("priceFilter").value = "all";
+
+    document.getElementById("sortFilter").value = "default";
+
+    document.getElementById("searchInput").value = "";
+
+
+    activeCategory = "all";
+
+
+    document.querySelectorAll(".category-btn").forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.category === "all"
+        );
+
+    });
+
+
+    renderAccounts();
+
+});
+
+
+/* =================================
+   MOBILE NAVIGATION
+================================= */
+
+const drawer = document.getElementById("drawer");
+
+const overlay = document.getElementById("drawerOverlay");
+
+
+function openDrawer() {
+
+    drawer.classList.add("active");
+
+    overlay.classList.add("active");
+
+}
+
+
+function closeDrawer() {
+
+    drawer.classList.remove("active");
+
+    overlay.classList.remove("active");
+
+}
+
+
+document.getElementById("menuToggle")
+.addEventListener("click",openDrawer);
+
+
+document.getElementById("closeDrawer")
+.addEventListener("click",closeDrawer);
+
+
+overlay.addEventListener("click",closeDrawer);
+
+
+/* =================================
+   LANGUAGE SELECTORS
+================================= */
+
+document.getElementById("headerLanguage")
+.addEventListener("change",function() {
+
+    setLanguage(this.value);
+
+});
+
+
+document.getElementById("drawerLanguage")
+.addEventListener("change",function() {
+
+    setLanguage(this.value);
+
+});
+
+
+/* =================================
+   THEME SELECTORS
+================================= */
+
+document.getElementById("themeButton")
+.addEventListener("click",function() {
+
+    const current =
+    localStorage.getItem("foster_theme") || "light";
+
+    setTheme(current === "dark" ? "light" : "dark");
+
+});
+
+
+document.getElementById("drawerTheme")
+.addEventListener("change",function() {
+
+    setTheme(this.value);
+
+});
+
+
+/* =================================
+   TOAST NOTIFICATIONS
+================================= */
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    },3000);
+
+}
+
+
+/* =================================
+   FOOTER YEAR
+================================= */
+
+document.getElementById("currentYear").textContent =
+new Date().getFullYear();
+
+
+/* =================================
+   INITIALIZE PAGE
+================================= */
+
+document.addEventListener("DOMContentLoaded",function() {
+
+
+    /* Account statistics */
+
+    document.getElementById("availableStat").textContent =
+    AVAILABLE_ACCOUNTS.length;
+
+
+    document.getElementById("soldStat").textContent =
+    SOLD_ACCOUNTS.length;
+
+
+    /* Generate levels 65-80 */
+
+    initializeLevelFilters();
+
+
+    /* Restore saved preferences */
+
+    const savedLanguage =
+    localStorage.getItem("foster_language") || "en";
+
+
+    const savedTheme =
+    localStorage.getItem("foster_theme") || "light";
+
+
+    setLanguage(savedLanguage);
+
+
+    setTheme(savedTheme);
+
+
+    /* Render account listings */
+
+    renderAccounts();
+
+
+    /* Restore shopping cart count */
+
+    updateCartCount();
+
+
+});
+
+
 </script>
+
 </body>
+
 </html>
