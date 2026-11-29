@@ -1,1562 +1,3538 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="theme-color" content="#e32636">
+
+<meta name="description" content="Foster Gaming sells and swaps premium, stacked and top-level Pokémon GO accounts. Explore our collection and find your next Pokémon GO account.">
+
 <title>Foster Gaming | Premium Pokémon GO Accounts</title>
-<meta name="description" content="Discover premium Pokémon GO accounts at Foster Gaming. Buy, sell and swap stacked Pokémon GO accounts.">
+
 <style>
+
+/* ==============================
+   FOSTER GAMING DESIGN SYSTEM
+============================== */
+
 :root {
-    --red: #e32636;
-    --red-dark: #bd1726;
-    --green: #159447;
-    --black: #101010;
-    --white: #ffffff;
-    --bg: #f5f6f8;
-    --card: #ffffff;
-    --text: #171717;
-    --muted: #777777;
-    --border: #e8e8e8;
-    --shadow: 0 8px 30px rgba(0,0,0,.07);
+    --red:#e32636;
+    --red-dark:#bd1726;
+    --green:#159447;
+
+    --bg:#f5f6f8;
+    --surface:#ffffff;
+    --surface2:#f0f1f4;
+
+    --text:#151515;
+    --muted:#777777;
+    --border:#e5e5e5;
+
+    --header:#ffffff;
+    --shadow:0 8px 30px rgba(0,0,0,.07);
+
+    --radius:15px;
 }
-[data-theme="dark"] {
-    --bg: #101114;
-    --card: #191b20;
-    --text: #f4f4f4;
-    --muted: #a3a3a3;
-    --border: #303238;
-    --shadow: 0 8px 30px rgba(0,0,0,.25);
+
+body.dark {
+    --bg:#101114;
+    --surface:#1a1c21;
+    --surface2:#24262d;
+
+    --text:#f5f5f5;
+    --muted:#aaaaaa;
+    --border:#33353d;
+
+    --header:#17191e;
+    --shadow:0 8px 30px rgba(0,0,0,.25);
 }
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
+
+html {
+    scroll-behavior:smooth;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    transition: background .25s, color .25s;
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    transition:.25s;
 }
-a {
-    text-decoration: none;
-    color: inherit;
+
+button,
+input,
+select {
+    font:inherit;
 }
+
 button {
-    cursor: pointer;
-    font-family: inherit;
+    cursor:pointer;
 }
+
+a {
+    text-decoration:none;
+    color:inherit;
+}
+
 img {
-    max-width: 100%;
+    max-width:100%;
 }
+
 .container {
-    width: 92%;
-    max-width: 1250px;
-    margin: auto;
+    width:min(1180px,92%);
+    margin:auto;
 }
-/* ANNOUNCEMENT */
-.announcement {
-    background: var(--black);
-    color: white;
-    text-align: center;
-    padding: 10px;
-    font-size: 12px;
-    letter-spacing: .4px;
+
+.section {
+    padding:75px 0;
 }
-/* HEADER */
-header {
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-.navbar {
-    min-height: 76px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 900;
-    font-size: 21px;
-    white-space: nowrap;
-}
-.brand img {
-    width: 43px;
-    height: 43px;
-    object-fit: contain;
-    border-radius: 10px;
-}
-.brand span {
-    color: var(--red);
-}
-.desktop-nav {
-    display: flex;
-    align-items: center;
-    gap: 27px;
-}
-.desktop-nav a {
-    font-size: 13px;
-    font-weight: 700;
-    transition: .2s;
-}
-.desktop-nav a:hover {
-    color: var(--red);
-}
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-.icon-btn {
-    width: 39px;
-    height: 39px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    border-radius: 10px;
-    font-size: 19px;
-    display: grid;
-    place-items: center;
-    position: relative;
-}
-.cart-count {
-    position: absolute;
-    top: -7px;
-    right: -7px;
-    background: var(--red);
-    color: white;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    font-size: 10px;
-    display: grid;
-    place-items: center;
-    font-weight: bold;
-}
-.menu-btn {
-    display: none;
-}
-/* DRAWER */
-.drawer-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.55);
-    z-index: 2000;
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s;
-}
-.drawer-overlay.active {
-    opacity: 1;
-    visibility: visible;
-}
-.drawer {
-    position: fixed;
-    top: 0;
-    right: -350px;
-    width: 320px;
-    max-width: 85%;
-    height: 100%;
-    background: var(--card);
-    z-index: 2001;
-    padding: 25px;
-    transition: .3s;
-    overflow-y: auto;
-}
-.drawer.active {
-    right: 0;
-}
-.drawer-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-}
-.drawer-close {
-    border: none;
-    background: var(--bg);
-    color: var(--text);
-    padding: 9px 13px;
-    border-radius: 8px;
-    font-size: 20px;
-}
-.drawer-links {
-    display: grid;
-    gap: 5px;
-}
-.drawer-links a {
-    padding: 14px 10px;
-    border-bottom: 1px solid var(--border);
-    font-size: 14px;
-    font-weight: 600;
-}
-.drawer-links a:hover {
-    color: var(--red);
-}
-.drawer-section {
-    margin-top: 28px;
-}
-.drawer-section h4 {
-    font-size: 13px;
-    margin-bottom: 13px;
-}
-.setting-select {
-    width: 100%;
-    padding: 12px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    outline: none;
-}
-.theme-toggle {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    border-radius: 9px;
-    text-align: left;
-    font-weight: bold;
-}
-/* HERO */
-.hero {
-    padding: 75px 0;
-    background:
-        radial-gradient(circle at 85% 20%, rgba(227,38,54,.2), transparent 35%),
-        linear-gradient(120deg, var(--bg), var(--card));
-}
-.hero-content {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    align-items: center;
-    gap: 50px;
-}
-.hero-label {
-    display: inline-block;
-    background: rgba(227,38,54,.12);
-    color: var(--red);
-    padding: 9px 15px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 22px;
-}
-.hero h1 {
-    font-size: clamp(38px, 5vw, 62px);
-    line-height: 1.08;
-    font-weight: 900;
-    margin-bottom: 22px;
-}
-.hero h1 span {
-    color: var(--red);
-}
-.hero p {
-    color: var(--muted);
-    line-height: 1.8;
-    max-width: 530px;
-    font-size: 15px;
-}
-.hero-buttons {
-    display: flex;
-    gap: 13px;
-    margin-top: 30px;
-    flex-wrap: wrap;
-}
-.btn {
-    padding: 15px 23px;
-    border-radius: 9px;
-    font-weight: bold;
-    font-size: 13px;
-    display: inline-block;
-    border: none;
-    transition: .25s;
-}
-.btn-red {
-    background: var(--red);
-    color: white;
-}
-.btn-red:hover {
-    background: var(--red-dark);
-    transform: translateY(-2px);
-}
-.btn-outline {
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-}
-.hero-image {
-    position: relative;
-}
-.hero-image img {
-    width: 100%;
-    height: 390px;
-    object-fit: cover;
-    border-radius: 20px;
-    box-shadow: var(--shadow);
-}
-.hero-badge {
-    position: absolute;
-    bottom: 20px;
-    left: -15px;
-    background: var(--card);
-    padding: 17px 22px;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    font-size: 13px;
-    font-weight: bold;
-}
-/* STATS */
-.stats {
-    background: var(--card);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-}
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-}
-.stat {
-    text-align: center;
-    padding: 27px 10px;
-    border-right: 1px solid var(--border);
-}
-.stat:last-child {
-    border-right: none;
-}
-.stat h3 {
-    color: var(--red);
-    font-size: 27px;
-    margin-bottom: 6px;
-}
-.stat p {
-    color: var(--muted);
-    font-size: 12px;
-}
-/* SECTIONS */
-section.content-section {
-    padding: 75px 0;
-}
+
 .section-heading {
-    text-align: center;
-    margin-bottom: 40px;
+    text-align:center;
+    margin-bottom:40px;
 }
-.section-heading span {
-    color: var(--red);
-    font-size: 12px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
+
 .section-heading h2 {
-    font-size: 32px;
-    margin: 12px 0;
+    font-size:clamp(26px,4vw,36px);
+    margin-bottom:10px;
 }
+
 .section-heading p {
-    color: var(--muted);
-    font-size: 14px;
+    color:var(--muted);
+    max-width:600px;
+    margin:auto;
 }
-/* ACCOUNTS */
+
+.red {
+    color:var(--red);
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+header {
+    background:var(--header);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 15px rgba(0,0,0,.05);
+}
+
+.navbar {
+    min-height:78px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:175px;
+}
+
+.brand img {
+    width:43px;
+    height:43px;
+    object-fit:contain;
+}
+
+.brand-name {
+    font-size:21px;
+    font-weight:900;
+    letter-spacing:-.6px;
+}
+
+.brand-name span {
+    color:var(--red);
+}
+
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:23px;
+}
+
+.nav-links a {
+    font-size:14px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color:var(--red);
+}
+
+.nav-actions {
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.icon-btn {
+    background:var(--surface2);
+    border:0;
+    color:var(--text);
+    width:39px;
+    height:39px;
+    border-radius:10px;
+    font-size:18px;
+    position:relative;
+}
+
+.cart-count {
+    position:absolute;
+    top:-6px;
+    right:-6px;
+    background:var(--red);
+    color:white;
+    font-size:10px;
+    font-weight:bold;
+    min-width:18px;
+    height:18px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+}
+
+.cart-count.zero {
+    background:#888;
+}
+
+.language-select {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:9px;
+    border-radius:9px;
+    max-width:110px;
+    font-size:12px;
+}
+
+.menu-toggle {
+    display:none;
+}
+
+/* ==============================
+   MOBILE DRAWER
+============================== */
+
+.mobile-drawer {
+    position:fixed;
+    top:0;
+    right:-310px;
+    width:290px;
+    height:100vh;
+    background:var(--surface);
+    z-index:2000;
+    padding:25px;
+    transition:.3s;
+    box-shadow:var(--shadow);
+    overflow-y:auto;
+}
+
+.mobile-drawer.open {
+    right:0;
+}
+
+.drawer-overlay {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    z-index:1900;
+    display:none;
+}
+
+.drawer-overlay.show {
+    display:block;
+}
+
+.drawer-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.drawer-links {
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.drawer-links a {
+    font-weight:bold;
+    padding:8px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.drawer-settings {
+    margin-top:30px;
+}
+
+.drawer-settings label {
+    display:block;
+    margin:15px 0 7px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.drawer-settings select {
+    width:100%;
+    padding:12px;
+    background:var(--surface2);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.btn {
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    padding:13px 20px;
+    border:0;
+    border-radius:9px;
+    font-weight:bold;
+    font-size:14px;
+    transition:.25s;
+}
+
+.btn-red {
+    background:var(--red);
+    color:white;
+}
+
+.btn-red:hover {
+    background:var(--red-dark);
+    transform:translateY(-2px);
+}
+
+.btn-outline {
+    border:1px solid var(--border);
+    color:var(--text);
+    background:var(--surface);
+}
+
+.btn-outline:hover {
+    border-color:var(--red);
+    color:var(--red);
+}
+
+.btn-green {
+    background:var(--green);
+    color:white;
+}
+
+/* ==============================
+   HERO
+============================== */
+
+.hero {
+    background:
+        radial-gradient(circle at 85% 30%,rgba(227,38,54,.2),transparent 35%),
+        linear-gradient(120deg,#111111,#242424);
+
+    color:white;
+    padding:100px 0;
+    overflow:hidden;
+}
+
+.hero-content {
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    align-items:center;
+    gap:50px;
+}
+
+.hero-label {
+    display:inline-block;
+    background:rgba(227,38,54,.18);
+    border:1px solid rgba(227,38,54,.5);
+    color:#ff8993;
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:22px;
+}
+
+.hero h1 {
+    font-size:clamp(38px,6vw,65px);
+    line-height:1.1;
+    font-weight:900;
+    margin-bottom:22px;
+}
+
+.hero h1 span {
+    color:var(--red);
+}
+
+.hero p {
+    color:#cccccc;
+    max-width:560px;
+    margin-bottom:30px;
+    font-size:16px;
+}
+
+.hero-buttons {
+    display:flex;
+    flex-wrap:wrap;
+    gap:13px;
+}
+
+.hero-visual {
+    position:relative;
+    text-align:center;
+}
+
+.hero-card {
+    background:linear-gradient(145deg,#292929,#151515);
+    border:1px solid #444;
+    border-radius:25px;
+    padding:35px 25px;
+    transform:rotate(2deg);
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+
+.hero-card img {
+    width:100%;
+    height:270px;
+    object-fit:contain;
+    border-radius:15px;
+}
+
+.hero-card h3 {
+    margin-top:15px;
+    font-size:23px;
+}
+
+.hero-card p {
+    margin:5px auto 0;
+}
+
+.hero-badge {
+    position:absolute;
+    top:-15px;
+    right:-10px;
+    background:var(--red);
+    color:white;
+    padding:10px 17px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* ==============================
+   STATISTICS
+============================== */
+
+.stats {
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+}
+
+.stats-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    text-align:center;
+}
+
+.stat {
+    padding:27px 10px;
+    border-right:1px solid var(--border);
+}
+
+.stat:last-child {
+    border:0;
+}
+
+.stat h3 {
+    color:var(--red);
+    font-size:29px;
+}
+
+.stat p {
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* ==============================
+   ACCOUNT CARDS
+============================== */
+
 .account-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:23px;
 }
+
 .account-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    overflow: hidden;
-    transition: .3s;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:.3s;
+    box-shadow:var(--shadow);
 }
+
 .account-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow);
+    transform:translateY(-6px);
+    border-color:var(--red);
 }
+
 .account-image {
-    position: relative;
-    height: 185px;
-    background: #222;
+    height:230px;
+    position:relative;
+    background:var(--surface2);
+    overflow:hidden;
 }
+
 .account-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    padding:10px;
+    transition:.3s;
 }
-.available-tag {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: var(--green);
-    color: white;
-    padding: 7px 11px;
-    font-size: 10px;
-    font-weight: bold;
-    border-radius: 5px;
+
+.account-card:hover .account-image img {
+    transform:scale(1.04);
 }
-.sold-tag {
-    background: #777;
+
+.level-badge {
+    position:absolute;
+    top:13px;
+    left:13px;
+    background:#111;
+    color:white;
+    padding:7px 12px;
+    border-radius:7px;
+    font-size:12px;
+    font-weight:bold;
 }
+
+.status-badge {
+    position:absolute;
+    top:13px;
+    right:13px;
+    background:var(--green);
+    color:white;
+    padding:7px 12px;
+    border-radius:7px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.status-badge.sold {
+    background:var(--red);
+}
+
 .account-info {
-    padding: 17px;
+    padding:20px;
 }
+
 .account-info h3 {
-    font-size: 16px;
-    margin-bottom: 10px;
+    font-size:19px;
+    margin-bottom:7px;
 }
+
 .account-info p {
-    font-size: 12px;
-    line-height: 1.7;
-    color: var(--muted);
-    margin-bottom: 15px;
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:15px;
 }
+
 .account-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
 }
+
 .price {
-    font-size: 21px;
-    color: var(--red);
-    font-weight: 900;
+    font-size:22px;
+    font-weight:900;
+    color:var(--red);
 }
-.level {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 6px 9px;
-    border-radius: 6px;
-    font-size: 11px;
+
+.card-buttons {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
 }
-.account-actions {
-    display: flex;
-    gap: 8px;
+
+.card-buttons .btn {
+    padding:10px 13px;
+    font-size:12px;
 }
-.account-actions a,
-.account-actions button {
-    flex: 1;
-    text-align: center;
-    padding: 11px 5px;
-    border-radius: 7px;
-    font-size: 11px;
-    font-weight: bold;
-}
-.view-btn {
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-}
-.order-btn {
-    background: var(--red);
-    color: white;
-    border: none;
-}
-.sold-card {
-    opacity: .8;
-}
-.center-btn {
-    text-align: center;
-    margin-top: 35px;
-}
-/* WHY US */
+
+/* ==============================
+   WHY CHOOSE US
+============================== */
+
 .why-section {
-    background: var(--card);
+    background:var(--surface);
 }
-.why-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+
+.feature-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
 }
-.why-card {
-    border: 1px solid var(--border);
-    padding: 30px 24px;
-    border-radius: 14px;
+
+.feature-card {
+    padding:25px 20px;
+    border:1px solid var(--border);
+    background:var(--bg);
+    border-radius:14px;
+    transition:.25s;
 }
-.why-icon {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    background: rgba(227,38,54,.12);
-    color: var(--red);
-    border-radius: 12px;
-    font-size: 23px;
-    margin-bottom: 20px;
+
+.feature-card:hover {
+    border-color:var(--red);
+    transform:translateY(-4px);
 }
-.why-card h3 {
-    font-size: 17px;
-    margin-bottom: 12px;
+
+.feature-icon {
+    width:50px;
+    height:50px;
+    background:rgba(227,38,54,.1);
+    color:var(--red);
+    display:grid;
+    place-items:center;
+    border-radius:13px;
+    font-size:24px;
+    margin-bottom:17px;
 }
-.why-card p {
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 13px;
+
+.feature-card h3 {
+    font-size:17px;
+    margin-bottom:9px;
 }
-/* REVIEWS */
-.review-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+
+.feature-card p {
+    color:var(--muted);
+    font-size:13px;
 }
-.review-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 23px;
+
+/* ==============================
+   PROCESS SECTION
+============================== */
+
+.process-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
 }
-.review-stars {
-    color: #f4ae18;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
+
+.process-card {
+    text-align:center;
+    padding:20px;
 }
-.review-card > p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 20px;
+
+.process-number {
+    width:55px;
+    height:55px;
+    margin:0 auto 17px;
+    background:var(--red);
+    color:white;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:22px;
+    font-weight:bold;
 }
-.reviewer {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+
+.process-card h3 {
+    margin-bottom:8px;
 }
-.reviewer img {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    object-fit: cover;
+
+.process-card p {
+    color:var(--muted);
+    font-size:13px;
 }
-.reviewer h4 {
-    font-size: 13px;
+
+/* ==============================
+   SOLD ACCOUNTS
+============================== */
+
+.sold-section {
+    background:var(--surface);
 }
-.reviewer small {
-    color: var(--muted);
-    font-size: 11px;
+
+.sold-note {
+    text-align:center;
+    margin-bottom:25px;
+    color:var(--muted);
+    font-size:13px;
 }
-/* BLOG */
+
+/* ==============================
+   BLOG
+============================== */
+
 .blog-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:23px;
 }
+
 .blog-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    border-radius: 14px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    transition:.3s;
 }
-.blog-card img {
-    height: 190px;
-    width: 100%;
-    object-fit: cover;
+
+.blog-card:hover {
+    transform:translateY(-5px);
 }
-.blog-info {
-    padding: 20px;
+
+.blog-image {
+    height:205px;
+    background:var(--surface2);
 }
-.blog-info small {
-    color: var(--red);
-    font-weight: bold;
-    font-size: 11px;
+
+.blog-image img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
-.blog-info h3 {
-    font-size: 17px;
-    margin: 12px 0;
-    line-height: 1.4;
+
+.blog-content {
+    padding:21px;
 }
-.blog-info p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.8;
+
+.blog-category {
+    color:var(--red);
+    font-size:11px;
+    font-weight:bold;
+    text-transform:uppercase;
 }
-.blog-info a {
-    display: inline-block;
-    color: var(--red);
-    font-weight: bold;
-    font-size: 12px;
-    margin-top: 15px;
+
+.blog-content h3 {
+    margin:10px 0;
+    font-size:18px;
 }
-/* CTA */
+
+.blog-content p {
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:17px;
+}
+
+/* ==============================
+   REVIEWS
+============================== */
+
+.review-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.review-card {
+    padding:25px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+}
+
+.review-top {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:15px;
+}
+
+.review-top img {
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    object-fit:cover;
+    background:var(--surface2);
+}
+
+.review-name {
+    font-weight:bold;
+    font-size:14px;
+}
+
+.stars {
+    color:#f5b400;
+    font-size:14px;
+}
+
+.demo-label {
+    display:inline-block;
+    background:rgba(227,38,54,.1);
+    color:var(--red);
+    font-size:10px;
+    font-weight:bold;
+    padding:4px 8px;
+    border-radius:5px;
+    margin-bottom:12px;
+}
+
+.review-card h3 {
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.review-card p {
+    font-size:13px;
+    color:var(--muted);
+}
+
+/* ==============================
+   CTA
+============================== */
+
 .cta {
-    background: var(--red);
-    color: white;
-    padding: 55px 25px;
-    text-align: center;
-    border-radius: 17px;
+    background:linear-gradient(120deg,#b91525,#ed3444);
+    padding:65px 20px;
+    color:white;
+    text-align:center;
 }
+
 .cta h2 {
-    font-size: 30px;
-    margin-bottom: 15px;
+    font-size:clamp(27px,4vw,38px);
+    margin-bottom:13px;
 }
+
 .cta p {
-    font-size: 14px;
-    opacity: .9;
-    margin-bottom: 25px;
+    color:#ffe3e5;
+    max-width:600px;
+    margin:0 auto 25px;
 }
+
 .cta .btn {
-    background: white;
-    color: var(--red);
+    background:white;
+    color:#bd1726;
 }
-/* FOOTER */
+
+/* ==============================
+   FOOTER
+============================== */
+
 footer {
-    background: #101010;
-    color: white;
-    margin-top: 75px;
+    background:#101114;
+    color:white;
+    padding:60px 0 20px;
 }
+
 .footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 35px;
-    padding: 60px 0;
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
+    gap:35px;
+    margin-bottom:45px;
 }
+
 .footer-brand {
-    font-size: 23px;
-    font-weight: 900;
-    margin-bottom: 15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:17px;
 }
-.footer-brand span {
-    color: var(--red);
+
+.footer-brand img {
+    width:42px;
+    height:42px;
+    object-fit:contain;
 }
-.footer-about {
-    color: #aaa;
-    font-size: 13px;
-    line-height: 1.9;
-    max-width: 300px;
+
+.footer-description {
+    color:#aaa;
+    font-size:13px;
+    max-width:290px;
 }
+
 .footer-column h3 {
-    font-size: 14px;
-    margin-bottom: 20px;
+    font-size:15px;
+    margin-bottom:17px;
 }
+
 .footer-column a {
-    display: block;
-    color: #aaa;
-    font-size: 12px;
-    margin-bottom: 14px;
+    display:block;
+    color:#aaa;
+    font-size:13px;
+    margin-bottom:11px;
+    transition:.2s;
 }
+
 .footer-column a:hover {
-    color: white;
+    color:var(--red);
 }
+
+.social-links {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+.social-links a {
+    background:#25272d;
+    padding:8px 12px;
+    border-radius:7px;
+    font-size:12px;
+}
+
 .footer-bottom {
-    border-top: 1px solid #303030;
-    padding: 22px 0;
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-    color: #aaa;
-    font-size: 11px;
+    border-top:1px solid #303238;
+    padding-top:20px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    color:#888;
+    font-size:12px;
 }
-.footer-bottom strong {
-    color: white;
+
+.developer-credit {
+    color:#ddd;
 }
-/* RTL */
-[dir="rtl"] body {
-    direction: rtl;
+
+.developer-credit strong {
+    color:white;
 }
-[dir="rtl"] .drawer {
-    right: auto;
-    left: -350px;
-}
-[dir="rtl"] .drawer.active {
-    left: 0;
-}
-[dir="rtl"] .hero-badge {
-    left: auto;
-    right: -15px;
-}
-[dir="rtl"] .available-tag {
-    left: auto;
-    right: 12px;
-}
-/* RESPONSIVE */
-@media(max-width: 1000px) {
-    .desktop-nav {
-        gap: 14px;
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media(max-width:1050px) {
+
+    .nav-links {
+        gap:13px;
     }
-    .desktop-nav a {
-        font-size: 11px;
+
+    .nav-links a {
+        font-size:12px;
     }
+
     .account-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns:repeat(2,1fr);
     }
+
+    .feature-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
 }
-@media(max-width: 750px) {
-    .desktop-nav {
-        display: none;
+
+@media(max-width:850px) {
+
+    .nav-links,
+    .desktop-language {
+        display:none;
     }
-    .menu-btn {
-        display: grid;
+
+    .menu-toggle {
+        display:block;
     }
-    .hero {
-        padding: 48px 0;
-    }
+
     .hero-content {
-        grid-template-columns: 1fr;
-        gap: 35px;
+        grid-template-columns:1fr;
+        text-align:center;
     }
-    .hero-image img {
-        height: 270px;
+
+    .hero p {
+        margin-left:auto;
+        margin-right:auto;
     }
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+
+    .hero-buttons {
+        justify-content:center;
     }
-    .stat:nth-child(2) {
-        border-right: none;
+
+    .hero-visual {
+        max-width:480px;
+        margin:auto;
+        width:100%;
     }
-    .stat:nth-child(-n+2) {
-        border-bottom: 1px solid var(--border);
+
+    .blog-grid,
+    .review-grid {
+        grid-template-columns:repeat(2,1fr);
     }
-    .why-grid,
-    .review-grid,
-    .blog-grid {
-        grid-template-columns: 1fr;
+
+    .process-grid {
+        grid-template-columns:repeat(2,1fr);
     }
-    .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .section-heading h2 {
-        font-size: 26px;
-    }
+
 }
-@media(max-width: 450px) {
-    .brand {
-        font-size: 17px;
+
+@media(max-width:600px) {
+
+    .section {
+        padding:55px 0;
     }
+
+    .brand-name {
+        font-size:18px;
+    }
+
     .brand img {
-        width: 36px;
-        height: 36px;
+        width:36px;
+        height:36px;
     }
+
+    .navbar {
+        min-height:68px;
+    }
+
     .nav-actions {
-        gap: 7px;
+        gap:8px;
     }
-    .icon-btn {
-        width: 35px;
-        height: 35px;
+
+    .hero {
+        padding:70px 0;
     }
-    .account-grid {
-        grid-template-columns: 1fr;
-    }
-    .footer-grid {
-        grid-template-columns: 1fr;
-    }
+
     .hero h1 {
-        font-size: 39px;
+        font-size:40px;
     }
+
+    .hero-card img {
+        height:220px;
+    }
+
+    .stats-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stat:nth-child(2) {
+        border-right:0;
+    }
+
+    .account-grid,
+    .blog-grid,
+    .review-grid {
+        grid-template-columns:1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns:1fr 1fr;
+        gap:12px;
+    }
+
+    .feature-card {
+        padding:18px 13px;
+    }
+
+    .feature-card h3 {
+        font-size:14px;
+    }
+
+    .feature-card p {
+        font-size:12px;
+    }
+
+    .process-grid {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns:1fr 1fr;
+        gap:25px;
+    }
+
+    .footer-bottom {
+        flex-direction:column;
+        text-align:center;
+    }
+
 }
+
+@media(max-width:370px) {
+
+    .feature-grid,
+    .footer-grid {
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* ==============================
+   RTL SUPPORT
+============================== */
+
+html[dir="rtl"] body {
+    direction:rtl;
+}
+
+html[dir="rtl"] .level-badge {
+    left:auto;
+    right:13px;
+}
+
+html[dir="rtl"] .status-badge {
+    right:auto;
+    left:13px;
+}
+
+html[dir="rtl"] .mobile-drawer {
+    right:auto;
+    left:-310px;
+}
+
+html[dir="rtl"] .mobile-drawer.open {
+    left:0;
+}
+
+html[dir="rtl"] .drawer-overlay {
+    direction:rtl;
+}
+
 </style>
+
 </head>
+
 <body>
-<div class="announcement" data-i18n="announcement">
-    Premium Pokémon GO Accounts | Buy • Sell • Swap
-</div>
+
+<!-- ==============================
+     HEADER
+============================== -->
+
 <header>
+
 <div class="container navbar">
+
 <a href="index.html" class="brand">
-    <img src="images/logo.png" alt="Foster Gaming Logo">
-    <div>FOSTER <span>GAMING</span></div>
+
+<img id="headerLogo" alt="Foster Gaming Logo">
+
+<div class="brand-name">
+FOSTER <span>GAMING</span>
+</div>
+
 </a>
-<nav class="desktop-nav">
-    <a href="index.html" data-i18n="home">Home</a>
-    <a href="accounts.html" data-i18n="accounts">Accounts</a>
-    <a href="blog.html" data-i18n="blog">Blog</a>
-    <a href="about.html" data-i18n="about">About Us</a>
-    <a href="contact.html" data-i18n="contact">Contact</a>
+
+<nav class="nav-links">
+
+<a href="index.html" class="active" data-i18n="home">Home</a>
+
+<a href="accounts.html" data-i18n="accounts">Accounts</a>
+
+<a href="blog.html" data-i18n="blog">Blog</a>
+
+<a href="about.html" data-i18n="about">About</a>
+
+<a href="contact.html" data-i18n="contact">Contact</a>
+
+<a href="reviews.html" data-i18n="reviews">Reviews</a>
+
 </nav>
+
 <div class="nav-actions">
-    <a href="cart.html" class="icon-btn" aria-label="Shopping cart">
-        🛒
-        <span class="cart-count" id="cartCount">0</span>
-    </a>
-    <button class="icon-btn menu-btn" onclick="openDrawer()" aria-label="Open menu">☰</button>
+
+<select class="language-select desktop-language"
+id="languageSelect" aria-label="Select language">
+
+<option value="en">🇬🇧 EN</option>
+<option value="es">🇪🇸 ES</option>
+<option value="fr">🇫🇷 FR</option>
+<option value="de">🇩🇪 DE</option>
+<option value="pt">🇵🇹 PT</option>
+<option value="ar">🇸🇦 AR</option>
+<option value="it">🇮🇹 IT</option>
+<option value="zh">🇨🇳 中文</option>
+
+</select>
+
+<button class="icon-btn" id="themeButton"
+aria-label="Toggle theme">🌙</button>
+
+<a href="cart.html" class="icon-btn"
+aria-label="Shopping cart">
+
+🛒
+
+<span class="cart-count" id="cartCount">0</span>
+
+</a>
+
+<button class="icon-btn menu-toggle"
+id="menuToggle" aria-label="Open menu">☰</button>
+
 </div>
+
 </div>
+
 </header>
-<div class="drawer-overlay" id="overlay" onclick="closeDrawer()"></div>
-<aside class="drawer" id="drawer">
-<div class="drawer-head">
-    <div class="brand">FOSTER <span>GAMING</span></div>
-    <button class="drawer-close" onclick="closeDrawer()">×</button>
+
+
+<!-- MOBILE DRAWER -->
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<aside class="mobile-drawer" id="mobileDrawer">
+
+<div class="drawer-top">
+
+<strong>FOSTER <span class="red">GAMING</span></strong>
+
+<button class="icon-btn" id="closeDrawer">✕</button>
+
 </div>
+
 <nav class="drawer-links">
-    <a href="index.html" data-i18n="home">Home</a>
-    <a href="accounts.html" data-i18n="accounts">Accounts</a>
-    <a href="cart.html" data-i18n="cart">Shopping Cart</a>
-    <a href="blog.html" data-i18n="blog">Blog</a>
-    <a href="about.html" data-i18n="about">About Us</a>
-    <a href="contact.html" data-i18n="contact">Contact</a>
-    <a href="reviews.html" data-i18n="reviews">Customer Reviews</a>
+
+<a href="index.html" data-i18n="home">Home</a>
+
+<a href="accounts.html" data-i18n="accounts">Accounts</a>
+
+<a href="blog.html" data-i18n="blog">Blog</a>
+
+<a href="about.html" data-i18n="about">About</a>
+
+<a href="contact.html" data-i18n="contact">Contact</a>
+
+<a href="reviews.html" data-i18n="reviews">Reviews</a>
+
+<a href="cart.html" data-i18n="cart">Shopping Cart</a>
+
 </nav>
-<div class="drawer-section">
-    <h4 data-i18n="language">🌐 Language</h4>
-    <select class="setting-select" id="languageSelect" onchange="changeLanguage(this.value)">
-        <option value="en">🇬🇧 English</option>
-        <option value="es">🇪🇸 Español</option>
-        <option value="fr">🇫🇷 Français</option>
-        <option value="de">🇩🇪 Deutsch</option>
-        <option value="pt">🇵🇹 Português</option>
-        <option value="ar">🇸🇦 العربية</option>
-        <option value="it">🇮🇹 Italiano</option>
-        <option value="zh">🇨🇳 中文</option>
-    </select>
+
+<div class="drawer-settings">
+
+<label data-i18n="language">Language</label>
+
+<select id="mobileLanguageSelect">
+
+<option value="en">English</option>
+<option value="es">Español</option>
+<option value="fr">Français</option>
+<option value="de">Deutsch</option>
+<option value="pt">Português</option>
+<option value="ar">العربية</option>
+<option value="it">Italiano</option>
+<option value="zh">中文</option>
+
+</select>
+
+<label data-i18n="appearance">Appearance</label>
+
+<button class="btn btn-outline" id="drawerThemeButton"
+style="width:100%">🌙 Dark / Light</button>
+
 </div>
-<div class="drawer-section">
-    <h4 data-i18n="appearance">Appearance</h4>
-    <button class="theme-toggle" onclick="toggleTheme()" id="themeButton">
-        🌙 Dark Mode
-    </button>
-</div>
+
 </aside>
-<!-- HERO -->
+
+
+<!-- ==============================
+     HERO SECTION
+============================== -->
+
 <section class="hero">
+
 <div class="container hero-content">
+
 <div>
-    <span class="hero-label" data-i18n="heroLabel">WELCOME TO FOSTER GAMING</span>
-    <h1 data-i18n="heroTitle">
-        Find Your Next <span>Legendary</span> Pokémon GO Account.
-    </h1>
-    <p data-i18n="heroDescription">
-        Explore premium, stacked and carefully developed Pokémon GO accounts.
-        Discover your next collection and find the account that matches your
-        gaming ambitions.
-    </p>
-    <div class="hero-buttons">
-        <a href="accounts.html" class="btn btn-red" data-i18n="exploreAccounts">
-            Explore Accounts →
-        </a>
-        <a href="about.html" class="btn btn-outline" data-i18n="learnMore">
-            Learn More
-        </a>
-    </div>
+
+<span class="hero-label" data-i18n="heroLabel">
+⚡ PREMIUM POKÉMON GO ACCOUNTS
+</span>
+
+<h1 data-i18n="heroTitle">
+Find Your Next <span>Pokémon GO</span> Account
+</h1>
+
+<p data-i18n="heroDescription">
+Welcome to Foster Gaming. Explore our collection of premium,
+stacked and top-level Pokémon GO accounts.
+Find an account that matches your gaming goals.
+</p>
+
+<div class="hero-buttons">
+
+<a href="accounts.html" class="btn btn-red"
+data-i18n="exploreAccounts">
+Explore Accounts →
+</a>
+
+<a href="about.html" class="btn btn-outline"
+style="background:transparent;color:white;border-color:#777"
+data-i18n="learnMore">
+Learn More
+</a>
+
 </div>
-<div class="hero-image">
-    <img src="images/hero.png" alt="Foster Gaming Pokémon GO Collection">
-    <div class="hero-badge">
-        🟢 <span data-i18n="premiumCollection">Premium Account Collection</span>
-    </div>
+
 </div>
+
+<div class="hero-visual">
+
+<div class="hero-card">
+
+<span class="hero-badge">FOSTER GAMING</span>
+
+<img id="heroImage" alt="Featured Pokémon GO account">
+
+<h3>Premium Account Collection</h3>
+
+<p>Discover your next Pokémon GO adventure.</p>
+
 </div>
+
+</div>
+
+</div>
+
 </section>
-<!-- STATS -->
-<div class="stats">
+
+
+<!-- ==============================
+     STATISTICS
+============================== -->
+
+<section class="stats">
+
 <div class="container stats-grid">
+
 <div class="stat">
-    <h3>20+</h3>
-    <p data-i18n="availableAccounts">Available Accounts</p>
+<h3>19</h3>
+<p data-i18n="availableAccounts">Available Accounts</p>
 </div>
+
 <div class="stat">
-    <h3>10+</h3>
-    <p data-i18n="soldAccounts">Successfully Sold</p>
+<h3>5</h3>
+<p data-i18n="soldAccounts">Sold Accounts</p>
 </div>
+
 <div class="stat">
-    <h3>24/7</h3>
-    <p data-i18n="customerSupport">Customer Support</p>
+<h3>6</h3>
+<p data-i18n="imagesPerAccount">Images Per Account</p>
 </div>
+
 <div class="stat">
-    <h3>100%</h3>
-    <p data-i18n="dedication">Customer Dedication</p>
+<h3>24/7</h3>
+<p data-i18n="onlinePresence">Online Presence</p>
 </div>
+
 </div>
-</div>
-<!-- FEATURED ACCOUNTS -->
-<section class="content-section">
-<div class="container">
-<div class="section-heading">
-    <span data-i18n="marketplace">OUR MARKETPLACE</span>
-    <h2 data-i18n="featuredTitle">Featured Accounts</h2>
-    <p data-i18n="featuredDescription">Explore some of our available Pokémon GO accounts.</p>
-</div>
-<div class="account-grid">
-    <article class="account-card">
-        <div class="account-image">
-            <img src="images/account1.png" alt="Level 65 Pokémon GO account">
-            <span class="available-tag" data-i18n="available">AVAILABLE</span>
-        </div>
-        <div class="account-info">
-            <h3>Premium Level 65 Account</h3>
-            <p>Stacked collection, rare Pokémon and exciting items to explore.</p>
-            <div class="account-bottom">
-                <span class="price">$65</span>
-                <span class="level">LEVEL 65</span>
-            </div>
-            <div class="account-actions">
-                <a href="account-details.html?id=demo65" class="view-btn" data-i18n="viewDetails">View Details</a>
-                <button class="order-btn" onclick="addToCart('demo65')" data-i18n="addCart">Add to Cart</button>
-            </div>
-        </div>
-    </article>
-    <article class="account-card">
-        <div class="account-image">
-            <img src="images/account2.png" alt="Level 70 Pokémon GO account">
-            <span class="available-tag" data-i18n="available">AVAILABLE</span>
-        </div>
-        <div class="account-info">
-            <h3>Stacked Level 70 Account</h3>
-            <p>High CP Pokémon, legendary collection and multiple shinies.</p>
-            <div class="account-bottom">
-                <span class="price">$65</span>
-                <span class="level">LEVEL 70</span>
-            </div>
-            <div class="account-actions">
-                <a href="account-details.html?id=demo70" class="view-btn" data-i18n="viewDetails">View Details</a>
-                <button class="order-btn" onclick="addToCart('demo70')" data-i18n="addCart">Add to Cart</button>
-            </div>
-        </div>
-    </article>
-    <article class="account-card">
-        <div class="account-image">
-            <img src="images/account3.png" alt="Level 75 Pokémon GO account">
-            <span class="available-tag" data-i18n="available">AVAILABLE</span>
-        </div>
-        <div class="account-info">
-            <h3>Premium Level 75 Account</h3>
-            <p>Powerful collection, event Pokémon and premium account features.</p>
-            <div class="account-bottom">
-                <span class="price">$78</span>
-                <span class="level">LEVEL 75</span>
-            </div>
-            <div class="account-actions">
-                <a href="account-details.html?id=demo75" class="view-btn" data-i18n="viewDetails">View Details</a>
-                <button class="order-btn" onclick="addToCart('demo75')" data-i18n="addCart">Add to Cart</button>
-            </div>
-        </div>
-    </article>
-    <article class="account-card">
-        <div class="account-image">
-            <img src="images/account4.png" alt="Level 80 Pokémon GO account">
-            <span class="available-tag" data-i18n="available">AVAILABLE</span>
-        </div>
-        <div class="account-info">
-            <h3>Elite Level 80 Account</h3>
-            <p>Advanced account with an impressive Pokémon collection.</p>
-            <div class="account-bottom">
-                <span class="price">$78</span>
-                <span class="level">LEVEL 80</span>
-            </div>
-            <div class="account-actions">
-                <a href="account-details.html?id=demo80" class="view-btn" data-i18n="viewDetails">View Details</a>
-                <button class="order-btn" onclick="addToCart('demo80')" data-i18n="addCart">Add to Cart</button>
-            </div>
-        </div>
-    </article>
-</div>
-<div class="center-btn">
-    <a href="accounts.html" class="btn btn-red" data-i18n="viewAllAccounts">
-        View All Accounts →
-    </a>
-</div>
-</div>
+
 </section>
-<!-- WHY BUY FROM US -->
-<section class="content-section why-section">
+
+
+<!-- ==============================
+     FEATURED ACCOUNTS
+============================== -->
+
+<section class="section">
+
 <div class="container">
+
 <div class="section-heading">
-    <span data-i18n="whyLabel">THE FOSTER GAMING DIFFERENCE</span>
-    <h2 data-i18n="whyTitle">Why Buy From Us?</h2>
-    <p data-i18n="whyDescription">We aim to make your account shopping experience straightforward and convenient.</p>
+
+<h2 data-i18n="featuredTitle">
+Featured <span class="red">Accounts</span>
+</h2>
+
+<p data-i18n="featuredDescription">
+Explore some of the Pokémon GO accounts currently available
+at Foster Gaming.
+</p>
+
 </div>
-<div class="why-grid">
-    <div class="why-card">
-        <div class="why-icon">💎</div>
-        <h3 data-i18n="why1Title">Premium Collections</h3>
-        <p data-i18n="why1Text">Explore carefully developed accounts featuring exciting Pokémon collections, shinies and more.</p>
-    </div>
-    <div class="why-card">
-        <div class="why-icon">🔒</div>
-        <h3 data-i18n="why2Title">Manual Order Review</h3>
-        <p data-i18n="why2Text">Orders are reviewed manually before account delivery to help ensure the correct order is processed.</p>
-    </div>
-    <div class="why-card">
-        <div class="why-icon">🌍</div>
-        <h3 data-i18n="why3Title">International Customers</h3>
-        <p data-i18n="why3Text">We welcome customers from different countries with multiple payment options.</p>
-    </div>
-    <div class="why-card">
-        <div class="why-icon">💬</div>
-        <h3 data-i18n="why4Title">Direct Communication</h3>
-        <p data-i18n="why4Text">Reach our team through our social platforms and get assistance with your enquiries.</p>
-    </div>
-    <div class="why-card">
-        <div class="why-icon">⚡</div>
-        <h3 data-i18n="why5Title">Simple Ordering</h3>
-        <p data-i18n="why5Text">Browse accounts, add your selections to the cart and submit your order conveniently.</p>
-    </div>
-    <div class="why-card">
-        <div class="why-icon">🤝</div>
-        <h3 data-i18n="why6Title">Customer Commitment</h3>
-        <p data-i18n="why6Text">We value our customers and strive to provide a smooth shopping experience.</p>
-    </div>
+
+<div class="account-grid" id="featuredAccounts"></div>
+
+<div style="text-align:center;margin-top:35px">
+
+<a href="accounts.html" class="btn btn-red"
+data-i18n="viewAllAccounts">
+View All Available Accounts →
+</a>
+
 </div>
+
 </div>
+
 </section>
-<!-- CUSTOMER REVIEWS -->
-<section class="content-section">
+
+
+<!-- ==============================
+     WHY BUY FROM US
+============================== -->
+
+<section class="section why-section">
+
 <div class="container">
+
 <div class="section-heading">
-    <span data-i18n="testimonials">CUSTOMER FEEDBACK</span>
-    <h2 data-i18n="reviewsTitle">What Customers Say</h2>
-    <p data-i18n="reviewsDescription">Customer feedback and shopping experiences.</p>
+
+<h2 data-i18n="whyTitle">
+Why Buy From <span class="red">Foster Gaming?</span>
+</h2>
+
+<p data-i18n="whyDescription">
+We aim to make finding and ordering Pokémon GO accounts
+a straightforward experience.
+</p>
+
 </div>
-<div class="review-grid">
-    <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p>"The account description was detailed and the ordering process was straightforward."</p>
-        <div class="reviewer">
-            <img src="images/review1.jpg" alt="Customer profile">
-            <div>
-                <h4>Customer Demo 01</h4>
-                <small>5.0 / 5.0</small>
-            </div>
-        </div>
-    </div>
-    <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p>"I really liked the account collection. Communication throughout the order was helpful."</p>
-        <div class="reviewer">
-            <img src="images/review2.jpg" alt="Customer profile">
-            <div>
-                <h4>Customer Demo 02</h4>
-                <small>5.0 / 5.0</small>
-            </div>
-        </div>
-    </div>
-    <div class="review-card">
-        <div class="review-stars">★★★★☆</div>
-        <p>"Good experience browsing the available accounts. The information was easy to understand."</p>
-        <div class="reviewer">
-            <img src="images/review3.jpg" alt="Customer profile">
-            <div>
-                <h4>Customer Demo 03</h4>
-                <small>4.0 / 5.0</small>
-            </div>
-        </div>
-    </div>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+
+<div class="feature-icon">🛡️</div>
+
+<h3 data-i18n="feature1Title">Carefully Prepared Accounts</h3>
+
+<p data-i18n="feature1">
+Explore account listings with organized information and previews.
+</p>
+
 </div>
-<div class="center-btn">
-    <a href="reviews.html" class="btn btn-outline" data-i18n="readReviews">Read All Reviews</a>
+
+<div class="feature-card">
+
+<div class="feature-icon">🖼️</div>
+
+<h3 data-i18n="feature2Title">Detailed Previews</h3>
+
+<p data-i18n="feature2">
+View multiple screenshots before deciding which account to purchase.
+</p>
+
 </div>
+
+<div class="feature-card">
+
+<div class="feature-icon">🎮</div>
+
+<h3 data-i18n="feature3Title">Multiple Options</h3>
+
+<p data-i18n="feature3">
+Explore different account levels and prices.
+</p>
+
 </div>
+
+<div class="feature-card">
+
+<div class="feature-icon">⚡</div>
+
+<h3 data-i18n="feature4Title">Easy Ordering</h3>
+
+<p data-i18n="feature4">
+Browse accounts, add your selections to the cart and proceed to checkout.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">💬</div>
+
+<h3 data-i18n="feature5Title">Customer Support</h3>
+
+<p data-i18n="feature5">
+Contact Foster Gaming through our available communication channels.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">💳</div>
+
+<h3 data-i18n="feature6Title">Manual Payment Review</h3>
+
+<p data-i18n="feature6">
+Payments are reviewed manually before account delivery.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">📧</div>
+
+<h3 data-i18n="feature7Title">Email Communication</h3>
+
+<p data-i18n="feature7">
+Order information is prepared for convenient email communication.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">🔑</div>
+
+<h3 data-i18n="feature8Title">Account Delivery</h3>
+
+<p data-i18n="feature8">
+Account login details are sent to the supplied email after payment approval.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
 </section>
-<!-- BLOG -->
-<section class="content-section">
+
+
+<!-- ==============================
+     HOW IT WORKS
+============================== -->
+
+<section class="section">
+
 <div class="container">
+
 <div class="section-heading">
-    <span data-i18n="latestNews">LATEST NEWS & ARTICLES</span>
-    <h2 data-i18n="blogTitle">From Our Blog</h2>
-    <p data-i18n="blogDescription">Gaming discussions, account guides and Pokémon GO content.</p>
+
+<h2 data-i18n="processTitle">
+How It <span class="red">Works</span>
+</h2>
+
+<p data-i18n="processDescription">
+Getting started with Foster Gaming is straightforward.
+</p>
+
 </div>
+
+<div class="process-grid">
+
+<div class="process-card">
+
+<div class="process-number">1</div>
+
+<h3 data-i18n="step1Title">Explore</h3>
+
+<p data-i18n="step1">
+Browse available Pokémon GO accounts.
+</p>
+
+</div>
+
+<div class="process-card">
+
+<div class="process-number">2</div>
+
+<h3 data-i18n="step2Title">Select</h3>
+
+<p data-i18n="step2">
+Choose your preferred account and add it to your cart.
+</p>
+
+</div>
+
+<div class="process-card">
+
+<div class="process-number">3</div>
+
+<h3 data-i18n="step3Title">Order</h3>
+
+<p data-i18n="step3">
+Provide your information and follow the payment instructions.
+</p>
+
+</div>
+
+<div class="process-card">
+
+<div class="process-number">4</div>
+
+<h3 data-i18n="step4Title">Delivery</h3>
+
+<p data-i18n="step4">
+After payment approval, account details are sent to your email.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==============================
+     SOLD ACCOUNTS
+============================== -->
+
+<section class="section sold-section">
+
+<div class="container">
+
+<div class="section-heading">
+
+<h2 data-i18n="soldTitle">
+Previously <span class="red">Sold Accounts</span>
+</h2>
+
+<p data-i18n="soldDescription">
+Explore some of our previously listed accounts.
+These accounts are displayed for reference only.
+</p>
+
+</div>
+
+<p class="sold-note" data-i18n="soldNotice">
+SOLD accounts cannot be added to the shopping cart.
+</p>
+
+<div class="account-grid" id="soldAccounts"></div>
+
+</div>
+
+</section>
+
+
+<!-- ==============================
+     LATEST BLOG POSTS
+============================== -->
+
+<section class="section">
+
+<div class="container">
+
+<div class="section-heading">
+
+<h2 data-i18n="blogTitle">
+Latest From Our <span class="red">Blog</span>
+</h2>
+
+<p data-i18n="blogDescription">
+Discover useful Pokémon GO information, account guides
+and gaming-related articles.
+</p>
+
+</div>
+
 <div class="blog-grid">
-    <article class="blog-card">
-        <img src="images/blog1.jpg" alt="Pokémon GO collection">
-        <div class="blog-info">
-            <small>POKÉMON GO</small>
-            <h3>Exploring the World of Pokémon GO Collections</h3>
-            <p>Discover different Pokémon collections and what makes them interesting to trainers.</p>
-            <a href="blog-details.html?id=article1" data-i18n="readMore">Read More →</a>
-        </div>
-    </article>
-    <article class="blog-card">
-        <img src="images/blog2.jpg" alt="Pokémon GO gameplay">
-        <div class="blog-info">
-            <small>GAMING GUIDE</small>
-            <h3>Understanding Pokémon GO Account Levels</h3>
-            <p>A closer look at account progression and the different levels available.</p>
-            <a href="blog-details.html?id=article2" data-i18n="readMore">Read More →</a>
-        </div>
-    </article>
-    <article class="blog-card">
-        <img src="images/blog3.jpg" alt="Gaming news">
-        <div class="blog-info">
-            <small>GAMING NEWS</small>
-            <h3>What Makes a Pokémon GO Collection Special?</h3>
-            <p>Explore shinies, legendary Pokémon, costumes and other collection highlights.</p>
-            <a href="blog-details.html?id=article3" data-i18n="readMore">Read More →</a>
-        </div>
-    </article>
+
+<article class="blog-card">
+
+<div class="blog-image">
+<img id="blogImage1" alt="Pokémon GO account guide">
 </div>
-<div class="center-btn">
-    <a href="blog.html" class="btn btn-red" data-i18n="visitBlog">Visit Our Blog</a>
+
+<div class="blog-content">
+
+<span class="blog-category" data-i18n="blogCategory1">
+ACCOUNT GUIDES
+</span>
+
+<h3 data-i18n="blogPost1Title">
+Things to Consider Before Buying a Pokémon GO Account
+</h3>
+
+<p data-i18n="blogPost1Description">
+Learn about account levels, screenshots, collections
+and other important considerations.
+</p>
+
+<a href="blog-post.html?id=buying-guide"
+class="btn btn-outline" data-i18n="readMore">
+Read More →
+</a>
+
 </div>
+
+</article>
+
+
+<article class="blog-card">
+
+<div class="blog-image">
+<img id="blogImage2" alt="Pokémon GO account levels">
 </div>
+
+<div class="blog-content">
+
+<span class="blog-category" data-i18n="blogCategory2">
+POKÉMON GO
+</span>
+
+<h3 data-i18n="blogPost2Title">
+Understanding Pokémon GO Account Levels
+</h3>
+
+<p data-i18n="blogPost2Description">
+Discover why account levels matter and what to look
+for when comparing accounts.
+</p>
+
+<a href="blog-post.html?id=account-levels"
+class="btn btn-outline" data-i18n="readMore">
+Read More →
+</a>
+
+</div>
+
+</article>
+
+
+<article class="blog-card">
+
+<div class="blog-image">
+<img id="blogImage3" alt="Pokémon GO collection">
+</div>
+
+<div class="blog-content">
+
+<span class="blog-category" data-i18n="blogCategory3">
+GAMING TIPS
+</span>
+
+<h3 data-i18n="blogPost3Title">
+What Makes a Pokémon GO Account Interesting?
+</h3>
+
+<p data-i18n="blogPost3Description">
+Explore collections, legendary Pokémon, shinies
+and other account features.
+</p>
+
+<a href="blog-post.html?id=account-collections"
+class="btn btn-outline" data-i18n="readMore">
+Read More →
+</a>
+
+</div>
+
+</article>
+
+</div>
+
+<div style="text-align:center;margin-top:35px">
+
+<a href="blog.html" class="btn btn-red"
+data-i18n="visitBlog">
+Visit Our Blog →
+</a>
+
+</div>
+
+</div>
+
 </section>
-<!-- CTA -->
-<section class="container">
-<div class="cta">
-<h2 data-i18n="ctaTitle">Ready to Find Your Next Account?</h2>
-<p data-i18n="ctaDescription">Explore our available Pokémon GO accounts and discover your next collection.</p>
-<a href="accounts.html" class="btn" data-i18n="shopNow">Explore Marketplace →</a>
+
+
+<!-- ==============================
+     CUSTOMER REVIEWS
+============================== -->
+
+<section class="section why-section">
+
+<div class="container">
+
+<div class="section-heading">
+
+<h2 data-i18n="reviewTitle">
+Customer <span class="red">Reviews</span>
+</h2>
+
+<p data-i18n="reviewDescription">
+Customer feedback is important to us.
+</p>
+
 </div>
+
+<div class="review-grid" id="reviewPreview"></div>
+
+<div style="text-align:center;margin-top:30px">
+
+<a href="reviews.html" class="btn btn-red"
+data-i18n="allReviews">
+View Reviews →
+</a>
+
+</div>
+
+</div>
+
 </section>
-<!-- FOOTER -->
+
+
+<!-- ==============================
+     CALL TO ACTION
+============================== -->
+
+<section class="cta">
+
+<div class="container">
+
+<h2 data-i18n="ctaTitle">
+Ready to Find Your Next Pokémon GO Account?
+</h2>
+
+<p data-i18n="ctaDescription">
+Explore our available collection and discover an account
+that matches your preferences.
+</p>
+
+<a href="accounts.html" class="btn"
+data-i18n="browseNow">
+Browse Available Accounts →
+</a>
+
+</div>
+
+</section>
+
+
+<!-- ==============================
+     FOOTER
+============================== -->
+
 <footer>
-<div class="container footer-grid">
+
+<div class="container">
+
+<div class="footer-grid">
+
 <div>
-    <div class="footer-brand">FOSTER <span>GAMING</span></div>
-    <p class="footer-about" data-i18n="footerDescription">
-        Your destination for premium Pokémon GO accounts. Explore, discover and find your next gaming collection.
-    </p>
+
+<div class="footer-brand">
+
+<img id="footerLogo" alt="Foster Gaming">
+
+<div class="brand-name">
+FOSTER <span>GAMING</span>
 </div>
+
+</div>
+
+<p class="footer-description"
+data-i18n="footerDescription">
+
+Foster Gaming sells and swaps premium, top-level
+and stacked Pokémon GO accounts.
+
+</p>
+
+<div class="social-links">
+
+<a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce"
+target="_blank" rel="noopener">TikTok 1</a>
+
+<a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6"
+target="_blank" rel="noopener">TikTok 2</a>
+
+<a href="https://snapchat.com/t/Ua0aZSS4"
+target="_blank" rel="noopener">Snapchat</a>
+
+<a href="https://discord.gg/VqVBngcg"
+target="_blank" rel="noopener">Discord</a>
+
+</div>
+
+</div>
+
+
 <div class="footer-column">
-    <h3 data-i18n="quickLinks">Quick Links</h3>
-    <a href="index.html" data-i18n="home">Home</a>
-    <a href="accounts.html" data-i18n="accounts">Accounts</a>
-    <a href="blog.html" data-i18n="blog">Blog</a>
-    <a href="about.html" data-i18n="about">About Us</a>
+
+<h3 data-i18n="quickLinks">Quick Links</h3>
+
+<a href="index.html" data-i18n="home">Home</a>
+
+<a href="accounts.html" data-i18n="accounts">Accounts</a>
+
+<a href="blog.html" data-i18n="blog">Blog</a>
+
+<a href="about.html" data-i18n="about">About</a>
+
+<a href="contact.html" data-i18n="contact">Contact</a>
+
+<a href="reviews.html" data-i18n="reviews">Reviews</a>
+
 </div>
+
+
 <div class="footer-column">
-    <h3 data-i18n="customerService">Customer Service</h3>
-    <a href="contact.html" data-i18n="contact">Contact Us</a>
-    <a href="reviews.html" data-i18n="reviews">Customer Reviews</a>
-    <a href="cart.html" data-i18n="cart">Shopping Cart</a>
-    <a href="checkout.html" data-i18n="checkout">Checkout</a>
+
+<h3 data-i18n="accountLevels">Account Levels</h3>
+
+<a href="accounts.html?level=65">Level 65</a>
+<a href="accounts.html?level=66">Level 66</a>
+<a href="accounts.html?level=70">Level 70</a>
+<a href="accounts.html?level=75">Level 75</a>
+<a href="accounts.html?level=80">Level 80</a>
+
+<a href="accounts.html" data-i18n="allAccounts">
+All Accounts
+</a>
+
 </div>
+
+
 <div class="footer-column">
-    <h3 data-i18n="connect">Connect With Us</h3>
-    <a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank">TikTok 01</a>
-    <a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank">TikTok 02</a>
-    <a href="https://snapchat.com/t/Ua0aZSS4" target="_blank">Snapchat</a>
-    <a href="https://discord.gg/VqVBngcg" target="_blank">Discord</a>
-    <a href="mailto:harishwilliams010@gmail.com">Email Us</a>
+
+<h3 data-i18n="contactUs">Contact Us</h3>
+
+<a href="mailto:harishwilliams010@gmail.com">
+harishwilliams010@gmail.com
+</a>
+
+<a href="https://discord.gg/VqVBngcg"
+target="_blank" rel="noopener">Discord Community</a>
+
+<a href="https://snapchat.com/t/Ua0aZSS4"
+target="_blank" rel="noopener">Snapchat</a>
+
 </div>
+
 </div>
-<div class="container footer-bottom">
-<p>© <span id="year"></span> Foster Gaming. <span data-i18n="rights">All Rights Reserved.</span></p>
-<p><span data-i18n="developed">Developed by</span> <strong>BITBRIDGE TECHNOLOGIES INC</strong></p>
+
+
+<div class="footer-bottom">
+
+<p>
+© <span id="currentYear"></span> Foster Gaming.
+<span data-i18n="rights">All rights reserved.</span>
+</p>
+
+<p class="developer-credit">
+Developed by <strong>BITBRIDGE TECHNOLOGIES INC</strong>
+</p>
+
 </div>
+
+</div>
+
 </footer>
+
+
+<!-- ==============================
+     JAVASCRIPT
+============================== -->
+
 <script>
-/* =====================================
-   FOSTER GAMING GLOBAL SETTINGS
-===================================== */
-/* THEME */
-function applyTheme() {
-    const theme = localStorage.getItem("foster_theme") || "light";
-    document.documentElement.setAttribute("data-theme", theme);
-    const button = document.getElementById("themeButton");
-    if(button) {
-        button.innerHTML = theme === "dark"
-            ? "☀️ Light Mode"
-            : "🌙 Dark Mode";
+
+/* =================================
+   1. WEBSITE IMAGE CONFIGURATION
+================================= */
+
+/*
+IMPORTANT:
+
+Replace the logo and blog/review placeholders
+with your actual GitHub RAW image URLs.
+
+No local image paths are used.
+
+Account images are configured separately below.
+*/
+
+const WEBSITE_IMAGES = {
+
+    // Replace with your actual GitHub RAW logo URL.
+    logo: "YOUR_GITHUB_RAW_LOGO_URL",
+
+    blog: {
+
+        // DEMO PLACEHOLDERS: Replace with actual RAW URLs.
+        featured: "YOUR_GITHUB_RAW_BLOG_IMAGE_1",
+
+        levels: "YOUR_GITHUB_RAW_BLOG_IMAGE_2",
+
+        collections: "YOUR_GITHUB_RAW_BLOG_IMAGE_3"
+
+    },
+
+    reviews: {
+
+        // DEMO PLACEHOLDERS: Replace with actual RAW URLs.
+        customer1: "YOUR_GITHUB_RAW_REVIEW_IMAGE_1",
+
+        customer2: "YOUR_GITHUB_RAW_REVIEW_IMAGE_2",
+
+        customer3: "YOUR_GITHUB_RAW_REVIEW_IMAGE_3"
+
     }
-}
-function toggleTheme() {
-    const current = localStorage.getItem("foster_theme") || "light";
-    const next = current === "dark" ? "light" : "dark";
-    localStorage.setItem("foster_theme", next);
-    applyTheme();
-}
-/* LANGUAGE TRANSLATIONS */
-const translations = {
-en: {
-announcement:"Premium Pokémon GO Accounts | Buy • Sell • Swap",
-home:"Home",accounts:"Accounts",blog:"Blog",about:"About Us",
-contact:"Contact",cart:"Shopping Cart",reviews:"Customer Reviews",
-language:"🌐 Language",appearance:"Appearance",
-heroLabel:"WELCOME TO FOSTER GAMING",
-heroTitle:'Find Your Next <span>Legendary</span> Pokémon GO Account.',
-heroDescription:"Explore premium, stacked and carefully developed Pokémon GO accounts. Discover your next collection and find the account that matches your gaming ambitions.",
-exploreAccounts:"Explore Accounts →",learnMore:"Learn More",
-premiumCollection:"Premium Account Collection",
-availableAccounts:"Available Accounts",soldAccounts:"Successfully Sold",
-customerSupport:"Customer Support",dedication:"Customer Dedication",
-marketplace:"OUR MARKETPLACE",featuredTitle:"Featured Accounts",
-featuredDescription:"Explore some of our available Pokémon GO accounts.",
-available:"AVAILABLE",viewDetails:"View Details",addCart:"Add to Cart",
-viewAllAccounts:"View All Accounts →",
-whyLabel:"THE FOSTER GAMING DIFFERENCE",whyTitle:"Why Buy From Us?",
-whyDescription:"We aim to make your account shopping experience straightforward and convenient.",
-why1Title:"Premium Collections",
-why1Text:"Explore carefully developed accounts featuring exciting Pokémon collections, shinies and more.",
-why2Title:"Manual Order Review",
-why2Text:"Orders are reviewed manually before account delivery to help ensure the correct order is processed.",
-why3Title:"International Customers",
-why3Text:"We welcome customers from different countries with multiple payment options.",
-why4Title:"Direct Communication",
-why4Text:"Reach our team through our social platforms and get assistance with your enquiries.",
-why5Title:"Simple Ordering",
-why5Text:"Browse accounts, add your selections to the cart and submit your order conveniently.",
-why6Title:"Customer Commitment",
-why6Text:"We value our customers and strive to provide a smooth shopping experience.",
-testimonials:"CUSTOMER FEEDBACK",reviewsTitle:"What Customers Say",
-reviewsDescription:"Customer feedback and shopping experiences.",
-readReviews:"Read All Reviews",latestNews:"LATEST NEWS & ARTICLES",
-blogTitle:"From Our Blog",
-blogDescription:"Gaming discussions, account guides and Pokémon GO content.",
-readMore:"Read More →",visitBlog:"Visit Our Blog",
-ctaTitle:"Ready to Find Your Next Account?",
-ctaDescription:"Explore our available Pokémon GO accounts and discover your next collection.",
-shopNow:"Explore Marketplace →",
-footerDescription:"Your destination for premium Pokémon GO accounts. Explore, discover and find your next gaming collection.",
-quickLinks:"Quick Links",customerService:"Customer Service",
-connect:"Connect With Us",rights:"All Rights Reserved.",
-developed:"Developed by",checkout:"Checkout"
-},
-es: {
-announcement:"Cuentas premium de Pokémon GO | Comprar • Vender • Intercambiar",
-home:"Inicio",accounts:"Cuentas",blog:"Blog",about:"Sobre nosotros",
-contact:"Contacto",cart:"Carrito",reviews:"Opiniones de clientes",
-language:"🌐 Idioma",appearance:"Apariencia",
-heroLabel:"BIENVENIDO A FOSTER GAMING",
-heroTitle:'Encuentra tu próxima cuenta <span>Legendaria</span> de Pokémon GO.',
-heroDescription:"Explora cuentas premium de Pokémon GO, completas y cuidadosamente desarrolladas. Descubre tu próxima colección y encuentra la cuenta ideal para ti.",
-exploreAccounts:"Explorar cuentas →",learnMore:"Más información",
-premiumCollection:"Colección de cuentas premium",
-availableAccounts:"Cuentas disponibles",soldAccounts:"Cuentas vendidas",
-customerSupport:"Atención al cliente",dedication:"Compromiso con el cliente",
-marketplace:"NUESTRO MERCADO",featuredTitle:"Cuentas destacadas",
-featuredDescription:"Explora algunas de nuestras cuentas disponibles de Pokémon GO.",
-available:"DISPONIBLE",viewDetails:"Ver detalles",addCart:"Añadir al carrito",
-viewAllAccounts:"Ver todas las cuentas →",
-whyLabel:"LA DIFERENCIA DE FOSTER GAMING",whyTitle:"¿Por qué comprarnos?",
-whyDescription:"Queremos que comprar tu cuenta sea una experiencia sencilla y cómoda.",
-why1Title:"Colecciones premium",
-why1Text:"Explora cuentas desarrolladas con colecciones Pokémon, shinies y mucho más.",
-why2Title:"Revisión manual de pedidos",
-why2Text:"Revisamos los pedidos manualmente antes de entregar las cuentas.",
-why3Title:"Clientes internacionales",
-why3Text:"Recibimos clientes de diferentes países con varias opciones de pago.",
-why4Title:"Comunicación directa",
-why4Text:"Contacta con nuestro equipo a través de nuestras redes sociales.",
-why5Title:"Pedido sencillo",
-why5Text:"Explora las cuentas, añádelas al carrito y realiza tu pedido fácilmente.",
-why6Title:"Compromiso con el cliente",
-why6Text:"Valoramos a nuestros clientes y buscamos ofrecer una buena experiencia.",
-testimonials:"OPINIONES DE CLIENTES",reviewsTitle:"Lo que dicen nuestros clientes",
-reviewsDescription:"Opiniones y experiencias de compra.",
-readReviews:"Leer todas las opiniones",latestNews:"NOTICIAS Y ARTÍCULOS",
-blogTitle:"Nuestro blog",blogDescription:"Noticias, guías y contenido de Pokémon GO.",
-readMore:"Leer más →",visitBlog:"Visitar el blog",
-ctaTitle:"¿Listo para encontrar tu próxima cuenta?",
-ctaDescription:"Explora nuestras cuentas disponibles de Pokémon GO.",
-shopNow:"Explorar mercado →",
-footerDescription:"Tu destino para cuentas premium de Pokémon GO. Explora y encuentra tu próxima colección.",
-quickLinks:"Enlaces rápidos",customerService:"Atención al cliente",
-connect:"Conéctate con nosotros",rights:"Todos los derechos reservados.",
-developed:"Desarrollado por",checkout:"Finalizar compra"
-},
-fr: {
-announcement:"Comptes Pokémon GO Premium | Acheter • Vendre • Échanger",
-home:"Accueil",accounts:"Comptes",blog:"Blog",about:"À propos",
-contact:"Contact",cart:"Panier",reviews:"Avis clients",
-language:"🌐 Langue",appearance:"Apparence",
-heroLabel:"BIENVENUE CHEZ FOSTER GAMING",
-heroTitle:'Trouvez votre prochain compte Pokémon GO <span>Légendaire</span>.',
-heroDescription:"Découvrez des comptes Pokémon GO premium, développés avec soin et riches en Pokémon.",
-exploreAccounts:"Explorer les comptes →",learnMore:"En savoir plus",
-premiumCollection:"Collection de comptes premium",
-availableAccounts:"Comptes disponibles",soldAccounts:"Comptes vendus",
-customerSupport:"Service client",dedication:"Engagement client",
-marketplace:"NOTRE MARCHÉ",featuredTitle:"Comptes en vedette",
-featuredDescription:"Découvrez quelques-uns de nos comptes Pokémon GO disponibles.",
-available:"DISPONIBLE",viewDetails:"Voir les détails",addCart:"Ajouter au panier",
-viewAllAccounts:"Voir tous les comptes →",
-whyLabel:"LA DIFFÉRENCE FOSTER GAMING",whyTitle:"Pourquoi nous choisir ?",
-whyDescription:"Nous souhaitons rendre votre expérience d'achat simple et agréable.",
-why1Title:"Collections premium",why1Text:"Découvrez des comptes avec des collections Pokémon, des shiny et plus encore.",
-why2Title:"Vérification manuelle",why2Text:"Les commandes sont vérifiées manuellement avant la livraison.",
-why3Title:"Clients internationaux",why3Text:"Nous accueillons des clients de différents pays.",
-why4Title:"Communication directe",why4Text:"Contactez notre équipe sur nos réseaux sociaux.",
-why5Title:"Commande simple",why5Text:"Parcourez les comptes et ajoutez vos choix au panier.",
-why6Title:"Engagement client",why6Text:"Nous accordons de l'importance à nos clients.",
-testimonials:"AVIS CLIENTS",reviewsTitle:"Ce que disent nos clients",
-reviewsDescription:"Avis et expériences des clients.",
-readReviews:"Lire tous les avis",latestNews:"ACTUALITÉS ET ARTICLES",
-blogTitle:"Notre blog",blogDescription:"Actualités et guides Pokémon GO.",
-readMore:"Lire la suite →",visitBlog:"Visiter le blog",
-ctaTitle:"Prêt à trouver votre prochain compte ?",
-ctaDescription:"Découvrez nos comptes Pokémon GO disponibles.",
-shopNow:"Explorer la boutique →",
-footerDescription:"Votre destination pour les comptes Pokémon GO premium.",
-quickLinks:"Liens rapides",customerService:"Service client",
-connect:"Nous contacter",rights:"Tous droits réservés.",
-developed:"Développé par",checkout:"Paiement"
-},
-de: {
-announcement:"Premium Pokémon GO Konten | Kaufen • Verkaufen • Tauschen",
-home:"Startseite",accounts:"Konten",blog:"Blog",about:"Über uns",
-contact:"Kontakt",cart:"Warenkorb",reviews:"Kundenbewertungen",
-language:"🌐 Sprache",appearance:"Darstellung",
-heroLabel:"WILLKOMMEN BEI FOSTER GAMING",
-heroTitle:'Finde deinen nächsten <span>legendären</span> Pokémon GO Account.',
-heroDescription:"Entdecke hochwertige und sorgfältig entwickelte Pokémon GO Accounts.",
-exploreAccounts:"Konten entdecken →",learnMore:"Mehr erfahren",
-premiumCollection:"Premium Account Sammlung",
-availableAccounts:"Verfügbare Konten",soldAccounts:"Verkaufte Konten",
-customerSupport:"Kundendienst",dedication:"Kundenengagement",
-marketplace:"UNSER MARKTPLATZ",featuredTitle:"Ausgewählte Konten",
-featuredDescription:"Entdecke einige unserer verfügbaren Pokémon GO Konten.",
-available:"VERFÜGBAR",viewDetails:"Details ansehen",addCart:"In den Warenkorb",
-viewAllAccounts:"Alle Konten ansehen →",
-whyLabel:"DER FOSTER GAMING UNTERSCHIED",whyTitle:"Warum bei uns kaufen?",
-whyDescription:"Wir möchten deinen Einkauf einfach und angenehm gestalten.",
-why1Title:"Premium Sammlungen",why1Text:"Entdecke Konten mit Pokémon-Sammlungen, Shinys und mehr.",
-why2Title:"Manuelle Bestellprüfung",why2Text:"Bestellungen werden vor der Lieferung manuell geprüft.",
-why3Title:"Internationale Kunden",why3Text:"Wir begrüßen Kunden aus verschiedenen Ländern.",
-why4Title:"Direkte Kommunikation",why4Text:"Kontaktiere unser Team über unsere sozialen Netzwerke.",
-why5Title:"Einfache Bestellung",why5Text:"Durchsuche Konten und lege deine Auswahl in den Warenkorb.",
-why6Title:"Kundenorientierung",why6Text:"Unsere Kunden und ihre Erfahrungen sind uns wichtig.",
-testimonials:"KUNDENFEEDBACK",reviewsTitle:"Was Kunden sagen",
-reviewsDescription:"Kundenmeinungen und Einkaufserfahrungen.",
-readReviews:"Alle Bewertungen lesen",latestNews:"NEUIGKEITEN UND ARTIKEL",
-blogTitle:"Unser Blog",blogDescription:"Gaming-News und Pokémon GO Ratgeber.",
-readMore:"Weiterlesen →",visitBlog:"Blog besuchen",
-ctaTitle:"Bereit für deinen nächsten Account?",
-ctaDescription:"Entdecke unsere verfügbaren Pokémon GO Konten.",
-shopNow:"Marktplatz entdecken →",
-footerDescription:"Deine Anlaufstelle für Premium Pokémon GO Konten.",
-quickLinks:"Schnelllinks",customerService:"Kundenservice",
-connect:"Verbinde dich mit uns",rights:"Alle Rechte vorbehalten.",
-developed:"Entwickelt von",checkout:"Kasse"
-},
-pt: {
-announcement:"Contas Premium Pokémon GO | Comprar • Vender • Trocar",
-home:"Início",accounts:"Contas",blog:"Blog",about:"Sobre nós",
-contact:"Contato",cart:"Carrinho",reviews:"Avaliações",
-language:"🌐 Idioma",appearance:"Aparência",
-heroLabel:"BEM-VINDO À FOSTER GAMING",
-heroTitle:'Encontre sua próxima conta <span>Lendária</span> de Pokémon GO.',
-heroDescription:"Explore contas premium de Pokémon GO, completas e cuidadosamente desenvolvidas.",
-exploreAccounts:"Explorar contas →",learnMore:"Saiba mais",
-premiumCollection:"Coleção de contas premium",
-availableAccounts:"Contas disponíveis",soldAccounts:"Contas vendidas",
-customerSupport:"Suporte ao cliente",dedication:"Compromisso com clientes",
-marketplace:"NOSSO MERCADO",featuredTitle:"Contas em destaque",
-featuredDescription:"Explore algumas das nossas contas disponíveis de Pokémon GO.",
-available:"DISPONÍVEL",viewDetails:"Ver detalhes",addCart:"Adicionar ao carrinho",
-viewAllAccounts:"Ver todas as contas →",
-whyLabel:"A DIFERENÇA FOSTER GAMING",whyTitle:"Por que comprar conosco?",
-whyDescription:"Queremos tornar sua experiência de compra simples e conveniente.",
-why1Title:"Coleções premium",why1Text:"Explore contas com coleções Pokémon, shinies e muito mais.",
-why2Title:"Revisão manual",why2Text:"Os pedidos são revisados manualmente antes da entrega.",
-why3Title:"Clientes internacionais",why3Text:"Recebemos clientes de diferentes países.",
-why4Title:"Comunicação direta",why4Text:"Entre em contato com nossa equipe pelas redes sociais.",
-why5Title:"Pedido simples",why5Text:"Explore contas e adicione suas escolhas ao carrinho.",
-why6Title:"Compromisso com clientes",why6Text:"Valorizamos nossos clientes e sua experiência.",
-testimonials:"OPINIÕES DOS CLIENTES",reviewsTitle:"O que dizem nossos clientes",
-reviewsDescription:"Opiniões e experiências de compra.",
-readReviews:"Ver todas as avaliações",latestNews:"NOTÍCIAS E ARTIGOS",
-blogTitle:"Nosso blog",blogDescription:"Guias e conteúdos sobre Pokémon GO.",
-readMore:"Leia mais →",visitBlog:"Visitar blog",
-ctaTitle:"Pronto para encontrar sua próxima conta?",
-ctaDescription:"Explore nossas contas Pokémon GO disponíveis.",
-shopNow:"Explorar mercado →",
-footerDescription:"Seu destino para contas premium de Pokémon GO.",
-quickLinks:"Links rápidos",customerService:"Atendimento",
-connect:"Conecte-se conosco",rights:"Todos os direitos reservados.",
-developed:"Desenvolvido por",checkout:"Finalizar compra"
-},
-ar: {
-announcement:"حسابات بوكيمون جو المميزة | شراء • بيع • تبادل",
-home:"الرئيسية",accounts:"الحسابات",blog:"المدونة",about:"من نحن",
-contact:"اتصل بنا",cart:"سلة التسوق",reviews:"آراء العملاء",
-language:"🌐 اللغة",appearance:"المظهر",
-heroLabel:"مرحباً بك في فوستر جيمينج",
-heroTitle:'اعثر على حساب بوكيمون جو <span>الأسطوري</span> القادم.',
-heroDescription:"اكتشف حسابات بوكيمون جو المميزة والمطورة بعناية.",
-exploreAccounts:"استكشف الحسابات ←",learnMore:"اعرف المزيد",
-premiumCollection:"مجموعة الحسابات المميزة",
-availableAccounts:"الحسابات المتاحة",soldAccounts:"الحسابات المباعة",
-customerSupport:"دعم العملاء",dedication:"الاهتمام بالعملاء",
-marketplace:"سوقنا",featuredTitle:"الحسابات المميزة",
-featuredDescription:"اكتشف بعض حسابات بوكيمون جو المتاحة لدينا.",
-available:"متاح",viewDetails:"عرض التفاصيل",addCart:"أضف إلى السلة",
-viewAllAccounts:"عرض جميع الحسابات ←",
-whyLabel:"ما يميز فوستر جيمينج",whyTitle:"لماذا تشتري منا؟",
-whyDescription:"نسعى إلى جعل تجربة شراء الحسابات سهلة ومريحة.",
-why1Title:"مجموعات مميزة",why1Text:"اكتشف حسابات تحتوي على مجموعات بوكيمون متنوعة.",
-why2Title:"مراجعة الطلبات",why2Text:"تتم مراجعة الطلبات يدوياً قبل تسليم الحسابات.",
-why3Title:"عملاء دوليون",why3Text:"نرحب بالعملاء من مختلف البلدان.",
-why4Title:"تواصل مباشر",why4Text:"تواصل مع فريقنا عبر منصات التواصل الاجتماعي.",
-why5Title:"طلب سهل",why5Text:"تصفح الحسابات وأضف اختياراتك إلى السلة.",
-why6Title:"الاهتمام بالعملاء",why6Text:"نقدر عملاءنا ونسعى لتقديم تجربة جيدة.",
-testimonials:"آراء العملاء",reviewsTitle:"ماذا يقول عملاؤنا",
-reviewsDescription:"آراء العملاء وتجارب الشراء.",
-readReviews:"عرض جميع التقييمات",latestNews:"آخر الأخبار والمقالات",
-blogTitle:"مدونتنا",blogDescription:"أخبار وإرشادات ومحتوى بوكيمون جو.",
-readMore:"اقرأ المزيد ←",visitBlog:"زيارة المدونة",
-ctaTitle:"هل أنت مستعد للعثور على حسابك القادم؟",
-ctaDescription:"اكتشف حسابات بوكيمون جو المتاحة لدينا.",
-shopNow:"استكشف المتجر ←",
-footerDescription:"وجهتك للحسابات المميزة في بوكيمون جو.",
-quickLinks:"روابط سريعة",customerService:"خدمة العملاء",
-connect:"تواصل معنا",rights:"جميع الحقوق محفوظة.",
-developed:"تم التطوير بواسطة",checkout:"إتمام الشراء"
-},
-it: {
-announcement:"Account Pokémon GO Premium | Compra • Vendi • Scambia",
-home:"Home",accounts:"Account",blog:"Blog",about:"Chi siamo",
-contact:"Contatti",cart:"Carrello",reviews:"Recensioni",
-language:"🌐 Lingua",appearance:"Aspetto",
-heroLabel:"BENVENUTO SU FOSTER GAMING",
-heroTitle:'Trova il tuo prossimo account Pokémon GO <span>Leggendario</span>.',
-heroDescription:"Esplora account Pokémon GO premium, completi e sviluppati con cura.",
-exploreAccounts:"Esplora account →",learnMore:"Scopri di più",
-premiumCollection:"Collezione account premium",
-availableAccounts:"Account disponibili",soldAccounts:"Account venduti",
-customerSupport:"Assistenza clienti",dedication:"Impegno verso i clienti",
-marketplace:"IL NOSTRO MERCATO",featuredTitle:"Account in evidenza",
-featuredDescription:"Esplora alcuni dei nostri account Pokémon GO disponibili.",
-available:"DISPONIBILE",viewDetails:"Visualizza dettagli",addCart:"Aggiungi al carrello",
-viewAllAccounts:"Visualizza tutti gli account →",
-whyLabel:"LA DIFFERENZA FOSTER GAMING",whyTitle:"Perché acquistare da noi?",
-whyDescription:"Vogliamo rendere la tua esperienza di acquisto semplice e comoda.",
-why1Title:"Collezioni premium",why1Text:"Esplora account con collezioni Pokémon, shiny e molto altro.",
-why2Title:"Controllo manuale degli ordini",why2Text:"Gli ordini vengono controllati manualmente prima della consegna.",
-why3Title:"Clienti internazionali",why3Text:"Accogliamo clienti da diversi paesi.",
-why4Title:"Comunicazione diretta",why4Text:"Contatta il nostro team tramite i social.",
-why5Title:"Ordini semplici",why5Text:"Esplora gli account e aggiungi le tue scelte al carrello.",
-why6Title:"Impegno verso i clienti",why6Text:"I nostri clienti sono importanti per noi.",
-testimonials:"FEEDBACK CLIENTI",reviewsTitle:"Cosa dicono i clienti",
-reviewsDescription:"Opinioni ed esperienze di acquisto.",
-readReviews:"Leggi tutte le recensioni",latestNews:"ULTIME NOTIZIE E ARTICOLI",
-blogTitle:"Dal nostro blog",blogDescription:"Guide e contenuti su Pokémon GO.",
-readMore:"Leggi di più →",visitBlog:"Visita il blog",
-ctaTitle:"Pronto a trovare il tuo prossimo account?",
-ctaDescription:"Scopri i nostri account Pokémon GO disponibili.",
-shopNow:"Esplora il mercato →",
-footerDescription:"La tua destinazione per account Pokémon GO premium.",
-quickLinks:"Link rapidi",customerService:"Servizio clienti",
-connect:"Seguici",rights:"Tutti i diritti riservati.",
-developed:"Sviluppato da",checkout:"Checkout"
-},
-zh: {
-announcement:"高级 Pokémon GO 账号 | 购买 • 出售 • 交换",
-home:"首页",accounts:"账号",blog:"博客",about:"关于我们",
-contact:"联系我们",cart:"购物车",reviews:"客户评价",
-language:"🌐 语言",appearance:"外观",
-heroLabel:"欢迎来到 FOSTER GAMING",
-heroTitle:'寻找你的下一款<span>传奇</span> Pokémon GO 账号。',
-heroDescription:"探索优质、精心培养的 Pokémon GO 账号，发现适合你的游戏收藏。",
-exploreAccounts:"浏览账号 →",learnMore:"了解更多",
-premiumCollection:"高级账号收藏",
-availableAccounts:"可用账号",soldAccounts:"已售账号",
-customerSupport:"客户支持",dedication:"客户服务",
-marketplace:"我们的市场",featuredTitle:"精选账号",
-featuredDescription:"浏览我们部分可购买的 Pokémon GO 账号。",
-available:"有货",viewDetails:"查看详情",addCart:"加入购物车",
-viewAllAccounts:"查看全部账号 →",
-whyLabel:"FOSTER GAMING 的优势",whyTitle:"为什么选择我们？",
-whyDescription:"我们希望让你的账号购物体验更加简单方便。",
-why1Title:"高级收藏",why1Text:"探索拥有丰富宝可梦收藏和闪光宝可梦的账号。",
-why2Title:"人工订单审核",why2Text:"账号交付前会进行人工订单审核。",
-why3Title:"国际客户",why3Text:"欢迎来自不同国家的客户。",
-why4Title:"直接沟通",why4Text:"通过我们的社交平台联系我们。",
-why5Title:"简单下单",why5Text:"浏览账号并将选择加入购物车。",
-why6Title:"客户承诺",why6Text:"我们重视客户并努力提供良好的体验。",
-testimonials:"客户反馈",reviewsTitle:"客户怎么说",
-reviewsDescription:"客户评价和购物体验。",
-readReviews:"查看全部评价",latestNews:"最新新闻和文章",
-blogTitle:"我们的博客",blogDescription:"游戏讨论、指南和 Pokémon GO 内容。",
-readMore:"阅读更多 →",visitBlog:"访问博客",
-ctaTitle:"准备好寻找你的下一个账号了吗？",
-ctaDescription:"探索我们可购买的 Pokémon GO 账号。",
-shopNow:"探索市场 →",
-footerDescription:"你购买高级 Pokémon GO 账号的理想选择。",
-quickLinks:"快速链接",customerService:"客户服务",
-connect:"联系我们",rights:"版权所有。",
-developed:"开发者",checkout:"结账"
-}
+
 };
-/* APPLY LANGUAGE */
-function applyLanguage() {
-    const lang = localStorage.getItem("foster_language") || "en";
-    const dictionary = translations[lang] || translations.en;
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.getAttribute("data-i18n");
-        if(dictionary[key]) {
-            element.innerHTML = dictionary[key];
-        }
+
+
+/* =================================
+   2. ACCOUNT IMAGE CONFIGURATION
+================================= */
+
+/*
+FG001 AND FG002:
+
+These are your ACTUAL image links.
+
+FG003-FG019:
+
+These are DEMO LINKS. Replace later.
+
+All accounts have exactly six images.
+*/
+
+const ACCOUNT_IMAGE_CONFIGURATION = {
+
+    FG001: [
+        "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2913.jpeg",
+        "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2914.jpeg",
+        "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2915.jpeg",
+        "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2916.jpeg",
+        "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2917.jpeg",
+        "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2918.jpeg"
+    ],
+
+    FG002: [
+        "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2920.jpeg",
+        "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2921.jpeg",
+        "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2922.jpeg",
+        "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2923.jpeg",
+        "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2924.jpeg",
+        "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2925.jpeg"
+    ]
+
+};
+
+
+// Generate clearly marked DEMO image URLs.
+
+function generateDemoImages(accountId) {
+
+    return Array.from({length:6},(_,index)=> {
+
+        return `https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Account-Images/refs/heads/main/${accountId}/${index+1}.jpeg`;
+
     });
-    const selector = document.getElementById("languageSelect");
-    if(selector) {
-        selector.value = lang;
-    }
+
 }
-function changeLanguage(lang) {
-    localStorage.setItem("foster_language", lang);
-    applyLanguage();
+
+
+/* =================================
+   3. AVAILABLE ACCOUNT DATA
+================================= */
+
+const AVAILABLE_ACCOUNTS = [
+
+    {id:"FG001",level:65},
+    {id:"FG002",level:66},
+    {id:"FG003",level:67},
+    {id:"FG004",level:68},
+    {id:"FG005",level:69},
+
+    {id:"FG006",level:70},
+    {id:"FG007",level:70},
+    {id:"FG008",level:70},
+    {id:"FG009",level:70},
+
+    {id:"FG010",level:71},
+    {id:"FG011",level:72},
+    {id:"FG012",level:73},
+    {id:"FG013",level:74},
+
+    {id:"FG014",level:75},
+    {id:"FG015",level:76},
+    {id:"FG016",level:77},
+
+    {id:"FG017",level:80},
+    {id:"FG018",level:80},
+    {id:"FG019",level:80}
+
+].map(account=>({
+
+    ...account,
+
+    title:`Premium Pokémon GO Account - Level ${account.level}`,
+
+    description:`Explore this Level ${account.level} Pokémon GO account from Foster Gaming. View its screenshots and account information before ordering.`,
+
+    price:account.level <= 70 ? 65 : 78,
+
+    status:"available",
+
+    images:ACCOUNT_IMAGE_CONFIGURATION[account.id] || generateDemoImages(account.id),
+
+    imageType:["FG001","FG002"].includes(account.id)
+        ? "ACTUAL"
+        : "DEMO"
+
+}));
+
+
+/* =================================
+   4. SOLD ACCOUNT DATA
+================================= */
+
+const SOLD_ACCOUNTS = [
+
+    {id:"FGS001",level:65},
+    {id:"FGS002",level:67},
+    {id:"FGS003",level:69},
+    {id:"FGS004",level:70},
+    {id:"FGS005",level:71}
+
+].map(account=>({
+
+    ...account,
+
+    title:`Pokémon GO Account - Level ${account.level}`,
+
+    description:`Previously listed Level ${account.level} Pokémon GO account. This account has been sold and is displayed for reference only.`,
+
+    price:account.level <= 70 ? 65 : 78,
+
+    status:"sold",
+
+    images:generateDemoImages(account.id),
+
+    imageType:"DEMO"
+
+}));
+
+
+/* =================================
+   5. ACCOUNT TRANSLATIONS
+================================= */
+
+const translations = {
+
+en: {
+
+home:"Home",
+accounts:"Accounts",
+blog:"Blog",
+about:"About",
+contact:"Contact",
+reviews:"Reviews",
+cart:"Shopping Cart",
+language:"Language",
+appearance:"Appearance",
+
+heroLabel:"⚡ PREMIUM POKÉMON GO ACCOUNTS",
+heroTitle:'Find Your Next <span>Pokémon GO</span> Account',
+heroDescription:"Welcome to Foster Gaming. Explore our collection of premium, stacked and top-level Pokémon GO accounts. Find an account that matches your gaming goals.",
+
+exploreAccounts:"Explore Accounts →",
+learnMore:"Learn More",
+
+availableAccounts:"Available Accounts",
+soldAccounts:"Sold Accounts",
+imagesPerAccount:"Images Per Account",
+onlinePresence:"Online Presence",
+
+featuredTitle:'Featured <span class="red">Accounts</span>',
+featuredDescription:"Explore some of the Pokémon GO accounts currently available at Foster Gaming.",
+
+viewAllAccounts:"View All Available Accounts →",
+
+viewDetails:"View Details",
+addToCart:"Add to Cart",
+added:"Added!",
+available:"AVAILABLE",
+sold:"SOLD",
+
+whyTitle:'Why Buy From <span class="red">Foster Gaming?</span>',
+whyDescription:"We aim to make finding and ordering Pokémon GO accounts a straightforward experience.",
+
+feature1Title:"Carefully Prepared Accounts",
+feature1:"Explore account listings with organized information and previews.",
+feature2Title:"Detailed Previews",
+feature2:"View multiple screenshots before deciding which account to purchase.",
+feature3Title:"Multiple Options",
+feature3:"Explore different account levels and prices.",
+feature4Title:"Easy Ordering",
+feature4:"Browse accounts, add your selections to the cart and proceed to checkout.",
+feature5Title:"Customer Support",
+feature5:"Contact Foster Gaming through our available communication channels.",
+feature6Title:"Manual Payment Review",
+feature6:"Payments are reviewed manually before account delivery.",
+feature7Title:"Email Communication",
+feature7:"Order information is prepared for convenient email communication.",
+feature8Title:"Account Delivery",
+feature8:"Account login details are sent to the supplied email after payment approval.",
+
+processTitle:'How It <span class="red">Works</span>',
+processDescription:"Getting started with Foster Gaming is straightforward.",
+
+step1Title:"Explore",
+step1:"Browse available Pokémon GO accounts.",
+step2Title:"Select",
+step2:"Choose your preferred account and add it to your cart.",
+step3Title:"Order",
+step3:"Provide your information and follow the payment instructions.",
+step4Title:"Delivery",
+step4:"After payment approval, account details are sent to your email.",
+
+soldTitle:'Previously <span class="red">Sold Accounts</span>',
+soldDescription:"Explore some of our previously listed accounts. These accounts are displayed for reference only.",
+soldNotice:"SOLD accounts cannot be added to the shopping cart.",
+
+blogTitle:'Latest From Our <span class="red">Blog</span>',
+blogDescription:"Discover useful Pokémon GO information, account guides and gaming-related articles.",
+
+blogCategory1:"ACCOUNT GUIDES",
+blogCategory2:"POKÉMON GO",
+blogCategory3:"GAMING TIPS",
+
+blogPost1Title:"Things to Consider Before Buying a Pokémon GO Account",
+blogPost1Description:"Learn about account levels, screenshots, collections and other important considerations.",
+
+blogPost2Title:"Understanding Pokémon GO Account Levels",
+blogPost2Description:"Discover why account levels matter and what to look for when comparing accounts.",
+
+blogPost3Title:"What Makes a Pokémon GO Account Interesting?",
+blogPost3Description:"Explore collections, legendary Pokémon, shinies and other account features.",
+
+readMore:"Read More →",
+visitBlog:"Visit Our Blog →",
+
+reviewTitle:'Customer <span class="red">Reviews</span>',
+reviewDescription:"Customer feedback is important to us.",
+allReviews:"View Reviews →",
+
+ctaTitle:"Ready to Find Your Next Pokémon GO Account?",
+ctaDescription:"Explore our available collection and discover an account that matches your preferences.",
+browseNow:"Browse Available Accounts →",
+
+footerDescription:"Foster Gaming sells and swaps premium, top-level and stacked Pokémon GO accounts.",
+
+quickLinks:"Quick Links",
+accountLevels:"Account Levels",
+contactUs:"Contact Us",
+allAccounts:"All Accounts",
+rights:"All rights reserved."
+
+},
+
+es: {
+
+home:"Inicio",
+accounts:"Cuentas",
+blog:"Blog",
+about:"Nosotros",
+contact:"Contacto",
+reviews:"Reseñas",
+cart:"Carrito",
+language:"Idioma",
+appearance:"Apariencia",
+
+heroLabel:"⚡ CUENTAS PREMIUM DE POKÉMON GO",
+heroTitle:'Encuentra tu próxima cuenta de <span>Pokémon GO</span>',
+heroDescription:"Bienvenido a Foster Gaming. Explora nuestra colección de cuentas premium y de alto nivel de Pokémon GO.",
+
+exploreAccounts:"Explorar cuentas →",
+learnMore:"Más información",
+
+availableAccounts:"Cuentas disponibles",
+soldAccounts:"Cuentas vendidas",
+imagesPerAccount:"Imágenes por cuenta",
+onlinePresence:"Presencia en línea",
+
+featuredTitle:'Cuentas <span class="red">destacadas</span>',
+featuredDescription:"Explora algunas de las cuentas disponibles en Foster Gaming.",
+viewAllAccounts:"Ver todas las cuentas →",
+
+viewDetails:"Ver detalles",
+addToCart:"Añadir al carrito",
+added:"¡Añadido!",
+available:"DISPONIBLE",
+sold:"VENDIDO",
+
+whyTitle:'¿Por qué comprar en <span class="red">Foster Gaming?</span>',
+whyDescription:"Queremos que encontrar y pedir cuentas sea sencillo.",
+
+feature1Title:"Cuentas preparadas",
+feature1:"Información organizada y vistas previas.",
+feature2Title:"Vistas detalladas",
+feature2:"Consulta varias capturas de pantalla.",
+feature3Title:"Múltiples opciones",
+feature3:"Explora diferentes niveles y precios.",
+feature4Title:"Pedido sencillo",
+feature4:"Selecciona cuentas y continúa al pago.",
+feature5Title:"Atención al cliente",
+feature5:"Contáctanos por nuestros canales disponibles.",
+feature6Title:"Revisión manual",
+feature6:"Los pagos se revisan manualmente.",
+feature7Title:"Comunicación por correo",
+feature7:"Información del pedido preparada por correo.",
+feature8Title:"Entrega de cuentas",
+feature8:"Los datos se envían después de aprobar el pago.",
+
+processTitle:'Cómo <span class="red">funciona</span>',
+processDescription:"Comenzar con Foster Gaming es sencillo.",
+
+step1Title:"Explorar",
+step1:"Explora las cuentas disponibles.",
+step2Title:"Seleccionar",
+step2:"Elige una cuenta y añádela al carrito.",
+step3Title:"Pedido",
+step3:"Proporciona tus datos y sigue las instrucciones.",
+step4Title:"Entrega",
+step4:"Después de aprobar el pago, recibirás los datos por correo.",
+
+soldTitle:'Cuentas <span class="red">vendidas</span>',
+soldDescription:"Consulta algunas cuentas vendidas anteriormente.",
+soldNotice:"Las cuentas vendidas no se pueden comprar.",
+
+blogTitle:'Últimas noticias del <span class="red">blog</span>',
+blogDescription:"Guías e información sobre Pokémon GO.",
+
+blogCategory1:"GUÍAS",
+blogCategory2:"POKÉMON GO",
+blogCategory3:"CONSEJOS",
+
+blogPost1Title:"Qué considerar antes de comprar una cuenta",
+blogPost1Description:"Conoce los niveles, capturas y colecciones.",
+blogPost2Title:"Comprender los niveles de Pokémon GO",
+blogPost2Description:"Descubre la importancia de los niveles.",
+blogPost3Title:"Qué hace interesante una cuenta",
+blogPost3Description:"Explora colecciones y Pokémon especiales.",
+
+readMore:"Leer más →",
+visitBlog:"Visitar el blog →",
+
+reviewTitle:'Opiniones de <span class="red">clientes</span>',
+reviewDescription:"Tus comentarios son importantes.",
+allReviews:"Ver opiniones →",
+
+ctaTitle:"¿Listo para encontrar tu próxima cuenta?",
+ctaDescription:"Explora nuestra colección.",
+browseNow:"Explorar cuentas →",
+
+footerDescription:"Foster Gaming vende e intercambia cuentas premium de Pokémon GO.",
+
+quickLinks:"Enlaces",
+accountLevels:"Niveles",
+contactUs:"Contacto",
+allAccounts:"Todas las cuentas",
+rights:"Todos los derechos reservados."
+
+},
+
+fr: {
+
+home:"Accueil",
+accounts:"Comptes",
+blog:"Blog",
+about:"À propos",
+contact:"Contact",
+reviews:"Avis",
+cart:"Panier",
+language:"Langue",
+appearance:"Apparence",
+
+heroLabel:"⚡ COMPTES POKÉMON GO PREMIUM",
+heroTitle:'Trouvez votre prochain compte <span>Pokémon GO</span>',
+heroDescription:"Bienvenue chez Foster Gaming. Découvrez notre collection de comptes Pokémon GO premium.",
+
+exploreAccounts:"Explorer les comptes →",
+learnMore:"En savoir plus",
+
+availableAccounts:"Comptes disponibles",
+soldAccounts:"Comptes vendus",
+imagesPerAccount:"Images par compte",
+onlinePresence:"Présence en ligne",
+
+featuredTitle:'Comptes <span class="red">en vedette</span>',
+featuredDescription:"Découvrez les comptes disponibles chez Foster Gaming.",
+viewAllAccounts:"Voir tous les comptes →",
+
+viewDetails:"Voir détails",
+addToCart:"Ajouter au panier",
+added:"Ajouté !",
+available:"DISPONIBLE",
+sold:"VENDU",
+
+whyTitle:'Pourquoi choisir <span class="red">Foster Gaming ?</span>',
+whyDescription:"Nous souhaitons simplifier la recherche et la commande de comptes.",
+
+feature1Title:"Comptes préparés",
+feature1:"Informations et aperçus organisés.",
+feature2Title:"Aperçus détaillés",
+feature2:"Consultez plusieurs captures d'écran.",
+feature3Title:"Plusieurs options",
+feature3:"Découvrez différents niveaux et prix.",
+feature4Title:"Commande facile",
+feature4:"Sélectionnez un compte et passez commande.",
+feature5Title:"Assistance client",
+feature5:"Contactez-nous par nos canaux disponibles.",
+feature6Title:"Vérification manuelle",
+feature6:"Les paiements sont vérifiés manuellement.",
+feature7Title:"Communication par e-mail",
+feature7:"Informations de commande préparées par e-mail.",
+feature8Title:"Livraison du compte",
+feature8:"Les identifiants sont envoyés après approbation.",
+
+processTitle:'Comment ça <span class="red">marche</span>',
+processDescription:"Commencer avec Foster Gaming est simple.",
+
+step1Title:"Explorer",
+step1:"Parcourez les comptes disponibles.",
+step2Title:"Choisir",
+step2:"Choisissez un compte et ajoutez-le au panier.",
+step3Title:"Commander",
+step3:"Fournissez vos informations et suivez les instructions.",
+step4Title:"Livraison",
+step4:"Après approbation, les informations sont envoyées par e-mail.",
+
+soldTitle:'Comptes <span class="red">vendus</span>',
+soldDescription:"Découvrez quelques comptes précédemment vendus.",
+soldNotice:"Les comptes vendus ne peuvent pas être achetés.",
+
+blogTitle:'Dernières nouvelles du <span class="red">blog</span>',
+blogDescription:"Guides et informations sur Pokémon GO.",
+
+blogCategory1:"GUIDES",
+blogCategory2:"POKÉMON GO",
+blogCategory3:"CONSEILS",
+
+blogPost1Title:"À considérer avant d'acheter un compte",
+blogPost1Description:"Découvrez les niveaux et les collections.",
+blogPost2Title:"Comprendre les niveaux Pokémon GO",
+blogPost2Description:"Découvrez l'importance des niveaux.",
+blogPost3Title:"Qu'est-ce qui rend un compte intéressant ?",
+blogPost3Description:"Découvrez les collections et Pokémon spéciaux.",
+
+readMore:"Lire la suite →",
+visitBlog:"Visiter le blog →",
+
+reviewTitle:'Avis des <span class="red">clients</span>',
+reviewDescription:"Vos commentaires sont importants.",
+allReviews:"Voir les avis →",
+
+ctaTitle:"Prêt à trouver votre prochain compte ?",
+ctaDescription:"Explorez notre collection.",
+browseNow:"Explorer les comptes →",
+
+footerDescription:"Foster Gaming vend et échange des comptes Pokémon GO premium.",
+
+quickLinks:"Liens rapides",
+accountLevels:"Niveaux",
+contactUs:"Contactez-nous",
+allAccounts:"Tous les comptes",
+rights:"Tous droits réservés."
+
+},
+
+de: {
+
+home:"Startseite",
+accounts:"Konten",
+blog:"Blog",
+about:"Über uns",
+contact:"Kontakt",
+reviews:"Bewertungen",
+cart:"Warenkorb",
+language:"Sprache",
+appearance:"Darstellung",
+
+heroLabel:"⚡ PREMIUM POKÉMON GO KONTEN",
+heroTitle:'Finde dein nächstes <span>Pokémon GO</span>-Konto',
+heroDescription:"Willkommen bei Foster Gaming. Entdecke unsere Sammlung hochwertiger Pokémon GO Konten.",
+
+exploreAccounts:"Konten entdecken →",
+learnMore:"Mehr erfahren",
+
+availableAccounts:"Verfügbare Konten",
+soldAccounts:"Verkaufte Konten",
+imagesPerAccount:"Bilder pro Konto",
+onlinePresence:"Online-Präsenz",
+
+featuredTitle:'Ausgewählte <span class="red">Konten</span>',
+featuredDescription:"Entdecke verfügbare Konten bei Foster Gaming.",
+viewAllAccounts:"Alle Konten anzeigen →",
+
+viewDetails:"Details ansehen",
+addToCart:"In den Warenkorb",
+added:"Hinzugefügt!",
+available:"VERFÜGBAR",
+sold:"VERKAUFT",
+
+whyTitle:'Warum <span class="red">Foster Gaming?</span>',
+whyDescription:"Wir möchten die Suche und Bestellung vereinfachen.",
+
+feature1Title:"Vorbereitete Konten",
+feature1:"Organisierte Informationen und Vorschauen.",
+feature2Title:"Detaillierte Vorschauen",
+feature2:"Sieh dir mehrere Screenshots an.",
+feature3Title:"Mehrere Optionen",
+feature3:"Entdecke verschiedene Level und Preise.",
+feature4Title:"Einfache Bestellung",
+feature4:"Wähle ein Konto und gehe zur Kasse.",
+feature5Title:"Kundenservice",
+feature5:"Kontaktiere uns über unsere Kanäle.",
+feature6Title:"Manuelle Zahlungsprüfung",
+feature6:"Zahlungen werden manuell geprüft.",
+feature7Title:"E-Mail-Kommunikation",
+feature7:"Bestellinformationen per E-Mail.",
+feature8Title:"Kontozustellung",
+feature8:"Zugangsdaten werden nach Freigabe gesendet.",
+
+processTitle:'So funktioniert es',
+processDescription:"Der Einstieg bei Foster Gaming ist einfach.",
+
+step1Title:"Entdecken",
+step1:"Durchsuche verfügbare Konten.",
+step2Title:"Auswählen",
+step2:"Wähle ein Konto und füge es hinzu.",
+step3Title:"Bestellen",
+step3:"Gib deine Informationen ein.",
+step4Title:"Lieferung",
+step4:"Nach Zahlungsfreigabe erhältst du die Zugangsdaten.",
+
+soldTitle:'Verkaufte <span class="red">Konten</span>',
+soldDescription:"Entdecke einige zuvor angebotene Konten.",
+soldNotice:"Verkaufte Konten können nicht gekauft werden.",
+
+blogTitle:'Neuigkeiten aus unserem <span class="red">Blog</span>',
+blogDescription:"Pokémon GO Informationen und Anleitungen.",
+
+blogCategory1:"ANLEITUNGEN",
+blogCategory2:"POKÉMON GO",
+blogCategory3:"TIPPS",
+
+blogPost1Title:"Worauf du beim Kontokauf achten solltest",
+blogPost1Description:"Erfahre mehr über Level und Sammlungen.",
+blogPost2Title:"Pokémon GO Kontostufen verstehen",
+blogPost2Description:"Entdecke die Bedeutung der Level.",
+blogPost3Title:"Was macht ein Konto interessant?",
+blogPost3Description:"Entdecke Sammlungen und besondere Pokémon.",
+
+readMore:"Weiterlesen →",
+visitBlog:"Blog besuchen →",
+
+reviewTitle:'Kunden<span class="red">bewertungen</span>',
+reviewDescription:"Dein Feedback ist uns wichtig.",
+allReviews:"Bewertungen ansehen →",
+
+ctaTitle:"Bereit für dein nächstes Pokémon GO Konto?",
+ctaDescription:"Entdecke unsere Sammlung.",
+browseNow:"Konten entdecken →",
+
+footerDescription:"Foster Gaming verkauft und tauscht hochwertige Pokémon GO Konten.",
+
+quickLinks:"Schnelllinks",
+accountLevels:"Kontostufen",
+contactUs:"Kontakt",
+allAccounts:"Alle Konten",
+rights:"Alle Rechte vorbehalten."
+
+},
+
+pt: {
+
+home:"Início",
+accounts:"Contas",
+blog:"Blog",
+about:"Sobre",
+contact:"Contato",
+reviews:"Avaliações",
+cart:"Carrinho",
+language:"Idioma",
+appearance:"Aparência",
+
+heroLabel:"⚡ CONTAS PREMIUM DE POKÉMON GO",
+heroTitle:'Encontre sua próxima conta de <span>Pokémon GO</span>',
+heroDescription:"Bem-vindo à Foster Gaming. Explore nossa coleção de contas premium de Pokémon GO.",
+
+exploreAccounts:"Explorar contas →",
+learnMore:"Saiba mais",
+
+availableAccounts:"Contas disponíveis",
+soldAccounts:"Contas vendidas",
+imagesPerAccount:"Imagens por conta",
+onlinePresence:"Presença online",
+
+featuredTitle:'Contas em <span class="red">destaque</span>',
+featuredDescription:"Explore algumas contas disponíveis na Foster Gaming.",
+viewAllAccounts:"Ver todas as contas →",
+
+viewDetails:"Ver detalhes",
+addToCart:"Adicionar ao carrinho",
+added:"Adicionado!",
+available:"DISPONÍVEL",
+sold:"VENDIDO",
+
+whyTitle:'Por que comprar na <span class="red">Foster Gaming?</span>',
+whyDescription:"Queremos tornar a escolha e o pedido de contas mais simples.",
+
+feature1Title:"Contas preparadas",
+feature1:"Informações organizadas e prévias.",
+feature2Title:"Prévias detalhadas",
+feature2:"Veja várias capturas de tela.",
+feature3Title:"Várias opções",
+feature3:"Explore diferentes níveis e preços.",
+feature4Title:"Pedido fácil",
+feature4:"Escolha uma conta e continue para o pagamento.",
+feature5Title:"Suporte ao cliente",
+feature5:"Entre em contato pelos nossos canais.",
+feature6Title:"Revisão manual",
+feature6:"Os pagamentos são analisados manualmente.",
+feature7Title:"Comunicação por e-mail",
+feature7:"Informações do pedido por e-mail.",
+feature8Title:"Entrega da conta",
+feature8:"Os dados são enviados após a aprovação.",
+
+processTitle:'Como <span class="red">funciona</span>',
+processDescription:"Começar com a Foster Gaming é simples.",
+
+step1Title:"Explorar",
+step1:"Explore as contas disponíveis.",
+step2Title:"Selecionar",
+step2:"Escolha uma conta e adicione ao carrinho.",
+step3Title:"Pedido",
+step3:"Informe seus dados e siga as instruções.",
+step4Title:"Entrega",
+step4:"Após a aprovação, os dados serão enviados por e-mail.",
+
+soldTitle:'Contas <span class="red">vendidas</span>',
+soldDescription:"Veja algumas contas anteriormente anunciadas.",
+soldNotice:"Contas vendidas não podem ser compradas.",
+
+blogTitle:'Últimas notícias do <span class="red">blog</span>',
+blogDescription:"Guias e informações sobre Pokémon GO.",
+
+blogCategory1:"GUIAS",
+blogCategory2:"POKÉMON GO",
+blogCategory3:"DICAS",
+
+blogPost1Title:"O que considerar antes de comprar uma conta",
+blogPost1Description:"Saiba mais sobre níveis e coleções.",
+blogPost2Title:"Entendendo os níveis de Pokémon GO",
+blogPost2Description:"Descubra por que os níveis são importantes.",
+blogPost3Title:"O que torna uma conta interessante?",
+blogPost3Description:"Explore coleções e Pokémon especiais.",
+
+readMore:"Leia mais →",
+visitBlog:"Visitar blog →",
+
+reviewTitle:'Avaliações de <span class="red">clientes</span>',
+reviewDescription:"Seu feedback é importante.",
+allReviews:"Ver avaliações →",
+
+ctaTitle:"Pronto para encontrar sua próxima conta?",
+ctaDescription:"Explore nossa coleção.",
+browseNow:"Explorar contas →",
+
+footerDescription:"A Foster Gaming vende e troca contas premium de Pokémon GO.",
+
+quickLinks:"Links rápidos",
+accountLevels:"Níveis",
+contactUs:"Contato",
+allAccounts:"Todas as contas",
+rights:"Todos os direitos reservados."
+
+},
+
+ar: {
+
+home:"الرئيسية",
+accounts:"الحسابات",
+blog:"المدونة",
+about:"من نحن",
+contact:"اتصل بنا",
+reviews:"التقييمات",
+cart:"سلة التسوق",
+language:"اللغة",
+appearance:"المظهر",
+
+heroLabel:"⚡ حسابات بوكيمون جو المميزة",
+heroTitle:'اعثر على حسابك التالي في <span>بوكيمون جو</span>',
+heroDescription:"مرحباً بك في فوستر جيمينغ. استكشف مجموعتنا من حسابات بوكيمون جو المميزة.",
+
+exploreAccounts:"استكشف الحسابات ←",
+learnMore:"اعرف المزيد",
+
+availableAccounts:"الحسابات المتاحة",
+soldAccounts:"الحسابات المباعة",
+imagesPerAccount:"صور لكل حساب",
+onlinePresence:"التواجد عبر الإنترنت",
+
+featuredTitle:'الحسابات <span class="red">المميزة</span>',
+featuredDescription:"استكشف بعض الحسابات المتاحة لدى فوستر جيمينغ.",
+viewAllAccounts:"عرض جميع الحسابات ←",
+
+viewDetails:"عرض التفاصيل",
+addToCart:"أضف إلى السلة",
+added:"تمت الإضافة!",
+available:"متاح",
+sold:"مباع",
+
+whyTitle:'لماذا تختار <span class="red">فوستر جيمينغ؟</span>',
+whyDescription:"نسعى إلى تسهيل العثور على الحسابات وطلبها.",
+
+feature1Title:"حسابات مجهزة",
+feature1:"معلومات منظمة ومعاينات للحسابات.",
+feature2Title:"معاينات مفصلة",
+feature2:"شاهد لقطات شاشة متعددة.",
+feature3Title:"خيارات متعددة",
+feature3:"استكشف مستويات وأسعاراً مختلفة.",
+feature4Title:"طلب سهل",
+feature4:"اختر الحساب وأضفه إلى السلة.",
+feature5Title:"دعم العملاء",
+feature5:"تواصل معنا عبر قنواتنا المتاحة.",
+feature6Title:"مراجعة الدفع يدوياً",
+feature6:"تتم مراجعة المدفوعات يدوياً.",
+feature7Title:"التواصل عبر البريد",
+feature7:"تجهيز معلومات الطلب عبر البريد الإلكتروني.",
+feature8Title:"تسليم الحساب",
+feature8:"يتم إرسال بيانات الدخول بعد الموافقة على الدفع.",
+
+processTitle:'كيف <span class="red">تعمل الخدمة</span>',
+processDescription:"البدء مع فوستر جيمينغ أمر بسيط.",
+
+step1Title:"استكشف",
+step1:"تصفح الحسابات المتاحة.",
+step2Title:"اختر",
+step2:"اختر حسابك وأضفه إلى السلة.",
+step3Title:"اطلب",
+step3:"أدخل معلوماتك واتبع تعليمات الدفع.",
+step4Title:"التسليم",
+step4:"بعد الموافقة على الدفع، تُرسل البيانات إلى بريدك.",
+
+soldTitle:'الحسابات <span class="red">المباعة</span>',
+soldDescription:"استكشف بعض الحسابات المعروضة سابقاً.",
+soldNotice:"لا يمكن شراء الحسابات المباعة.",
+
+blogTitle:'أحدث مقالات <span class="red">المدونة</span>',
+blogDescription:"معلومات وأدلة مفيدة حول بوكيمون جو.",
+
+blogCategory1:"أدلة الحسابات",
+blogCategory2:"بوكيمون جو",
+blogCategory3:"نصائح",
+
+blogPost1Title:"أمور يجب مراعاتها قبل شراء حساب",
+blogPost1Description:"تعرف على المستويات والمجموعات.",
+blogPost2Title:"فهم مستويات حسابات بوكيمون جو",
+blogPost2Description:"اكتشف أهمية مستويات الحساب.",
+blogPost3Title:"ما الذي يجعل الحساب مميزاً؟",
+blogPost3Description:"استكشف المجموعات والبوكيمونات النادرة.",
+
+readMore:"اقرأ المزيد ←",
+visitBlog:"زيارة المدونة ←",
+
+reviewTitle:'آراء <span class="red">العملاء</span>',
+reviewDescription:"آراؤكم مهمة بالنسبة لنا.",
+allReviews:"عرض التقييمات ←",
+
+ctaTitle:"هل أنت مستعد للعثور على حسابك التالي؟",
+ctaDescription:"استكشف مجموعتنا المتاحة.",
+browseNow:"تصفح الحسابات ←",
+
+footerDescription:"فوستر جيمينغ تبيع وتبادل حسابات بوكيمون جو المميزة.",
+
+quickLinks:"روابط سريعة",
+accountLevels:"مستويات الحسابات",
+contactUs:"اتصل بنا",
+allAccounts:"جميع الحسابات",
+rights:"جميع الحقوق محفوظة."
+
+},
+
+it: {
+
+home:"Home",
+accounts:"Account",
+blog:"Blog",
+about:"Chi siamo",
+contact:"Contatti",
+reviews:"Recensioni",
+cart:"Carrello",
+language:"Lingua",
+appearance:"Aspetto",
+
+heroLabel:"⚡ ACCOUNT POKÉMON GO PREMIUM",
+heroTitle:'Trova il tuo prossimo account <span>Pokémon GO</span>',
+heroDescription:"Benvenuto su Foster Gaming. Esplora la nostra collezione di account Pokémon GO premium.",
+
+exploreAccounts:"Esplora account →",
+learnMore:"Scopri di più",
+
+availableAccounts:"Account disponibili",
+soldAccounts:"Account venduti",
+imagesPerAccount:"Immagini per account",
+onlinePresence:"Presenza online",
+
+featuredTitle:'Account in <span class="red">evidenza</span>',
+featuredDescription:"Esplora gli account disponibili su Foster Gaming.",
+viewAllAccounts:"Visualizza tutti gli account →",
+
+viewDetails:"Visualizza dettagli",
+addToCart:"Aggiungi al carrello",
+added:"Aggiunto!",
+available:"DISPONIBILE",
+sold:"VENDUTO",
+
+whyTitle:'Perché scegliere <span class="red">Foster Gaming?</span>',
+whyDescription:"Vogliamo rendere semplice la ricerca e l'ordine degli account.",
+
+feature1Title:"Account preparati",
+feature1:"Informazioni organizzate e anteprime.",
+feature2Title:"Anteprime dettagliate",
+feature2:"Visualizza diversi screenshot.",
+feature3Title:"Molte opzioni",
+feature3:"Esplora diversi livelli e prezzi.",
+feature4Title:"Ordine semplice",
+feature4:"Scegli un account e procedi al pagamento.",
+feature5Title:"Assistenza clienti",
+feature5:"Contattaci attraverso i nostri canali.",
+feature6Title:"Verifica manuale",
+feature6:"I pagamenti vengono verificati manualmente.",
+feature7Title:"Comunicazione email",
+feature7:"Informazioni dell'ordine via email.",
+feature8Title:"Consegna account",
+feature8:"I dati vengono inviati dopo l'approvazione.",
+
+processTitle:'Come <span class="red">funziona</span>',
+processDescription:"Iniziare con Foster Gaming è semplice.",
+
+step1Title:"Esplora",
+step1:"Sfoglia gli account disponibili.",
+step2Title:"Seleziona",
+step2:"Scegli un account e aggiungilo al carrello.",
+step3Title:"Ordina",
+step3:"Inserisci i tuoi dati e segui le istruzioni.",
+step4Title:"Consegna",
+step4:"Dopo l'approvazione riceverai i dati via email.",
+
+soldTitle:'Account <span class="red">venduti</span>',
+soldDescription:"Scopri alcuni account precedentemente disponibili.",
+soldNotice:"Gli account venduti non possono essere acquistati.",
+
+blogTitle:'Ultime notizie dal <span class="red">blog</span>',
+blogDescription:"Guide e informazioni su Pokémon GO.",
+
+blogCategory1:"GUIDE",
+blogCategory2:"POKÉMON GO",
+blogCategory3:"CONSIGLI",
+
+blogPost1Title:"Cosa considerare prima di acquistare un account",
+blogPost1Description:"Scopri livelli e collezioni.",
+blogPost2Title:"Capire i livelli di Pokémon GO",
+blogPost2Description:"Scopri l'importanza dei livelli.",
+blogPost3Title:"Cosa rende interessante un account?",
+blogPost3Description:"Esplora collezioni e Pokémon speciali.",
+
+readMore:"Leggi di più →",
+visitBlog:"Visita il blog →",
+
+reviewTitle:'Recensioni dei <span class="red">clienti</span>',
+reviewDescription:"Il tuo feedback è importante.",
+allReviews:"Visualizza recensioni →",
+
+ctaTitle:"Pronto a trovare il tuo prossimo account?",
+ctaDescription:"Esplora la nostra collezione.",
+browseNow:"Esplora account →",
+
+footerDescription:"Foster Gaming vende e scambia account Pokémon GO premium.",
+
+quickLinks:"Link rapidi",
+accountLevels:"Livelli account",
+contactUs:"Contattaci",
+allAccounts:"Tutti gli account",
+rights:"Tutti i diritti riservati."
+
+},
+
+zh: {
+
+home:"首页",
+accounts:"账号",
+blog:"博客",
+about:"关于我们",
+contact:"联系我们",
+reviews:"评价",
+cart:"购物车",
+language:"语言",
+appearance:"外观",
+
+heroLabel:"⚡ 高级 Pokémon GO 账号",
+heroTitle:'寻找你的下一个 <span>Pokémon GO</span> 账号',
+heroDescription:"欢迎来到 Foster Gaming。探索我们的高级 Pokémon GO 账号收藏。",
+
+exploreAccounts:"浏览账号 →",
+learnMore:"了解更多",
+
+availableAccounts:"可用账号",
+soldAccounts:"已售账号",
+imagesPerAccount:"每个账号的图片",
+onlinePresence:"在线服务",
+
+featuredTitle:'精选<span class="red">账号</span>',
+featuredDescription:"探索 Foster Gaming 当前提供的 Pokémon GO 账号。",
+viewAllAccounts:"查看所有账号 →",
+
+viewDetails:"查看详情",
+addToCart:"加入购物车",
+added:"已添加！",
+available:"可购买",
+sold:"已售出",
+
+whyTitle:'为什么选择 <span class="red">Foster Gaming?</span>',
+whyDescription:"我们希望让账号查找和订购更加简单。",
+
+feature1Title:"精心准备的账号",
+feature1:"提供整理好的账号信息和预览。",
+feature2Title:"详细预览",
+feature2:"购买前查看多张截图。",
+feature3Title:"多种选择",
+feature3:"探索不同等级和价格。",
+feature4Title:"简单订购",
+feature4:"选择账号并加入购物车。",
+feature5Title:"客户支持",
+feature5:"通过我们的渠道联系我们。",
+feature6Title:"人工付款审核",
+feature6:"所有付款均由人工审核。",
+feature7Title:"电子邮件沟通",
+feature7:"通过电子邮件准备订单信息。",
+feature8Title:"账号交付",
+feature8:"付款获批后发送账号登录信息。",
+
+processTitle:'操作<span class="red">流程</span>',
+processDescription:"使用 Foster Gaming 非常简单。",
+
+step1Title:"浏览",
+step1:"浏览可用账号。",
+step2Title:"选择",
+step2:"选择账号并加入购物车。",
+step3Title:"订购",
+step3:"填写信息并按照付款说明操作。",
+step4Title:"交付",
+step4:"付款获批后，登录信息将发送到你的邮箱。",
+
+soldTitle:'已售出<span class="red">账号</span>',
+soldDescription:"查看以前发布的一些账号。",
+soldNotice:"已售账号不能购买。",
+
+blogTitle:'博客<span class="red">最新文章</span>',
+blogDescription:"了解 Pokémon GO 相关指南和信息。",
+
+blogCategory1:"账号指南",
+blogCategory2:"POKÉMON GO",
+blogCategory3:"游戏技巧",
+
+blogPost1Title:"购买 Pokémon GO 账号前需要考虑什么",
+blogPost1Description:"了解账号等级、截图和收藏。",
+blogPost2Title:"了解 Pokémon GO 账号等级",
+blogPost2Description:"了解账号等级的重要性。",
+blogPost3Title:"什么样的账号更有吸引力？",
+blogPost3Description:"探索收藏和特殊宝可梦。",
+
+readMore:"阅读更多 →",
+visitBlog:"访问博客 →",
+
+reviewTitle:'客户<span class="red">评价</span>',
+reviewDescription:"您的反馈对我们很重要。",
+allReviews:"查看评价 →",
+
+ctaTitle:"准备寻找你的下一个 Pokémon GO 账号了吗？",
+ctaDescription:"探索我们的账号收藏。",
+browseNow:"浏览可用账号 →",
+
+footerDescription:"Foster Gaming 销售和交换高级 Pokémon GO 账号。",
+
+quickLinks:"快速链接",
+accountLevels:"账号等级",
+contactUs:"联系我们",
+allAccounts:"所有账号",
+rights:"版权所有。"
+
 }
-/* CART */
-function getCart() {
-    return JSON.parse(localStorage.getItem("foster_cart") || "[]");
-}
-function updateCartCount() {
-    const cart = getCart();
-    const count = cart.reduce((total, item) => total + item.quantity, 0);
-    const badge = document.getElementById("cartCount");
-    if(badge) {
-        badge.textContent = count;
-    }
-}
-const homepageAccounts = {
-    demo65: {
-        id:"demo65",
-        name:"Premium Level 65 Account",
-        level:65,
-        price:65,
-        image:"images/account1.png",
-        quantity:1
-    },
-    demo70: {
-        id:"demo70",
-        name:"Stacked Level 70 Account",
-        level:70,
-        price:65,
-        image:"images/account2.png",
-        quantity:1
-    },
-    demo75: {
-        id:"demo75",
-        name:"Premium Level 75 Account",
-        level:75,
-        price:78,
-        image:"images/account3.png",
-        quantity:1
-    },
-    demo80: {
-        id:"demo80",
-        name:"Elite Level 80 Account",
-        level:80,
-        price:78,
-        image:"images/account4.png",
-        quantity:1
-    }
+
 };
-function addToCart(id) {
-    const product = homepageAccounts[id];
-    if(!product) return;
-    let cart = getCart();
-    const existing = cart.find(item => item.id === id);
-    if(existing) {
-        alert("This account is already in your cart.");
-        return;
-    }
-    cart.push(product);
-    localStorage.setItem("foster_cart", JSON.stringify(cart));
-    updateCartCount();
-    alert("Account successfully added to your cart!");
+
+
+/* =================================
+   6. LANGUAGE SYSTEM
+================================= */
+
+function applyLanguage(language) {
+
+    const selected = translations[language]
+        ? language
+        : "en";
+
+    localStorage.setItem("foster_language",selected);
+
+    document.documentElement.lang = selected;
+
+    document.documentElement.dir =
+        selected === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("languageSelect").value = selected;
+
+    document.getElementById("mobileLanguageSelect").value = selected;
+
+    document.querySelectorAll("[data-i18n]").forEach(element=> {
+
+        const key = element.dataset.i18n;
+
+        if(translations[selected][key]) {
+
+            element.innerHTML = translations[selected][key];
+
+        }
+
+    });
+
 }
-/* NAVIGATION DRAWER */
+
+const savedLanguage =
+    localStorage.getItem("foster_language") || "en";
+
+applyLanguage(savedLanguage);
+
+document.getElementById("languageSelect")
+.addEventListener("change",event=> {
+
+    applyLanguage(event.target.value);
+
+});
+
+document.getElementById("mobileLanguageSelect")
+.addEventListener("change",event=> {
+
+    applyLanguage(event.target.value);
+
+});
+
+
+/* =================================
+   7. THEME SYSTEM
+================================= */
+
+function applyTheme(theme) {
+
+    document.body.classList.toggle("dark",theme==="dark");
+
+    localStorage.setItem("foster_theme",theme);
+
+    document.getElementById("themeButton").textContent =
+        theme==="dark" ? "☀️" : "🌙";
+
+}
+
+applyTheme(localStorage.getItem("foster_theme") || "light");
+
+function toggleTheme() {
+
+    const current =
+        localStorage.getItem("foster_theme") || "light";
+
+    applyTheme(current==="dark" ? "light" : "dark");
+
+}
+
+document.getElementById("themeButton")
+.addEventListener("click",toggleTheme);
+
+document.getElementById("drawerThemeButton")
+.addEventListener("click",toggleTheme);
+
+
+/* =================================
+   8. MOBILE NAVIGATION
+================================= */
+
+const drawer = document.getElementById("mobileDrawer");
+
+const overlay = document.getElementById("drawerOverlay");
+
 function openDrawer() {
-    document.getElementById("drawer").classList.add("active");
-    document.getElementById("overlay").classList.add("active");
+
+    drawer.classList.add("open");
+
+    overlay.classList.add("show");
+
 }
+
 function closeDrawer() {
-    document.getElementById("drawer").classList.remove("active");
-    document.getElementById("overlay").classList.remove("active");
+
+    drawer.classList.remove("open");
+
+    overlay.classList.remove("show");
+
 }
-/* INITIALIZE */
-document.getElementById("year").textContent = new Date().getFullYear();
-applyTheme();
-applyLanguage();
+
+document.getElementById("menuToggle")
+.addEventListener("click",openDrawer);
+
+document.getElementById("closeDrawer")
+.addEventListener("click",closeDrawer);
+
+overlay.addEventListener("click",closeDrawer);
+
+document.querySelectorAll(".drawer-links a")
+.forEach(link=> {
+
+    link.addEventListener("click",closeDrawer);
+
+});
+
+
+/* =================================
+   9. IMAGE LOADING
+================================= */
+
+function setExternalImage(element,url) {
+
+    if(!url || url.startsWith("YOUR_GITHUB")) {
+
+        element.style.display="none";
+
+        return;
+
+    }
+
+    element.src=url;
+
+    element.onerror=()=> {
+
+        element.style.display="none";
+
+    };
+
+}
+
+setExternalImage(
+    document.getElementById("headerLogo"),
+    WEBSITE_IMAGES.logo
+);
+
+setExternalImage(
+    document.getElementById("footerLogo"),
+    WEBSITE_IMAGES.logo
+);
+
+setExternalImage(
+    document.getElementById("heroImage"),
+    ACCOUNT_IMAGE_CONFIGURATION.FG001[0]
+);
+
+setExternalImage(
+    document.getElementById("blogImage1"),
+    WEBSITE_IMAGES.blog.featured
+);
+
+setExternalImage(
+    document.getElementById("blogImage2"),
+    WEBSITE_IMAGES.blog.levels
+);
+
+setExternalImage(
+    document.getElementById("blogImage3"),
+    WEBSITE_IMAGES.blog.collections
+);
+
+
+/* =================================
+   10. CART SYSTEM
+================================= */
+
+function getCart() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem("foster_cart") || "[]"
+        );
+
+    } catch {
+
+        return [];
+
+    }
+
+}
+
+function saveCart(cart) {
+
+    localStorage.setItem(
+        "foster_cart",
+        JSON.stringify(cart)
+    );
+
+    updateCartCount();
+
+}
+
+function updateCartCount() {
+
+    const cart=getCart();
+
+    const count=cart.reduce((total,item)=> {
+
+        return total + (Number(item.quantity) || 1);
+
+    },0);
+
+    const counter=document.getElementById("cartCount");
+
+    counter.textContent=count;
+
+    counter.classList.toggle("zero",count===0);
+
+}
+
 updateCartCount();
+
+
+/* =================================
+   11. ADD ACCOUNT TO CART
+================================= */
+
+function addToCart(accountId) {
+
+    const account=AVAILABLE_ACCOUNTS.find(
+        item=>item.id===accountId
+    );
+
+    if(!account) {
+
+        alert("This account is not available.");
+
+        return;
+
+    }
+
+    if(account.status==="sold") {
+
+        alert("This account has already been sold.");
+
+        return;
+
+    }
+
+    let cart=getCart();
+
+    const existing=cart.find(
+        item=>item.id===accountId
+    );
+
+    if(existing) {
+
+        alert("This account is already in your cart.");
+
+        return;
+
+    }
+
+    cart.push({
+
+        id:account.id,
+
+        level:account.level,
+
+        title:account.title,
+
+        price:account.price,
+
+        image:account.images[0],
+
+        quantity:1
+
+    });
+
+    saveCart(cart);
+
+    const button=document.querySelector(
+        `[data-add="${accountId}"]`
+    );
+
+    if(button) {
+
+        const original=button.textContent;
+
+        button.textContent="✓ Added!";
+
+        button.disabled=true;
+
+        setTimeout(()=> {
+
+            button.textContent=original;
+
+            button.disabled=false;
+
+        },1500);
+
+    }
+
+}
+
+
+/* =================================
+   12. RENDER ACCOUNT CARDS
+================================= */
+
+function renderAccountCard(account) {
+
+    const language =
+        localStorage.getItem("foster_language") || "en";
+
+    const text=translations[language] || translations.en;
+
+    const isSold=account.status==="sold";
+
+    const image=account.images[0];
+
+    return `
+
+    <article class="account-card">
+
+        <div class="account-image">
+
+            <img
+                src="${image}"
+                alt="${account.title}"
+                loading="lazy"
+                onerror="this.style.display='none'"
+            >
+
+            <span class="level-badge">
+                LVL ${account.level}
+            </span>
+
+            <span class="status-badge ${isSold?'sold':''}">
+                ${isSold?text.sold:text.available}
+            </span>
+
+        </div>
+
+        <div class="account-info">
+
+            <h3>${account.title}</h3>
+
+            <p>${account.description}</p>
+
+            <div class="account-bottom">
+
+                <span class="price">
+                    $${account.price}
+                </span>
+
+            </div>
+
+            <div class="card-buttons" style="margin-top:15px">
+
+                <a
+                    href="account-details.html?id=${account.id}"
+                    class="btn btn-outline"
+                >
+                    ${text.viewDetails}
+                </a>
+
+                ${
+                    isSold
+                    ? `<button class="btn btn-outline" disabled>${text.sold}</button>`
+                    : `<button
+                        class="btn btn-red"
+                        data-add="${account.id}"
+                        onclick="addToCart('${account.id}')"
+                    >
+                        ${text.addToCart}
+                    </button>`
+                }
+
+            </div>
+
+        </div>
+
+    </article>
+
+    `;
+
+}
+
+
+/* =================================
+   13. DISPLAY FEATURED ACCOUNTS
+================================= */
+
+const featuredContainer=
+    document.getElementById("featuredAccounts");
+
+/*
+Show six featured accounts on the homepage.
+
+The remaining accounts will be available
+on accounts.html.
+*/
+
+const featured=AVAILABLE_ACCOUNTS.slice(0,6);
+
+featuredContainer.innerHTML=featured
+.map(renderAccountCard)
+.join("");
+
+
+/* =================================
+   14. DISPLAY SOLD ACCOUNTS
+================================= */
+
+const soldContainer=
+    document.getElementById("soldAccounts");
+
+soldContainer.innerHTML=SOLD_ACCOUNTS
+.map(renderAccountCard)
+.join("");
+
+
+/* =================================
+   15. DEMO CUSTOMER REVIEWS
+================================= */
+
+/*
+IMPORTANT:
+
+These are temporary placeholders.
+
+They are NOT genuine customer testimonials.
+
+Replace them with real customer reviews
+after receiving permission to publish them.
+*/
+
+const DEMO_REVIEWS = [
+
+    {
+        name:"Demo Customer 01",
+        rating:5,
+        title:"Temporary Review Placeholder",
+        text:"This is a temporary demonstration review. Replace it with genuine customer feedback.",
+        image:WEBSITE_IMAGES.reviews.customer1
+    },
+
+    {
+        name:"Demo Customer 02",
+        rating:5,
+        title:"Temporary Review Placeholder",
+        text:"This is a temporary demonstration review. Replace it with genuine customer feedback.",
+        image:WEBSITE_IMAGES.reviews.customer2
+    },
+
+    {
+        name:"Demo Customer 03",
+        rating:4,
+        title:"Temporary Review Placeholder",
+        text:"This is a temporary demonstration review. Replace it with genuine customer feedback.",
+        image:WEBSITE_IMAGES.reviews.customer3
+    }
+
+];
+
+const reviewContainer=
+    document.getElementById("reviewPreview");
+
+reviewContainer.innerHTML=DEMO_REVIEWS.map(review=> {
+
+    const profile=review.image.startsWith("YOUR_GITHUB")
+        ? ""
+        : `<img src="${review.image}" alt="${review.name}" onerror="this.style.display='none'">`;
+
+    return `
+
+        <article class="review-card">
+
+            <span class="demo-label">
+                DEMO REVIEW - NOT A REAL TESTIMONIAL
+            </span>
+
+            <div class="review-top">
+
+                ${profile}
+
+                <div>
+
+                    <div class="review-name">
+                        ${review.name}
+                    </div>
+
+                    <div class="stars">
+                        ${"★".repeat(review.rating)}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h3>${review.title}</h3>
+
+            <p>${review.text}</p>
+
+        </article>
+
+    `;
+
+}).join("");
+
+
+/* =================================
+   16. FOOTER YEAR
+================================= */
+
+document.getElementById("currentYear")
+.textContent=new Date().getFullYear();
+
+
+/* =================================
+   17. ACCOUNT DATA VALIDATION
+================================= */
+
+console.assert(
+    AVAILABLE_ACCOUNTS.length===19,
+    "Available account count must be 19."
+);
+
+console.assert(
+    SOLD_ACCOUNTS.length===5,
+    "Sold account count must be 5."
+);
+
+[...AVAILABLE_ACCOUNTS,...SOLD_ACCOUNTS]
+.forEach(account=> {
+
+    console.assert(
+        account.images.length===6,
+        `${account.id} must have six images.`
+    );
+
+    console.assert(
+        account.price === (account.level<=70 ? 65 : 78),
+        `${account.id} has incorrect pricing.`
+    );
+
+});
+
+console.log("Foster Gaming homepage initialized.");
+
+console.log("Available accounts:",AVAILABLE_ACCOUNTS.length);
+
+console.log("Sold accounts:",SOLD_ACCOUNTS.length);
+
 </script>
+
 </body>
 </html>
