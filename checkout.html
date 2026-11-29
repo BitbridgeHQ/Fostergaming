@@ -11,19 +11,19 @@
     --red-dark:#bd1726;
     --green:#159447;
     --bg:#f5f6f8;
-    --card:#fff;
+    --card:#ffffff;
     --text:#171717;
-    --muted:#737373;
+    --muted:#747474;
     --border:#e5e5e5;
-    --shadow:0 8px 30px rgba(0,0,0,.06);
+    --shadow:0 5px 22px rgba(0,0,0,.07);
 }
 body.dark {
     --bg:#111214;
     --card:#1c1e22;
-    --text:#f5f5f5;
-    --muted:#aaa;
-    --border:#333;
-    --shadow:0 8px 30px rgba(0,0,0,.25);
+    --text:#f4f4f4;
+    --muted:#a4a4a4;
+    --border:#33363b;
+    --shadow:0 5px 22px rgba(0,0,0,.25);
 }
 * {
     margin:0;
@@ -31,20 +31,17 @@ body.dark {
     box-sizing:border-box;
 }
 body {
+    font-family:Arial,Helvetica,sans-serif;
     background:var(--bg);
     color:var(--text);
-    font-family:Arial,Helvetica,sans-serif;
-    transition:.3s;
+    transition:.25s;
 }
 a {
     text-decoration:none;
     color:inherit;
 }
-button,
-input,
-select,
-textarea {
-    font-family:inherit;
+button,input,select,textarea {
+    font:inherit;
 }
 button {
     cursor:pointer;
@@ -56,132 +53,179 @@ header {
     top:0;
     z-index:1000;
 }
-.header-inner {
-    max-width:1200px;
+.navbar {
+    max-width:1250px;
     margin:auto;
-    padding:15px 20px;
+    padding:13px 20px;
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    justify-content:space-between;
+    gap:20px;
 }
-.logo {
+.brand {
     display:flex;
     align-items:center;
     gap:10px;
-    font-size:22px;
+    font-size:21px;
     font-weight:900;
-    color:var(--red);
 }
-.logo img {
+.brand img {
     width:43px;
     height:43px;
     object-fit:contain;
+    border-radius:10px;
 }
-nav {
+.brand span {
+    color:var(--red);
+}
+.nav-links {
     display:flex;
     align-items:center;
-    gap:23px;
-}
-nav a {
+    gap:22px;
     font-size:14px;
     font-weight:600;
 }
-nav a:hover {
+.nav-links a:hover {
     color:var(--red);
 }
-.header-actions {
+.nav-actions {
     display:flex;
     align-items:center;
-    gap:13px;
+    gap:10px;
 }
 .icon-btn {
     background:var(--bg);
     border:1px solid var(--border);
     color:var(--text);
-    padding:9px 12px;
     border-radius:9px;
-    font-size:17px;
+    padding:9px 12px;
+    font-size:15px;
 }
 .cart-link {
     position:relative;
-    font-size:21px;
 }
 .cart-count {
-    position:absolute;
-    top:-10px;
-    right:-11px;
     background:var(--red);
     color:white;
-    border-radius:50%;
+    position:absolute;
+    top:-8px;
+    right:-8px;
     min-width:19px;
     height:19px;
+    border-radius:50%;
     font-size:11px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    display:grid;
+    place-items:center;
+    padding:2px;
 }
-.menu-btn {
+.hamburger {
     display:none;
 }
 .mobile-menu {
     display:none;
     background:var(--card);
-    padding:20px;
     border-top:1px solid var(--border);
+    padding:18px 22px;
+}
+.mobile-menu.open {
+    display:grid;
+    gap:17px;
 }
 .mobile-menu a {
-    display:block;
-    padding:12px 0;
-    border-bottom:1px solid var(--border);
+    font-size:14px;
     font-weight:600;
 }
+.mobile-controls {
+    display:flex;
+    gap:10px;
+}
+.mobile-controls select {
+    padding:9px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    background:var(--bg);
+    color:var(--text);
+}
+/* HERO */
+.hero {
+    background:linear-gradient(120deg,#151515,#303030);
+    color:white;
+    padding:45px 20px;
+    text-align:center;
+}
+.hero h1 {
+    font-size:clamp(28px,5vw,40px);
+    margin-bottom:12px;
+}
+.hero h1 span {
+    color:#ff4857;
+}
+.hero p {
+    color:#ccc;
+    font-size:14px;
+    line-height:1.8;
+}
+/* MAIN */
 .container {
-    max-width:1150px;
+    max-width:1200px;
     margin:auto;
-    padding:35px 20px 70px;
+    padding:40px 20px 70px;
 }
 .breadcrumb {
     color:var(--muted);
     font-size:13px;
-    margin-bottom:22px;
+    margin-bottom:25px;
 }
 .breadcrumb a {
     color:var(--red);
 }
-.page-heading {
-    margin-bottom:30px;
-}
-.page-heading h1 {
-    font-size:32px;
-    margin-bottom:10px;
-}
-.page-heading p {
-    color:var(--muted);
-    font-size:14px;
-    line-height:1.7;
+.breadcrumb span {
+    margin:0 8px;
 }
 .checkout-layout {
     display:grid;
-    grid-template-columns:1fr 370px;
+    grid-template-columns:1.35fr .85fr;
     gap:25px;
     align-items:start;
 }
 .checkout-main {
-    display:flex;
-    flex-direction:column;
+    display:grid;
     gap:22px;
 }
 .panel {
     background:var(--card);
     border:1px solid var(--border);
     border-radius:14px;
-    padding:25px;
     box-shadow:var(--shadow);
+    padding:25px;
 }
-.panel h2 {
-    font-size:20px;
-    margin-bottom:20px;
+.panel-heading {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:22px;
 }
+.step-number {
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:var(--red);
+    color:white;
+    display:grid;
+    place-items:center;
+    font-size:14px;
+    font-weight:bold;
+    flex-shrink:0;
+}
+.panel-heading h2 {
+    font-size:19px;
+}
+.panel-heading p {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:5px;
+}
+/* FORM */
 .form-grid {
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -196,20 +240,20 @@ nav a:hover {
     grid-column:1/-1;
 }
 .form-group label {
-    font-size:13px;
-    font-weight:700;
+    font-size:12px;
+    font-weight:bold;
 }
 .form-group input,
 .form-group select,
 .form-group textarea {
     width:100%;
     padding:13px;
-    border:1px solid var(--border);
     background:var(--bg);
+    border:1px solid var(--border);
     color:var(--text);
     border-radius:8px;
     outline:none;
-    font-size:14px;
+    font-size:13px;
 }
 .form-group input:focus,
 .form-group select:focus,
@@ -217,284 +261,373 @@ nav a:hover {
     border-color:var(--red);
 }
 .form-group textarea {
+    min-height:85px;
     resize:vertical;
-    min-height:100px;
 }
 .required {
     color:var(--red);
 }
-.payment-notice {
-    padding:17px;
-    background:var(--bg);
+.form-help {
+    font-size:11px;
+    color:var(--muted);
+    line-height:1.6;
+}
+/* PAYMENT METHODS */
+.payment-methods {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+.payment-option {
+    position:relative;
+}
+.payment-option input {
+    position:absolute;
+    opacity:0;
+}
+.payment-option label {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:15px;
     border:1px solid var(--border);
     border-radius:10px;
+    background:var(--bg);
+    cursor:pointer;
+    min-height:70px;
+    transition:.2s;
+}
+.payment-option input:checked + label {
+    border:2px solid var(--red);
+    background:rgba(227,38,54,.06);
+}
+.payment-icon {
+    font-size:24px;
+}
+.payment-name {
     font-size:13px;
-    line-height:1.8;
+    font-weight:bold;
+}
+.payment-description {
     color:var(--muted);
+    font-size:10px;
+    margin-top:4px;
 }
-.payment-notice strong {
-    color:var(--text);
+.payment-unavailable {
+    opacity:.4;
+    cursor:not-allowed;
 }
-.payment-notice .notice-title {
-    color:var(--green);
-    font-weight:800;
-    display:block;
-    margin-bottom:7px;
+.country-note {
+    margin-top:14px;
+    padding:12px;
+    border-radius:8px;
+    background:var(--bg);
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
 }
-.order-summary {
+/* ORDER SUMMARY */
+.summary-panel {
     background:var(--card);
     border:1px solid var(--border);
     border-radius:14px;
-    padding:23px;
     box-shadow:var(--shadow);
+    padding:24px;
     position:sticky;
-    top:100px;
+    top:95px;
 }
-.order-summary h2 {
-    font-size:20px;
+.summary-panel h2 {
+    font-size:19px;
+    margin-bottom:20px;
+}
+.order-items {
+    display:grid;
+    gap:13px;
     margin-bottom:20px;
 }
 .order-item {
-    display:flex;
+    display:grid;
+    grid-template-columns:65px 1fr auto;
+    gap:11px;
     align-items:center;
-    gap:12px;
-    padding:13px 0;
-    border-bottom:1px solid var(--border);
 }
-.order-image {
+.order-item img {
     width:65px;
     height:65px;
-    background:#ededed;
     border-radius:8px;
-    overflow:hidden;
-    flex-shrink:0;
-}
-.order-image img {
-    width:100%;
-    height:100%;
+    background:#e9e9e9;
     object-fit:contain;
 }
-.order-item-info {
-    flex:1;
-    min-width:0;
-}
-.order-item-info h3 {
-    font-size:13px;
-    margin-bottom:6px;
-}
-.order-item-info p {
-    color:var(--muted);
+.order-item h3 {
     font-size:12px;
+    margin-bottom:5px;
 }
-.order-item-price {
-    color:var(--red);
-    font-weight:900;
-    font-size:13px;
+.order-item p {
+    color:var(--muted);
+    font-size:10px;
+}
+.order-item strong {
+    font-size:12px;
     white-space:nowrap;
+}
+.summary-divider {
+    border-top:1px solid var(--border);
+    margin:17px 0;
 }
 .summary-row {
     display:flex;
     justify-content:space-between;
-    gap:10px;
-    padding:13px 0;
-    border-bottom:1px solid var(--border);
-    font-size:14px;
+    gap:12px;
+    padding:10px 0;
+    font-size:12px;
 }
 .summary-row span:first-child {
     color:var(--muted);
 }
-.summary-total {
+.total-row {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:20px 0;
-    font-weight:900;
-    font-size:16px;
-}
-.summary-total strong {
-    color:var(--red);
-    font-size:25px;
-}
-.submit-btn {
-    display:block;
-    width:100%;
-    padding:16px;
-    background:var(--red);
-    color:white;
-    border:none;
-    border-radius:9px;
-    font-size:14px;
-    font-weight:900;
-    transition:.2s;
-}
-.submit-btn:hover {
-    background:var(--red-dark);
-    transform:translateY(-2px);
-}
-.submit-btn:disabled {
-    opacity:.6;
-    cursor:not-allowed;
-    transform:none;
-}
-.back-cart {
-    display:block;
-    text-align:center;
-    padding:14px;
-    margin-top:12px;
-    border:1px solid var(--border);
-    border-radius:9px;
-    font-size:13px;
-    font-weight:700;
-}
-.back-cart:hover {
-    border-color:var(--red);
-    color:var(--red);
-}
-.terms {
-    display:flex;
     gap:10px;
-    align-items:flex-start;
-    margin:20px 0;
-    font-size:12px;
-    color:var(--muted);
-    line-height:1.7;
+    padding:15px 0;
+    font-weight:bold;
 }
-.terms input {
-    margin-top:3px;
-    accent-color:var(--red);
-}
-.terms a {
+.total-row strong {
+    font-size:25px;
     color:var(--red);
 }
-.empty-checkout {
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:15px;
-    padding:65px 20px;
-    text-align:center;
-    box-shadow:var(--shadow);
-}
-.empty-checkout .empty-icon {
-    font-size:55px;
-    margin-bottom:18px;
-}
-.empty-checkout h2 {
-    font-size:24px;
-    margin-bottom:12px;
-}
-.empty-checkout p {
-    color:var(--muted);
-    font-size:14px;
-    margin-bottom:25px;
-}
-.shop-btn {
-    display:inline-block;
-    padding:14px 25px;
-    background:var(--red);
-    color:white;
-    border-radius:9px;
-    font-weight:800;
-    font-size:13px;
-}
-.security-note {
-    margin-top:18px;
-    padding:15px;
+.converted-price {
     background:var(--bg);
     border:1px solid var(--border);
     border-radius:9px;
+    padding:13px;
+    margin-top:10px;
+}
+.converted-price small {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-bottom:6px;
+}
+.converted-price strong {
+    font-size:17px;
+}
+.exchange-note {
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.6;
+    margin-top:8px;
+}
+/* SUBMIT */
+.submit-btn {
+    width:100%;
+    border:none;
+    background:var(--red);
+    color:white;
+    padding:15px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:bold;
+    margin-top:18px;
+}
+.submit-btn:hover {
+    background:var(--red-dark);
+}
+.submit-btn:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+.security-note {
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.7;
+    margin-top:14px;
+    text-align:center;
+}
+/* PAYMENT INSTRUCTIONS */
+.payment-instructions {
+    display:none;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    padding:27px;
+    margin-top:25px;
+}
+.payment-instructions h2 {
+    font-size:21px;
+    margin-bottom:12px;
+}
+.order-reference {
+    background:var(--bg);
+    border:1px dashed var(--red);
+    padding:15px;
+    border-radius:9px;
+    margin:17px 0;
+}
+.order-reference small {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-bottom:6px;
+}
+.order-reference strong {
+    color:var(--red);
+    font-size:19px;
+    letter-spacing:1px;
+    overflow-wrap:anywhere;
+}
+.instruction-box {
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:18px;
+    margin:15px 0;
+}
+.instruction-box h3 {
+    font-size:15px;
+    margin-bottom:10px;
+}
+.instruction-box p,
+.instruction-box li {
     font-size:12px;
     color:var(--muted);
     line-height:1.8;
 }
-.security-note strong {
+.instruction-box ol {
+    padding-left:19px;
+}
+.instruction-box strong {
     color:var(--text);
 }
-.toast {
-    position:fixed;
-    bottom:25px;
-    right:20px;
-    background:#159447;
+.proceed-btn {
+    display:block;
+    width:100%;
+    border:none;
+    background:var(--green);
     color:white;
-    padding:15px 22px;
+    padding:16px;
     border-radius:9px;
-    box-shadow:var(--shadow);
-    z-index:3000;
-    display:none;
-    font-size:14px;
+    font-size:13px;
+    font-weight:bold;
+    margin-top:20px;
 }
+.proceed-btn:hover {
+    background:#117c3b;
+}
+.email-note {
+    font-size:11px;
+    line-height:1.7;
+    color:var(--muted);
+    margin-top:12px;
+}
+/* EMPTY CART */
+.empty-cart {
+    display:none;
+    text-align:center;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:55px 20px;
+}
+.empty-cart h2 {
+    margin-bottom:10px;
+}
+.empty-cart p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+.empty-cart a {
+    display:inline-block;
+    background:var(--red);
+    color:white;
+    padding:13px 20px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:bold;
+}
+/* FOOTER */
 footer {
-    background:#101010;
+    background:#111;
     color:white;
     padding:45px 20px 20px;
 }
-.footer-inner {
-    max-width:1150px;
+.footer-content {
+    max-width:1200px;
     margin:auto;
     display:grid;
-    grid-template-columns:2fr 1fr 1fr 1fr;
-    gap:30px;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:35px;
 }
-footer h3 {
-    color:white;
-    margin-bottom:17px;
+.footer-content h3 {
+    font-size:17px;
+    margin-bottom:15px;
 }
-footer p,
-footer a {
-    color:#aaa;
+.footer-content p,
+.footer-content a {
+    color:#bdbdbd;
     font-size:13px;
     line-height:2;
 }
-footer a:hover {
-    color:white;
+.footer-content a:hover {
+    color:#ff5360;
+}
+.footer-links {
+    display:grid;
+    gap:5px;
 }
 .footer-bottom {
-    max-width:1150px;
+    max-width:1200px;
     margin:30px auto 0;
-    padding-top:20px;
+    padding-top:18px;
     border-top:1px solid #333;
     text-align:center;
-    color:#999;
-    font-size:12px;
+    color:#aaa;
+    font-size:11px;
+    line-height:2;
 }
-@media(max-width:900px) {
-    nav {
-        display:none;
-    }
-    .menu-btn {
-        display:block;
-    }
+.footer-bottom strong {
+    color:white;
+}
+/* RESPONSIVE */
+@media(max-width:950px) {
     .checkout-layout {
         grid-template-columns:1fr;
     }
-    .order-summary {
+    .summary-panel {
         position:static;
     }
 }
-@media(max-width:600px) {
-    .header-inner {
-        padding:12px;
+@media(max-width:700px) {
+    .nav-links {
+        display:none;
     }
-    .logo {
+    .hamburger {
+        display:block;
+    }
+    .navbar {
+        padding:11px 15px;
+    }
+    .brand {
         font-size:18px;
     }
-    .logo img {
-        width:35px;
-        height:35px;
+    .brand img {
+        width:37px;
+        height:37px;
     }
-    .header-actions {
+    .nav-actions {
         gap:7px;
     }
     .icon-btn {
-        padding:8px;
+        padding:8px 10px;
     }
     .container {
-        padding:25px 12px 50px;
-    }
-    .page-heading h1 {
-        font-size:26px;
+        padding:30px 14px 50px;
     }
     .panel {
-        padding:18px;
+        padding:19px;
     }
     .form-grid {
         grid-template-columns:1fr;
@@ -502,36 +635,43 @@ footer a:hover {
     .form-group.full {
         grid-column:auto;
     }
-    .footer-inner {
+    .payment-methods {
+        grid-template-columns:1fr;
+    }
+    .footer-content {
         grid-template-columns:1fr 1fr;
     }
+    .footer-content > div:first-child {
+        grid-column:1/-1;
+    }
 }
-@media(max-width:380px) {
-    .footer-inner {
+@media(max-width:430px) {
+    .footer-content {
         grid-template-columns:1fr;
+    }
+    .footer-content > div:first-child {
+        grid-column:auto;
     }
 }
 </style>
 </head>
 <body>
 <header>
-    <div class="header-inner">
-        <a href="index.html" class="logo">
-            <img id="headerLogo" src="" alt="Foster Gaming Logo">
-            FOSTER GAMING
+    <div class="navbar">
+        <a href="index.html" class="brand">
+            <img src="D5F4AEFF-E655-4BDB-A114-BF5AAE8E7A1D.png" alt="Foster Gaming Logo">
+            <div>FOSTER <span>GAMING</span></div>
         </a>
-        <nav>
-            <a href="index.html" data-i18n="home">Home</a>
-            <a href="accounts.html" data-i18n="accounts">Accounts</a>
-            <a href="blog.html" data-i18n="blog">Blog</a>
-            <a href="about.html" data-i18n="about">About</a>
-            <a href="reviews.html" data-i18n="reviews">Reviews</a>
-            <a href="contact.html" data-i18n="contact">Contact</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="accounts.html">Available Accounts</a>
+            <a href="blog.html">Blog</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="reviews.html">Reviews</a>
         </nav>
-        <div class="header-actions">
-            <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">◐</button>
-            <select id="languageSelect" class="icon-btn"
-                    onchange="changeLanguage()" aria-label="Language">
+        <div class="nav-actions">
+            <select id="languageSelect" class="icon-btn" aria-label="Select language">
                 <option value="en">EN</option>
                 <option value="es">ES</option>
                 <option value="fr">FR</option>
@@ -541,929 +681,841 @@ footer a:hover {
                 <option value="it">IT</option>
                 <option value="zh">中文</option>
             </select>
-            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+            <a href="cart.html" class="icon-btn cart-link" aria-label="Shopping cart">
                 🛒
                 <span class="cart-count" id="cartCount">0</span>
             </a>
-            <button class="icon-btn menu-btn" onclick="toggleMenu()"
-                    aria-label="Open navigation">☰</button>
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu">☰</button>
         </div>
     </div>
     <div class="mobile-menu" id="mobileMenu">
         <a href="index.html">Home</a>
         <a href="accounts.html">Available Accounts</a>
         <a href="blog.html">Blog</a>
-        <a href="about.html">About Us</a>
-        <a href="reviews.html">Customer Reviews</a>
-        <a href="contact.html">Contact Us</a>
-        <a href="cart.html">Shopping Cart</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="reviews.html">Reviews</a>
+        <div class="mobile-controls">
+            <select id="mobileLanguageSelect" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="pt">Portuguese</option>
+                <option value="ar">Arabic</option>
+                <option value="it">Italian</option>
+                <option value="zh">Chinese</option>
+            </select>
+        </div>
     </div>
 </header>
+<section class="hero">
+    <h1>Secure <span>Checkout</span></h1>
+    <p>Provide your details, review your order and select your preferred payment method.</p>
+</section>
 <main class="container">
     <div class="breadcrumb">
-        <a href="index.html" data-i18n="home">Home</a> /
-        <a href="cart.html" data-i18n="cart">Shopping Cart</a> /
-        <span data-i18n="checkout">Checkout</span>
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="cart.html">Shopping Cart</a>
+        <span>›</span>
+        Checkout
     </div>
-    <div class="page-heading">
-        <h1 data-i18n="checkoutTitle">Complete Your Order</h1>
-        <p data-i18n="checkoutIntro">
-            Enter your contact information and review your order before submitting.
-        </p>
-    </div>
-    <div id="checkoutContent"></div>
-</main>
-<div class="toast" id="toast"></div>
-<footer>
-    <div class="footer-inner">
-        <div>
-            <h3>FOSTER GAMING</h3>
-            <p>Premium, top-level and stacked Pokémon GO accounts. Explore our collection and find your next account.</p>
-        </div>
-        <div>
-            <h3>Quick Links</h3>
-            <p><a href="index.html">Home</a></p>
-            <p><a href="accounts.html">Available Accounts</a></p>
-            <p><a href="blog.html">Blog</a></p>
-            <p><a href="about.html">About Us</a></p>
-        </div>
-        <div>
-            <h3>Customer Service</h3>
-            <p><a href="contact.html">Contact</a></p>
-            <p><a href="reviews.html">Reviews</a></p>
-            <p><a href="cart.html">Shopping Cart</a></p>
-        </div>
-        <div>
-            <h3>Connect With Us</h3>
-            <p><a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener">TikTok</a></p>
-            <p><a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener">TikTok 2</a></p>
-            <p><a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener">Snapchat</a></p>
-            <p><a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener">Discord</a></p>
-            <p><a href="mailto:harishwilliams010@gmail.com">Email Us</a></p>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>© <span id="year"></span> Foster Gaming. All rights reserved.</p>
-        <p>Developed by BITBRIDGE TECHNOLOGIES INC</p>
-    </div>
-</footer>
-<script>
-/* ==========================================
-   BUSINESS CONFIGURATION
-========================================== */
-const BUSINESS_EMAIL = "harishwilliams010@gmail.com";
-const BRAND_LOGO_URL =
-    "REPLACE_WITH_YOUR_RAW_GITHUB_LOGO_URL";
-/* ==========================================
-   TRANSLATIONS
-========================================== */
-const translations = {
-en:{
-home:"Home",
-accounts:"Accounts",
-blog:"Blog",
-about:"About",
-reviews:"Reviews",
-contact:"Contact",
-cart:"Shopping Cart",
-checkout:"Checkout",
-checkoutTitle:"Complete Your Order",
-checkoutIntro:"Enter your contact information and review your order before submitting.",
-customerDetails:"Customer Information",
-fullName:"Full Name",
-email:"Email Address",
-contactMethod:"Preferred Contact Method",
-contactValue:"Contact Username or Number",
-contactPlaceholder:"Enter your Snapchat, Discord or other contact",
-platform:"Preferred Platform",
-choosePlatform:"Choose a platform",
-snapchat:"Snapchat",
-discord:"Discord",
-emailPlatform:"Email",
-other:"Other",
-notes:"Additional Information",
-notesPlaceholder:"Add any questions or special instructions...",
-orderSummary:"Order Summary",
-subtotal:"Subtotal",
-total:"Total",
-items:"Selected Accounts",
-submit:"SUBMIT ORDER",
-back:"Return to Cart",
-terms:"I confirm that my information is correct and understand that the order must be reviewed before payment and account delivery.",
-paymentTitle:"Payment Information",
-paymentText:"No payment is collected on this page. Foster Gaming will review your order and provide payment instructions through an agreed contact channel.",
-securityTitle:"Your Information",
-securityText:"Do not enter your password, bank PIN, card number or other sensitive financial information in this form.",
-empty:"Your cart is empty",
-emptyText:"Add a Pokémon GO account before proceeding to checkout.",
-shop:"Browse Available Accounts",
-required:"Please complete all required fields.",
-emailError:"Please enter a valid email address.",
-termsError:"Please accept the order confirmation statement.",
-success:"Your email application is opening with your order details.",
-currency:"USD"
-},
-es:{
-home:"Inicio",
-accounts:"Cuentas",
-blog:"Blog",
-about:"Nosotros",
-reviews:"Reseñas",
-contact:"Contacto",
-cart:"Carrito",
-checkout:"Finalizar compra",
-checkoutTitle:"Completa tu pedido",
-checkoutIntro:"Introduce tus datos y revisa el pedido antes de enviarlo.",
-customerDetails:"Información del cliente",
-fullName:"Nombre completo",
-email:"Correo electrónico",
-contactMethod:"Método de contacto preferido",
-contactValue:"Usuario o número de contacto",
-contactPlaceholder:"Introduce tu Snapchat, Discord u otro contacto",
-platform:"Plataforma preferida",
-choosePlatform:"Elige una plataforma",
-snapchat:"Snapchat",
-discord:"Discord",
-emailPlatform:"Correo electrónico",
-other:"Otro",
-notes:"Información adicional",
-notesPlaceholder:"Añade preguntas o instrucciones...",
-orderSummary:"Resumen del pedido",
-subtotal:"Subtotal",
-total:"Total",
-items:"Cuentas seleccionadas",
-submit:"ENVIAR PEDIDO",
-back:"Volver al carrito",
-terms:"Confirmo que mis datos son correctos y entiendo que el pedido debe revisarse antes del pago y la entrega.",
-paymentTitle:"Información de pago",
-paymentText:"No se realiza ningún pago en esta página. Foster Gaming revisará tu pedido y te enviará las instrucciones de pago.",
-securityTitle:"Tu información",
-securityText:"No introduzcas contraseñas, PIN bancarios ni datos de tarjetas.",
-empty:"Tu carrito está vacío",
-emptyText:"Añade una cuenta antes de continuar.",
-shop:"Ver cuentas disponibles",
-required:"Completa todos los campos obligatorios.",
-emailError:"Introduce un correo electrónico válido.",
-termsError:"Acepta la confirmación del pedido.",
-success:"Tu aplicación de correo se está abriendo con los detalles del pedido.",
-currency:"USD"
-},
-fr:{
-home:"Accueil",
-accounts:"Comptes",
-blog:"Blog",
-about:"À propos",
-reviews:"Avis",
-contact:"Contact",
-cart:"Panier",
-checkout:"Commande",
-checkoutTitle:"Finaliser votre commande",
-checkoutIntro:"Saisissez vos coordonnées et vérifiez votre commande.",
-customerDetails:"Informations client",
-fullName:"Nom complet",
-email:"Adresse e-mail",
-contactMethod:"Méthode de contact préférée",
-contactValue:"Identifiant ou numéro de contact",
-contactPlaceholder:"Votre Snapchat, Discord ou autre contact",
-platform:"Plateforme préférée",
-choosePlatform:"Choisir une plateforme",
-snapchat:"Snapchat",
-discord:"Discord",
-emailPlatform:"E-mail",
-other:"Autre",
-notes:"Informations supplémentaires",
-notesPlaceholder:"Ajoutez vos questions ou instructions...",
-orderSummary:"Résumé de la commande",
-subtotal:"Sous-total",
-total:"Total",
-items:"Comptes sélectionnés",
-submit:"ENVOYER LA COMMANDE",
-back:"Retour au panier",
-terms:"Je confirme l'exactitude de mes informations et comprends que la commande doit être vérifiée avant le paiement et la livraison.",
-paymentTitle:"Informations de paiement",
-paymentText:"Aucun paiement n'est effectué sur cette page. Foster Gaming vérifiera votre commande et vous communiquera les instructions de paiement.",
-securityTitle:"Vos informations",
-securityText:"Ne saisissez aucun mot de passe, code PIN bancaire ou numéro de carte.",
-empty:"Votre panier est vide",
-emptyText:"Ajoutez un compte avant de continuer.",
-shop:"Voir les comptes disponibles",
-required:"Veuillez remplir tous les champs obligatoires.",
-emailError:"Veuillez saisir une adresse e-mail valide.",
-termsError:"Veuillez accepter la confirmation de commande.",
-success:"Votre application e-mail s'ouvre avec les détails de la commande.",
-currency:"USD"
-},
-de:{
-home:"Startseite",
-accounts:"Konten",
-blog:"Blog",
-about:"Über uns",
-reviews:"Bewertungen",
-contact:"Kontakt",
-cart:"Warenkorb",
-checkout:"Kasse",
-checkoutTitle:"Bestellung abschließen",
-checkoutIntro:"Gib deine Kontaktdaten ein und überprüfe deine Bestellung.",
-customerDetails:"Kundeninformationen",
-fullName:"Vollständiger Name",
-email:"E-Mail-Adresse",
-contactMethod:"Bevorzugte Kontaktmethode",
-contactValue:"Kontaktname oder Nummer",
-contactPlaceholder:"Snapchat, Discord oder andere Kontaktdaten",
-platform:"Bevorzugte Plattform",
-choosePlatform:"Plattform auswählen",
-snapchat:"Snapchat",
-discord:"Discord",
-emailPlatform:"E-Mail",
-other:"Andere",
-notes:"Zusätzliche Informationen",
-notesPlaceholder:"Fragen oder besondere Hinweise...",
-orderSummary:"Bestellübersicht",
-subtotal:"Zwischensumme",
-total:"Gesamt",
-items:"Ausgewählte Konten",
-submit:"BESTELLUNG SENDEN",
-back:"Zurück zum Warenkorb",
-terms:"Ich bestätige die Richtigkeit meiner Angaben und verstehe, dass die Bestellung vor Zahlung und Lieferung geprüft wird.",
-paymentTitle:"Zahlungsinformationen",
-paymentText:"Auf dieser Seite wird keine Zahlung verarbeitet. Foster Gaming prüft deine Bestellung und sendet dir Zahlungsinformationen.",
-securityTitle:"Deine Informationen",
-securityText:"Gib keine Passwörter, Bank-PINs oder Kartennummern ein.",
-empty:"Dein Warenkorb ist leer",
-emptyText:"Füge zuerst ein Konto hinzu.",
-shop:"Verfügbare Konten ansehen",
-required:"Bitte fülle alle Pflichtfelder aus.",
-emailError:"Bitte gib eine gültige E-Mail-Adresse ein.",
-termsError:"Bitte bestätige die Bestellung.",
-success:"Deine E-Mail-Anwendung wird mit den Bestelldetails geöffnet.",
-currency:"USD"
-},
-pt:{
-home:"Início",
-accounts:"Contas",
-blog:"Blog",
-about:"Sobre",
-reviews:"Avaliações",
-contact:"Contato",
-cart:"Carrinho",
-checkout:"Finalizar pedido",
-checkoutTitle:"Conclua seu pedido",
-checkoutIntro:"Insira seus dados e revise o pedido antes de enviar.",
-customerDetails:"Informações do cliente",
-fullName:"Nome completo",
-email:"Endereço de e-mail",
-contactMethod:"Método de contato preferido",
-contactValue:"Nome de usuário ou número",
-contactPlaceholder:"Seu Snapchat, Discord ou outro contato",
-platform:"Plataforma preferida",
-choosePlatform:"Escolha uma plataforma",
-snapchat:"Snapchat",
-discord:"Discord",
-emailPlatform:"E-mail",
-other:"Outro",
-notes:"Informações adicionais",
-notesPlaceholder:"Adicione perguntas ou instruções...",
-orderSummary:"Resumo do pedido",
-subtotal:"Subtotal",
-total:"Total",
-items:"Contas selecionadas",
-submit:"ENVIAR PEDIDO",
-back:"Voltar ao carrinho",
-terms:"Confirmo que meus dados estão corretos e entendo que o pedido será analisado antes do pagamento e da entrega.",
-paymentTitle:"Informações de pagamento",
-paymentText:"Nenhum pagamento é realizado nesta página. A Foster Gaming analisará seu pedido e fornecerá as instruções de pagamento.",
-securityTitle:"Suas informações",
-securityText:"Não informe senhas, PIN bancário ou números de cartão.",
-empty:"Seu carrinho está vazio",
-emptyText:"Adicione uma conta antes de continuar.",
-shop:"Ver contas disponíveis",
-required:"Preencha todos os campos obrigatórios.",
-emailError:"Insira um e-mail válido.",
-termsError:"Aceite a confirmação do pedido.",
-success:"Seu aplicativo de e-mail será aberto com os detalhes do pedido.",
-currency:"USD"
-},
-ar:{
-home:"الرئيسية",
-accounts:"الحسابات",
-blog:"المدونة",
-about:"من نحن",
-reviews:"التقييمات",
-contact:"اتصل بنا",
-cart:"سلة التسوق",
-checkout:"إتمام الطلب",
-checkoutTitle:"أكمل طلبك",
-checkoutIntro:"أدخل معلومات الاتصال وراجع طلبك قبل الإرسال.",
-customerDetails:"معلومات العميل",
-fullName:"الاسم الكامل",
-email:"البريد الإلكتروني",
-contactMethod:"طريقة الاتصال المفضلة",
-contactValue:"اسم المستخدم أو رقم الاتصال",
-contactPlaceholder:"أدخل حساب سناب شات أو ديسكورد أو وسيلة أخرى",
-platform:"المنصة المفضلة",
-choosePlatform:"اختر منصة",
-snapchat:"سناب شات",
-discord:"ديسكورد",
-emailPlatform:"البريد الإلكتروني",
-other:"أخرى",
-notes:"معلومات إضافية",
-notesPlaceholder:"أضف أسئلتك أو تعليماتك...",
-orderSummary:"ملخص الطلب",
-subtotal:"المجموع الفرعي",
-total:"الإجمالي",
-items:"الحسابات المحددة",
-submit:"إرسال الطلب",
-back:"العودة إلى السلة",
-terms:"أؤكد صحة معلوماتي وأفهم أن الطلب سيُراجع قبل الدفع وتسليم الحساب.",
-paymentTitle:"معلومات الدفع",
-paymentText:"لا يتم تحصيل أي دفعة في هذه الصفحة. ستراجع Foster Gaming طلبك وترسل تعليمات الدفع.",
-securityTitle:"معلوماتك",
-securityText:"لا تدخل كلمات المرور أو الرقم السري البنكي أو أرقام البطاقات.",
-empty:"سلة التسوق فارغة",
-emptyText:"أضف حساباً قبل المتابعة.",
-shop:"تصفح الحسابات المتاحة",
-required:"يرجى إكمال جميع الحقول المطلوبة.",
-emailError:"يرجى إدخال بريد إلكتروني صالح.",
-termsError:"يرجى الموافقة على تأكيد الطلب.",
-success:"سيتم فتح تطبيق البريد الإلكتروني مع تفاصيل طلبك.",
-currency:"USD"
-},
-it:{
-home:"Home",
-accounts:"Account",
-blog:"Blog",
-about:"Chi siamo",
-reviews:"Recensioni",
-contact:"Contatti",
-cart:"Carrello",
-checkout:"Checkout",
-checkoutTitle:"Completa il tuo ordine",
-checkoutIntro:"Inserisci i tuoi dati e controlla l'ordine prima di inviarlo.",
-customerDetails:"Informazioni cliente",
-fullName:"Nome completo",
-email:"Indirizzo e-mail",
-contactMethod:"Metodo di contatto preferito",
-contactValue:"Nome utente o numero",
-contactPlaceholder:"Il tuo Snapchat, Discord o altro contatto",
-platform:"Piattaforma preferita",
-choosePlatform:"Scegli una piattaforma",
-snapchat:"Snapchat",
-discord:"Discord",
-emailPlatform:"E-mail",
-other:"Altro",
-notes:"Informazioni aggiuntive",
-notesPlaceholder:"Aggiungi domande o istruzioni...",
-orderSummary:"Riepilogo ordine",
-subtotal:"Subtotale",
-total:"Totale",
-items:"Account selezionati",
-submit:"INVIA ORDINE",
-back:"Torna al carrello",
-terms:"Confermo che i miei dati sono corretti e comprendo che l'ordine sarà verificato prima del pagamento e della consegna.",
-paymentTitle:"Informazioni di pagamento",
-paymentText:"Nessun pagamento viene elaborato in questa pagina. Foster Gaming verificherà il tuo ordine e fornirà le istruzioni di pagamento.",
-securityTitle:"Le tue informazioni",
-securityText:"Non inserire password, PIN bancari o numeri di carta.",
-empty:"Il carrello è vuoto",
-emptyText:"Aggiungi un account prima di continuare.",
-shop:"Visualizza account disponibili",
-required:"Completa tutti i campi obbligatori.",
-emailError:"Inserisci un indirizzo e-mail valido.",
-termsError:"Accetta la conferma dell'ordine.",
-success:"La tua applicazione e-mail si aprirà con i dettagli dell'ordine.",
-currency:"USD"
-},
-zh:{
-home:"首页",
-accounts:"账号",
-blog:"博客",
-about:"关于我们",
-reviews:"评价",
-contact:"联系我们",
-cart:"购物车",
-checkout:"结账",
-checkoutTitle:"完成您的订单",
-checkoutIntro:"输入联系方式并在提交前检查订单。",
-customerDetails:"客户信息",
-fullName:"姓名",
-email:"电子邮箱",
-contactMethod:"首选联系方式",
-contactValue:"用户名或联系电话",
-contactPlaceholder:"输入您的 Snapchat、Discord 或其他联系方式",
-platform:"首选平台",
-choosePlatform:"选择平台",
-snapchat:"Snapchat",
-discord:"Discord",
-emailPlatform:"电子邮件",
-other:"其他",
-notes:"其他信息",
-notesPlaceholder:"添加问题或特殊说明...",
-orderSummary:"订单摘要",
-subtotal:"小计",
-total:"总计",
-items:"已选账号",
-submit:"提交订单",
-back:"返回购物车",
-terms:"我确认信息准确，并了解订单需要在付款和交付账号前经过审核。",
-paymentTitle:"付款信息",
-paymentText:"此页面不会收取任何款项。Foster Gaming 将审核您的订单并提供付款说明。",
-securityTitle:"您的信息",
-securityText:"请勿输入密码、银行 PIN 或银行卡号码。",
-empty:"购物车为空",
-emptyText:"请先添加一个账号。",
-shop:"浏览可用账号",
-required:"请填写所有必填字段。",
-emailError:"请输入有效的电子邮件地址。",
-termsError:"请接受订单确认声明。",
-success:"您的邮件应用将打开并显示订单详情。",
-currency:"USD"
-}
-};
-/* ==========================================
-   LANGUAGE SYSTEM
-========================================== */
-let currentLanguage =
-    localStorage.getItem("foster_language") || "en";
-function changeLanguage(){
-    currentLanguage =
-        document.getElementById("languageSelect").value;
-    localStorage.setItem(
-        "foster_language",
-        currentLanguage
-    );
-    applyLanguage();
-    renderCheckout();
-}
-function applyLanguage(){
-    const lang =
-        translations[currentLanguage] || translations.en;
-    document.documentElement.lang = currentLanguage;
-    document.documentElement.dir =
-        currentLanguage === "ar" ? "rtl" : "ltr";
-    document.getElementById("languageSelect").value =
-        currentLanguage;
-    document.querySelectorAll("[data-i18n]").forEach(element=>{
-        const key = element.dataset.i18n;
-        if(lang[key]){
-            element.textContent = lang[key];
-        }
-    });
-}
-/* ==========================================
-   THEME SYSTEM
-========================================== */
-function toggleTheme(){
-    const dark =
-        document.body.classList.toggle("dark");
-    localStorage.setItem(
-        "foster_theme",
-        dark ? "dark" : "light"
-    );
-}
-if(localStorage.getItem("foster_theme")==="dark"){
-    document.body.classList.add("dark");
-}
-/* ==========================================
-   MOBILE MENU
-========================================== */
-function toggleMenu(){
-    const menu =
-        document.getElementById("mobileMenu");
-    menu.style.display =
-        menu.style.display === "block"
-        ? "none"
-        : "block";
-}
-/* ==========================================
-   CART STORAGE
-========================================== */
-function getCart(){
-    try{
-        const cart = JSON.parse(
-            localStorage.getItem("foster_cart")
-        );
-        return Array.isArray(cart) ? cart : [];
-    }catch(error){
-        return [];
-    }
-}
-function updateCartCount(){
-    const cart = getCart();
-    const count = cart.reduce((sum,item)=>{
-        return sum + (Number(item.quantity) || 1);
-    },0);
-    document.getElementById("cartCount").textContent = count;
-}
-/* ==========================================
-   SAFE HTML OUTPUT
-========================================== */
-function escapeHTML(value){
-    return String(value ?? "").replace(/[&<>"']/g,char=>({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
-    })[char]);
-}
-/* ==========================================
-   PRICE FORMATTING
-========================================== */
-function formatPrice(amount){
-    return "$" + Number(amount).toFixed(2);
-}
-/* ==========================================
-   CHECKOUT DISPLAY
-========================================== */
-function renderCheckout(){
-    const cart = getCart();
-    const content =
-        document.getElementById("checkoutContent");
-    const t =
-        translations[currentLanguage] || translations.en;
-    if(cart.length===0){
-        content.innerHTML=`
-            <div class="empty-checkout">
-                <div class="empty-icon">🛒</div>
-                <h2>${t.empty}</h2>
-                <p>${t.emptyText}</p>
-                <a href="accounts.html" class="shop-btn">
-                    ${t.shop}
-                </a>
-            </div>
-        `;
-        updateCartCount();
-        return;
-    }
-    let subtotal = 0;
-    const orderItems = cart.map(item=>{
-        const price = Number(item.price) || 0;
-        const quantity = Math.max(
-            1,
-            Number(item.quantity) || 1
-        );
-        subtotal += price * quantity;
-        return `
-            <div class="order-item">
-                <div class="order-image">
-                    <img
-                        src="${escapeHTML(item.image || "")}"
-                        alt="${escapeHTML(item.title || "Account")}"
-                        onerror="this.style.display='none'"
-                    >
-                </div>
-                <div class="order-item-info">
-                    <h3>${escapeHTML(item.title || "Pokémon GO Account")}</h3>
-                    <p>
-                        ${escapeHTML(item.id || "")}
-                        · Level ${Number(item.level) || "—"}
-                    </p>
-                    <p>Quantity: ${quantity}</p>
-                </div>
-                <div class="order-item-price">
-                    ${formatPrice(price*quantity)}
-                </div>
-            </div>
-        `;
-    }).join("");
-    content.innerHTML=`
-        <form id="checkoutForm" onsubmit="submitOrder(event)">
-            <div class="checkout-layout">
-                <div class="checkout-main">
-                    <section class="panel">
-                        <h2>👤 ${t.customerDetails}</h2>
+    <section class="empty-cart" id="emptyCart">
+        <h2>Your Cart Is Empty</h2>
+        <p>Add a Pokémon GO account to your cart before proceeding to checkout.</p>
+        <a href="accounts.html">Browse Accounts</a>
+    </section>
+    <div id="checkoutContent">
+        <div class="checkout-layout">
+            <div class="checkout-main">
+                <!-- CUSTOMER INFORMATION -->
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h2>Customer Information</h2>
+                            <p>Enter your details accurately.</p>
+                        </div>
+                    </div>
+                    <form id="checkoutForm">
                         <div class="form-grid">
                             <div class="form-group full">
-                                <label for="customerName">
-                                    ${t.fullName}
-                                    <span class="required">*</span>
+                                <label for="fullName">
+                                    Full Name <span class="required">*</span>
                                 </label>
                                 <input
                                     type="text"
-                                    id="customerName"
-                                    name="customerName"
+                                    id="fullName"
+                                    name="fullName"
+                                    placeholder="Enter your full name"
                                     autocomplete="name"
                                     required
-                                    maxlength="100"
                                 >
                             </div>
-                            <div class="form-group full">
-                                <label for="customerEmail">
-                                    ${t.email}
-                                    <span class="required">*</span>
+                            <div class="form-group">
+                                <label for="email">
+                                    Email Address <span class="required">*</span>
                                 </label>
                                 <input
                                     type="email"
-                                    id="customerEmail"
-                                    name="customerEmail"
+                                    id="email"
+                                    name="email"
+                                    placeholder="you@example.com"
                                     autocomplete="email"
                                     required
-                                    maxlength="150"
                                 >
                             </div>
                             <div class="form-group">
-                                <label for="contactPlatform">
-                                    ${t.contactMethod}
-                                    <span class="required">*</span>
-                                </label>
-                                <select
-                                    id="contactPlatform"
-                                    name="contactPlatform"
-                                    required
-                                >
-                                    <option value="">
-                                        ${t.choosePlatform}
-                                    </option>
-                                    <option value="Snapchat">
-                                        ${t.snapchat}
-                                    </option>
-                                    <option value="Discord">
-                                        ${t.discord}
-                                    </option>
-                                    <option value="Email">
-                                        ${t.emailPlatform}
-                                    </option>
-                                    <option value="Other">
-                                        ${t.other}
-                                    </option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="contactValue">
-                                    ${t.contactValue}
-                                    <span class="required">*</span>
+                                <label for="phone">
+                                    Phone Number
                                 </label>
                                 <input
-                                    type="text"
-                                    id="contactValue"
-                                    name="contactValue"
-                                    required
-                                    maxlength="150"
-                                    placeholder="${t.contactPlaceholder}"
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="Include country code"
+                                    autocomplete="tel"
                                 >
                             </div>
                             <div class="form-group full">
-                                <label for="customerNotes">
-                                    ${t.notes}
+                                <label for="country">
+                                    Country <span class="required">*</span>
+                                </label>
+                                <select id="country" name="country" required>
+                                    <option value="">Select your country</option>
+                                    <option value="US">United States</option>
+                                    <option value="GB">United Kingdom</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="NZ">New Zealand</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="FR">France</option>
+                                    <option value="ES">Spain</option>
+                                    <option value="IT">Italy</option>
+                                    <option value="PT">Portugal</option>
+                                    <option value="NL">Netherlands</option>
+                                    <option value="BE">Belgium</option>
+                                    <option value="IE">Ireland</option>
+                                    <option value="AT">Austria</option>
+                                    <option value="CH">Switzerland</option>
+                                    <option value="SE">Sweden</option>
+                                    <option value="NO">Norway</option>
+                                    <option value="DK">Denmark</option>
+                                    <option value="PL">Poland</option>
+                                    <option value="CZ">Czech Republic</option>
+                                    <option value="RO">Romania</option>
+                                    <option value="GR">Greece</option>
+                                    <option value="TR">Turkey</option>
+                                    <option value="JP">Japan</option>
+                                    <option value="CN">China</option>
+                                    <option value="SG">Singapore</option>
+                                    <option value="HK">Hong Kong</option>
+                                    <option value="IN">India</option>
+                                    <option value="BR">Brazil</option>
+                                    <option value="MX">Mexico</option>
+                                    <option value="AR">Argentina</option>
+                                    <option value="CL">Chile</option>
+                                    <option value="ZA">South Africa</option>
+                                    <option value="NG">Nigeria</option>
+                                    <option value="GH">Ghana</option>
+                                    <option value="KE">Kenya</option>
+                                    <option value="OTHER">Other Country</option>
+                                </select>
+                                <small class="form-help">
+                                    Your country helps us display an estimated local currency equivalent and relevant payment options.
+                                </small>
+                            </div>
+                            <div class="form-group full">
+                                <label for="customerNote">
+                                    Additional Information (Optional)
                                 </label>
                                 <textarea
-                                    id="customerNotes"
-                                    name="customerNotes"
-                                    maxlength="1000"
-                                    placeholder="${t.notesPlaceholder}"
+                                    id="customerNote"
+                                    placeholder="Any additional information about your order?"
                                 ></textarea>
                             </div>
                         </div>
-                    </section>
-                    <section class="panel">
-                        <h2>💳 ${t.paymentTitle}</h2>
-                        <div class="payment-notice">
-                            <span class="notice-title">
-                                ✓ Order review and payment arrangement
-                            </span>
-                            ${t.paymentText}
+                    </form>
+                </section>
+                <!-- PAYMENT METHOD -->
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h2>Choose Payment Method</h2>
+                            <p>Available methods depend on your country.</p>
                         </div>
-                        <div class="security-note">
-                            <strong>${t.securityTitle}</strong><br>
-                            ${t.securityText}
+                    </div>
+                    <div class="payment-methods" id="paymentMethods">
+                        <div class="payment-option" data-countries="US,GB,CA,AU,NZ,DE,FR,ES,IT,PT,NL,BE,IE,AT,CH,SE,NO,DK,PL,CZ,RO,GR,TR,JP,SG,HK,IN,BR,MX,AR,CL,ZA,OTHER">
+                            <input type="radio" name="payment" id="paypal" value="PayPal">
+                            <label for="paypal">
+                                <span class="payment-icon">🅿️</span>
+                                <span>
+                                    <span class="payment-name">PayPal</span>
+                                    <span class="payment-description">International payments where supported</span>
+                                </span>
+                            </label>
                         </div>
-                    </section>
-                </div>
-                <aside class="order-summary">
-                    <h2>${t.orderSummary}</h2>
-                    ${orderItems}
-                    <div class="summary-row">
-                        <span>${t.items}</span>
-                        <strong>${cart.length}</strong>
+                        <div class="payment-option" data-countries="US">
+                            <input type="radio" name="payment" id="cashapp" value="Cash App">
+                            <label for="cashapp">
+                                <span class="payment-icon">💵</span>
+                                <span>
+                                    <span class="payment-name">Cash App</span>
+                                    <span class="payment-description">United States</span>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="payment-option" data-countries="US">
+                            <input type="radio" name="payment" id="zelle" value="Zelle">
+                            <label for="zelle">
+                                <span class="payment-icon">🏦</span>
+                                <span>
+                                    <span class="payment-name">Zelle</span>
+                                    <span class="payment-description">United States</span>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="payment-option" data-countries="US,GB,CA,AU,NZ,DE,FR,ES,IT,PT,NL,BE,IE,AT,CH,SE,NO,DK,PL,CZ,RO,GR,TR,JP,SG,HK,IN,BR,MX,AR,CL,ZA,OTHER">
+                            <input type="radio" name="payment" id="bitcoin" value="Bitcoin">
+                            <label for="bitcoin">
+                                <span class="payment-icon">₿</span>
+                                <span>
+                                    <span class="payment-name">Bitcoin</span>
+                                    <span class="payment-description">Cryptocurrency payment</span>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="payment-option" data-countries="US,GB,CA,AU,NZ,DE,FR,ES,IT,PT,NL,BE,IE,AT,CH,SE,NO,DK,PL,CZ,RO,GR,TR,JP,SG,HK,IN,BR,MX,AR,CL,ZA,OTHER">
+                            <input type="radio" name="payment" id="giftcard" value="Gift Card">
+                            <label for="giftcard">
+                                <span class="payment-icon">🎁</span>
+                                <span>
+                                    <span class="payment-name">Gift Cards</span>
+                                    <span class="payment-description">Subject to prior approval</span>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="payment-option" data-countries="GB,CA,AU,NZ,DE,FR,ES,IT,PT,NL,BE,IE,AT,CH,SE,NO,DK,PL,CZ,RO,GR,TR,JP,SG,HK,IN,BR,MX,AR,CL,ZA,OTHER">
+                            <input type="radio" name="payment" id="otherinternational" value="Other International Payment">
+                            <label for="otherinternational">
+                                <span class="payment-icon">🌍</span>
+                                <span>
+                                    <span class="payment-name">Other International Payment</span>
+                                    <span class="payment-description">Ask us about supported alternatives</span>
+                                </span>
+                            </label>
+                        </div>
                     </div>
-                    <div class="summary-row">
-                        <span>${t.subtotal}</span>
-                        <strong>${formatPrice(subtotal)}</strong>
+                    <div class="country-note" id="countryNote">
+                        Select your country above to display payment methods available for your location.
                     </div>
-                    <div class="summary-total">
-                        <span>${t.total}</span>
-                        <strong>${formatPrice(subtotal)}</strong>
-                    </div>
-                    <label class="terms">
-                        <input
-                            type="checkbox"
-                            id="acceptTerms"
-                            required
-                        >
-                        <span>${t.terms}</span>
-                    </label>
-                    <button
-                        type="submit"
-                        class="submit-btn"
-                        id="submitButton"
-                    >
-                        ${t.submit} →
-                    </button>
-                    <a href="cart.html" class="back-cart">
-                        ${t.back}
-                    </a>
-                </aside>
+                </section>
             </div>
-        </form>
-    `;
-    updateCartCount();
+            <!-- ORDER SUMMARY -->
+            <aside class="summary-panel">
+                <h2>Your Order</h2>
+                <div class="order-items" id="orderItems"></div>
+                <div class="summary-divider"></div>
+                <div class="summary-row">
+                    <span>Number of Accounts</span>
+                    <strong id="summaryCount">0</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="summarySubtotal">$0.00</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee</span>
+                    <strong>To be confirmed</strong>
+                </div>
+                <div class="total-row">
+                    <span>Total</span>
+                    <strong id="summaryTotal">$0.00</strong>
+                </div>
+                <div class="converted-price">
+                    <small>Estimated local currency equivalent</small>
+                    <strong id="localAmount">Select country</strong>
+                    <div class="exchange-note" id="exchangeNote">
+                        USD remains the official order currency.
+                    </div>
+                </div>
+                <button class="submit-btn" id="placeOrder">
+                    CONTINUE TO PAYMENT →
+                </button>
+                <p class="security-note">
+                    Your order will be prepared for manual review.
+                    This website does not automatically verify payments.
+                </p>
+            </aside>
+        </div>
+        <!-- PAYMENT INSTRUCTIONS -->
+        <section class="payment-instructions" id="paymentInstructions">
+            <h2>Complete Your Payment</h2>
+            <p class="form-help">
+                Your order has been prepared. Follow the instructions below for your selected payment method.
+            </p>
+            <div class="order-reference">
+                <small>YOUR UNIQUE ORDER REFERENCE</small>
+                <strong id="orderReference">FG-000000</strong>
+            </div>
+            <div class="instruction-box">
+                <h3>Order Details</h3>
+                <p id="paymentOrderSummary"></p>
+            </div>
+            <div class="instruction-box">
+                <h3>Selected Payment Method</h3>
+                <p id="selectedPaymentName"></p>
+            </div>
+            <div class="instruction-box">
+                <h3>Payment Instructions</h3>
+                <div id="paymentInstructionText"></div>
+            </div>
+            <div class="instruction-box">
+                <h3>After Payment</h3>
+                <ol>
+                    <li>Complete the payment using the instructions provided.</li>
+                    <li>Keep your payment reference or transaction confirmation.</li>
+                    <li>Use the button below to prepare an email containing your order details.</li>
+                    <li>Send the email to Foster Gaming with your payment reference or evidence.</li>
+                    <li>Wait for manual payment review and confirmation.</li>
+                </ol>
+            </div>
+            <button class="proceed-btn" id="paymentDone">
+                DONE WITH PAYMENT? PROCEED HERE
+            </button>
+            <p class="email-note">
+                This button opens your device's email application with a prepared order message.
+                You must review and send that email yourself. No email is sent automatically by this website.
+            </p>
+        </section>
+    </div>
+</main>
+<footer>
+    <div class="footer-content">
+        <div>
+            <h3>Foster Gaming</h3>
+            <p>
+                Your destination for Pokémon GO account purchases and swaps.
+                Explore our account listings and contact us for assistance.
+            </p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="accounts.html">Available Accounts</a>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="blog.html">Blog</a>
+                <a href="about.html">About Us</a>
+                <a href="reviews.html">Reviews</a>
+            </div>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <div class="footer-links">
+                <a href="mailto:harishwilliams010@gmail.com">Email Us</a>
+                <a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener">TikTok</a>
+                <a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener">TikTok 2</a>
+                <a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener">Snapchat</a>
+                <a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener">Discord</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © <span id="year"></span> Foster Gaming. All rights reserved.<br>
+        <strong>Developed by BITBRIDGE TECHNOLOGIES INC</strong>
+    </div>
+</footer>
+<script>
+/* =====================================================
+   FOSTER GAMING CHECKOUT CONFIGURATION
+   EDIT PAYMENT DETAILS HERE.
+   Replace placeholder values with your real payment
+   account details before publishing the website.
+   Never publish private passwords or sensitive keys.
+===================================================== */
+const PAYMENT_CONFIG = {
+    paypal: {
+        name:"PayPal",
+        instructions:`
+            <p>Send the order amount using the official PayPal payment details supplied by Foster Gaming.</p>
+            <p><strong>PayPal account:</strong> [ADD YOUR PAYPAL EMAIL OR PAYMENT LINK]</p>
+            <p>Include your unique order reference in the payment note where supported.</p>
+            <p>Contact Foster Gaming if you need a payment link.</p>
+        `
+    },
+    cashapp: {
+        name:"Cash App",
+        instructions:`
+            <p>Complete your payment using the Cash App details below.</p>
+            <p><strong>Cash App $Cashtag:</strong> [ADD YOUR CASHTAG]</p>
+            <p>Include your order reference where possible.</p>
+        `
+    },
+    zelle: {
+        name:"Zelle",
+        instructions:`
+            <p>Use the Zelle details provided by Foster Gaming.</p>
+            <p><strong>Zelle payment details:</strong> [ADD YOUR ZELLE DETAILS]</p>
+            <p>This method is intended for customers eligible to use Zelle in the United States.</p>
+        `
+    },
+    bitcoin: {
+        name:"Bitcoin",
+        instructions:`
+            <p>Contact Foster Gaming to receive the current Bitcoin payment address and payment amount.</p>
+            <p><strong>Bitcoin network:</strong> Confirm the network before sending funds.</p>
+            <p>Always verify the payment address directly with Foster Gaming before transferring cryptocurrency.</p>
+        `
+    },
+    giftcard: {
+        name:"Gift Cards",
+        instructions:`
+            <p>Gift card payments require approval before purchase.</p>
+            <p>Contact Foster Gaming first to confirm the accepted gift card brand, region and value.</p>
+            <p>Do not purchase or send a gift card until the payment arrangement has been confirmed.</p>
+        `
+    },
+    otherinternational: {
+        name:"Other International Payment",
+        instructions:`
+            <p>Contact Foster Gaming to confirm an international payment method supported in your country.</p>
+            <p>The available method and instructions will be confirmed before you send any money.</p>
+        `
+    }
+};
+/* =====================================================
+   CART
+===================================================== */
+function getCart() {
+    try {
+        const data = JSON.parse(
+            localStorage.getItem("foster_cart") || "[]"
+        );
+        return Array.isArray(data) ? data : [];
+    } catch(error) {
+        return [];
+    }
 }
-/* ==========================================
-   ORDER REFERENCE
-========================================== */
-function generateOrderReference(){
+let cart = getCart();
+let subtotal = 0;
+let currentOrder = null;
+/* =====================================================
+   CURRENCY CONFIGURATION
+   These are fallback estimates only.
+   Live exchange rates are requested from an API.
+   USD remains the official checkout currency.
+===================================================== */
+const CURRENCY_MAP = {
+    US:{currency:"USD",symbol:"$",fallback:1},
+    GB:{currency:"GBP",symbol:"£",fallback:.79},
+    CA:{currency:"CAD",symbol:"CA$",fallback:1.37},
+    AU:{currency:"AUD",symbol:"A$",fallback:1.53},
+    NZ:{currency:"NZD",symbol:"NZ$",fallback:1.67},
+    DE:{currency:"EUR",symbol:"€",fallback:.92},
+    FR:{currency:"EUR",symbol:"€",fallback:.92},
+    ES:{currency:"EUR",symbol:"€",fallback:.92},
+    IT:{currency:"EUR",symbol:"€",fallback:.92},
+    PT:{currency:"EUR",symbol:"€",fallback:.92},
+    NL:{currency:"EUR",symbol:"€",fallback:.92},
+    BE:{currency:"EUR",symbol:"€",fallback:.92},
+    IE:{currency:"EUR",symbol:"€",fallback:.92},
+    AT:{currency:"EUR",symbol:"€",fallback:.92},
+    CH:{currency:"CHF",symbol:"CHF ",fallback:.88},
+    SE:{currency:"SEK",symbol:"SEK ",fallback:10.5},
+    NO:{currency:"NOK",symbol:"NOK ",fallback:10.8},
+    DK:{currency:"DKK",symbol:"DKK ",fallback:6.9},
+    PL:{currency:"PLN",symbol:"PLN ",fallback:3.95},
+    CZ:{currency:"CZK",symbol:"CZK ",fallback:23},
+    RO:{currency:"RON",symbol:"RON ",fallback:4.6},
+    GR:{currency:"EUR",symbol:"€",fallback:.92},
+    TR:{currency:"TRY",symbol:"TRY ",fallback:32},
+    JP:{currency:"JPY",symbol:"¥",fallback:150},
+    CN:{currency:"CNY",symbol:"¥",fallback:7.2},
+    SG:{currency:"SGD",symbol:"S$",fallback:1.34},
+    HK:{currency:"HKD",symbol:"HK$",fallback:7.8},
+    IN:{currency:"INR",symbol:"₹",fallback:83},
+    BR:{currency:"BRL",symbol:"R$",fallback:5},
+    MX:{currency:"MXN",symbol:"MX$",fallback:17},
+    AR:{currency:"ARS",symbol:"ARS ",fallback:900},
+    CL:{currency:"CLP",symbol:"CLP ",fallback:900},
+    ZA:{currency:"ZAR",symbol:"R",fallback:18},
+    NG:{currency:"NGN",symbol:"₦",fallback:1500},
+    GH:{currency:"GHS",symbol:"GH₵",fallback:15},
+    KE:{currency:"KES",symbol:"KES ",fallback:130}
+};
+let exchangeRates = {};
+let exchangeRateSource = "fallback";
+/* =====================================================
+   FORMAT MONEY
+===================================================== */
+function moneyUSD(amount) {
+    return new Intl.NumberFormat("en-US",{
+        style:"currency",
+        currency:"USD"
+    }).format(amount);
+}
+/* =====================================================
+   RENDER ORDER SUMMARY
+===================================================== */
+function renderOrder() {
+    const orderItems = document.getElementById("orderItems");
+    orderItems.innerHTML = "";
+    subtotal = 0;
+    let quantity = 0;
+    cart.forEach(item => {
+        const itemPrice = Number(item.price) || 0;
+        const itemQuantity = Math.max(
+            1,
+            Number(item.quantity) || 1
+        );
+        const total = itemPrice * itemQuantity;
+        subtotal += total;
+        quantity += itemQuantity;
+        const row = document.createElement("div");
+        row.className = "order-item";
+        const image = document.createElement("img");
+        image.src = item.image || "";
+        image.alt = item.id || "Account";
+        image.onerror = function() {
+            this.style.opacity = ".2";
+        };
+        const info = document.createElement("div");
+        const title = document.createElement("h3");
+        title.textContent =
+            item.title || `Pokémon GO Level ${item.level}`;
+        const description = document.createElement("p");
+        description.textContent =
+            `${item.id} · Level ${item.level}`;
+        info.append(title,description);
+        const price = document.createElement("strong");
+        price.textContent = moneyUSD(total);
+        row.append(image,info,price);
+        orderItems.appendChild(row);
+    });
+    document.getElementById("summaryCount").textContent = quantity;
+    document.getElementById("summarySubtotal").textContent =
+        moneyUSD(subtotal);
+    document.getElementById("summaryTotal").textContent =
+        moneyUSD(subtotal);
+    document.getElementById("cartCount").textContent = quantity;
+}
+/* =====================================================
+   COUNTRY AND PAYMENT METHOD FILTERING
+===================================================== */
+const countrySelect = document.getElementById("country");
+const countryNote = document.getElementById("countryNote");
+function updatePaymentMethods() {
+    const country = countrySelect.value;
+    const options = document.querySelectorAll(".payment-option");
+    options.forEach(option => {
+        const countries =
+            option.dataset.countries.split(",");
+        const available =
+            country && countries.includes(country);
+        option.style.display = available ? "block" : "none";
+        const radio = option.querySelector("input");
+        if (!available && radio.checked) {
+            radio.checked = false;
+        }
+    });
+    if (!country) {
+        countryNote.textContent =
+            "Select your country above to display payment methods available for your location.";
+    } else if (country === "NG" || country === "GH" ||
+               country === "KE") {
+        countryNote.textContent =
+            "International payment options are displayed where supported. Nigerian and other African bank transfers are not offered on this website.";
+    } else {
+        countryNote.textContent =
+            "Only the payment methods configured for your selected country are displayed. Confirm availability before making payment.";
+    }
+}
+countrySelect.addEventListener("change",() => {
+    updatePaymentMethods();
+    updateLocalCurrency();
+});
+/* =====================================================
+   EXCHANGE RATE API
+===================================================== */
+async function loadExchangeRates(currency) {
+    try {
+        const response = await fetch(
+            `https://open.er-api.com/v6/latest/USD`
+        );
+        if (!response.ok) {
+            throw new Error("Exchange rate request failed");
+        }
+        const data = await response.json();
+        if (data.result !== "success" || !data.rates) {
+            throw new Error("Invalid exchange rate response");
+        }
+        exchangeRates = data.rates;
+        exchangeRateSource = "live";
+    } catch(error) {
+        exchangeRateSource = "fallback";
+    }
+    updateLocalCurrency();
+}
+/* =====================================================
+   LOCAL CURRENCY ESTIMATE
+===================================================== */
+async function updateLocalCurrency() {
+    const country = countrySelect.value;
+    const localAmount = document.getElementById("localAmount");
+    const exchangeNote = document.getElementById("exchangeNote");
+    if (!country) {
+        localAmount.textContent = "Select country";
+        exchangeNote.textContent =
+            "USD remains the official order currency.";
+        return;
+    }
+    const config = CURRENCY_MAP[country];
+    if (!config) {
+        localAmount.textContent = "Not available";
+        exchangeNote.textContent =
+            "Your order will remain priced in USD. Contact us for local currency guidance.";
+        return;
+    }
+    const rate =
+        exchangeRates[config.currency] ||
+        config.fallback;
+    const converted = subtotal * rate;
+    const formatted = new Intl.NumberFormat(
+        undefined,
+        {
+            style:"currency",
+            currency:config.currency
+        }
+    ).format(converted);
+    localAmount.textContent = formatted;
+    exchangeNote.textContent =
+        exchangeRateSource === "live"
+        ? `Estimated conversion using the available USD exchange rate. Rate: 1 USD = ${rate} ${config.currency}.`
+        : `Estimated conversion using a fallback rate. This is not a live exchange quote. USD remains the official order currency.`;
+}
+/* =====================================================
+   GENERATE UNIQUE ORDER REFERENCE
+===================================================== */
+function generateOrderReference() {
     const date = new Date();
     const datePart =
         date.getFullYear().toString() +
         String(date.getMonth()+1).padStart(2,"0") +
         String(date.getDate()).padStart(2,"0");
     const randomPart =
-        Math.random().toString(36).substring(2,7).toUpperCase();
-    return "FG-" + datePart + "-" + randomPart;
+        Math.random().toString(36).substring(2,8).toUpperCase();
+    return `FG-${datePart}-${randomPart}`;
 }
-/* ==========================================
-   SUBMIT ORDER
-   This prepares an email.
-   It does not charge the customer or
-   automatically send an order to a server.
-========================================== */
-function submitOrder(event){
-    event.preventDefault();
-    const t =
-        translations[currentLanguage] || translations.en;
-    const form =
-        document.getElementById("checkoutForm");
-    if(!form.checkValidity()){
-        form.reportValidity();
+/* =====================================================
+   VALIDATE CHECKOUT
+===================================================== */
+function validateCheckout() {
+    const form = document.getElementById("checkoutForm");
+    if (!form.reportValidity()) {
+        return false;
+    }
+    if (!getCart().length) {
+        alert("Your shopping cart is empty.");
+        return false;
+    }
+    const payment =
+        document.querySelector('input[name="payment"]:checked');
+    if (!payment) {
+        alert("Please select a payment method.");
+        return false;
+    }
+    const selectedOption =
+        payment.closest(".payment-option");
+    if (
+        !selectedOption ||
+        selectedOption.style.display === "none"
+    ) {
+        alert("Please select a payment method available in your country.");
+        return false;
+    }
+    return true;
+}
+/* =====================================================
+   PREPARE PAYMENT INSTRUCTIONS
+===================================================== */
+document.getElementById("placeOrder").addEventListener("click",() => {
+    if (!validateCheckout()) return;
+    const customer = {
+        name:document.getElementById("fullName").value.trim(),
+        email:document.getElementById("email").value.trim(),
+        phone:document.getElementById("phone").value.trim(),
+        country:countrySelect.value,
+        note:document.getElementById("customerNote").value.trim()
+    };
+    const payment =
+        document.querySelector('input[name="payment"]:checked').value;
+    const paymentKey =
+        document.querySelector('input[name="payment"]:checked').id;
+    const paymentConfig =
+        PAYMENT_CONFIG[paymentKey];
+    const reference = generateOrderReference();
+    currentOrder = {
+        reference,
+        customer,
+        payment,
+        items:cart,
+        subtotal,
+        currency:"USD",
+        createdAt:new Date().toISOString()
+    };
+    localStorage.setItem(
+        "foster_pending_order",
+        JSON.stringify(currentOrder)
+    );
+    document.getElementById("orderReference").textContent =
+        reference;
+    document.getElementById("selectedPaymentName").textContent =
+        paymentConfig.name;
+    document.getElementById("paymentInstructionText").innerHTML =
+        paymentConfig.instructions;
+    document.getElementById("paymentOrderSummary").textContent =
+        `${cart.length} unique account listing(s) · Total: ${moneyUSD(subtotal)} · Customer: ${customer.name}`;
+    const instructionSection =
+        document.getElementById("paymentInstructions");
+    instructionSection.style.display = "block";
+    instructionSection.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+    document.getElementById("placeOrder").disabled = true;
+    document.getElementById("placeOrder").textContent =
+        "ORDER PREPARED";
+});
+/* =====================================================
+   DONE WITH PAYMENT
+   Opens a prefilled email draft.
+   Customer must send it manually.
+===================================================== */
+document.getElementById("paymentDone").addEventListener("click",() => {
+    if (!currentOrder) {
+        alert("Please prepare your order first.");
         return;
     }
-    const name =
-        document.getElementById("customerName").value.trim();
-    const email =
-        document.getElementById("customerEmail").value.trim();
-    const platform =
-        document.getElementById("contactPlatform").value;
-    const contact =
-        document.getElementById("contactValue").value.trim();
-    const notes =
-        document.getElementById("customerNotes").value.trim();
-    const accepted =
-        document.getElementById("acceptTerms").checked;
-    if(!name || !email || !platform || !contact){
-        showToast(t.required);
-        return;
-    }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-        showToast(t.emailError);
-        return;
-    }
-    if(!accepted){
-        showToast(t.termsError);
-        return;
-    }
-    const cart = getCart();
-    if(cart.length===0){
-        renderCheckout();
-        return;
-    }
-    const orderReference =
-        generateOrderReference();
-    const subtotal = cart.reduce((sum,item)=>{
-        const price = Number(item.price) || 0;
-        const quantity = Math.max(
-            1,
-            Number(item.quantity) || 1
-        );
-        return sum + price*quantity;
-    },0);
-    const orderLines = cart.map((item,index)=>{
-        const price = Number(item.price) || 0;
-        const quantity = Math.max(
-            1,
-            Number(item.quantity) || 1
-        );
-        return [
-            `${index+1}. ${item.title || "Pokémon GO Account"}`,
-            `Account ID: ${item.id || "N/A"}`,
-            `Level: ${item.level || "N/A"}`,
-            `Price: $${price.toFixed(2)} USD`,
-            `Quantity: ${quantity}`,
-            `Line total: $${(price*quantity).toFixed(2)} USD`
-        ].join("\n");
-    }).join("\n\n");
-    const message = [
-        "FOSTER GAMING - NEW ORDER",
-        "================================",
-        `Order Reference: ${orderReference}`,
-        `Order Date: ${new Date().toLocaleString()}`,
-        "",
-        "CUSTOMER INFORMATION",
-        "--------------------------------",
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Preferred Contact Method: ${platform}`,
-        `Contact Details: ${contact}`,
-        "",
-        "ORDERED ACCOUNTS",
-        "--------------------------------",
-        orderLines,
-        "",
-        "ORDER TOTAL",
-        "--------------------------------",
-        `Total: $${subtotal.toFixed(2)} USD`,
-        "",
-        "ADDITIONAL INFORMATION",
-        "--------------------------------",
-        notes || "No additional notes.",
-        "",
-        "The customer has confirmed the order information.",
-        "Please review the order and provide payment instructions.",
-        "",
-        "Foster Gaming"
-    ].join("\n");
+    const order = currentOrder;
+    let emailBody = "";
+    emailBody += "FOSTER GAMING - PAYMENT CONFIRMATION REQUEST\n\n";
+    emailBody += `Order Reference: ${order.reference}\n`;
+    emailBody += `Customer Name: ${order.customer.name}\n`;
+    emailBody += `Email: ${order.customer.email}\n`;
+    emailBody += `Phone: ${order.customer.phone || "Not provided"}\n`;
+    emailBody += `Country: ${order.customer.country}\n`;
+    emailBody += `Payment Method: ${order.payment}\n`;
+    emailBody += `Order Total: ${moneyUSD(order.subtotal)}\n\n`;
+    emailBody += "ORDERED ACCOUNTS:\n";
+    order.items.forEach((item,index) => {
+        emailBody +=
+            `${index+1}. ${item.id} | Level ${item.level} | ${moneyUSD(Number(item.price))}\n`;
+    });
+    emailBody += "\n";
+    emailBody += `Customer Note: ${order.customer.note || "None"}\n\n`;
+    emailBody += "PAYMENT REFERENCE / EVIDENCE:\n";
+    emailBody += "[PLEASE ADD YOUR PAYMENT TRANSACTION REFERENCE OR EVIDENCE HERE]\n\n";
+    emailBody += "I have completed or arranged payment for this order. Please review my payment and confirm the order.\n\n";
+    emailBody += "Thank you.";
     const subject =
         encodeURIComponent(
-            `Foster Gaming Order ${orderReference}`
+            `Payment Confirmation - ${order.reference}`
         );
     const body =
-        encodeURIComponent(message);
+        encodeURIComponent(emailBody);
     const mailto =
-        `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
-    const button =
-        document.getElementById("submitButton");
-    button.disabled = true;
-    /*
-       Save a local order record as a backup.
-       This is stored only in the customer's browser.
-    */
-    try{
-        const previousOrders =
-            JSON.parse(localStorage.getItem("foster_orders")||"[]");
-        previousOrders.push({
-            reference:orderReference,
-            date:new Date().toISOString(),
-            customerName:name,
-            customerEmail:email,
-            contactPlatform:platform,
-            contactValue:contact,
-            total:subtotal,
-            items:cart,
-            status:"Prepared - awaiting email submission"
-        });
-        localStorage.setItem(
-            "foster_orders",
-            JSON.stringify(previousOrders)
-        );
-    }catch(error){
-        console.warn("Local order backup could not be saved.",error);
-    }
-    /*
-       Keep the cart intact until the customer
-       has actually sent the email and the
-       order has been confirmed.
-    */
-    showToast(t.success);
+        `mailto:harishwilliams010@gmail.com?subject=${subject}&body=${body}`;
     window.location.href = mailto;
-    setTimeout(()=>{
-        button.disabled = false;
-    },3000);
+});
+/* =====================================================
+   THEME SWITCHER
+===================================================== */
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(theme) {
+    document.body.classList.toggle(
+        "dark",
+        theme === "dark"
+    );
+    themeToggle.textContent =
+        theme === "dark" ? "☀️" : "🌙";
+    localStorage.setItem("foster_theme",theme);
 }
-/* ==========================================
-   TOAST
-========================================== */
-function showToast(message){
-    const toast =
-        document.getElementById("toast");
-    toast.textContent = message;
-    toast.style.display = "block";
-    setTimeout(()=>{
-        toast.style.display = "none";
-    },3500);
+applyTheme(
+    localStorage.getItem("foster_theme") || "light"
+);
+themeToggle.addEventListener("click",() => {
+    const next =
+        document.body.classList.contains("dark")
+        ? "light"
+        : "dark";
+    applyTheme(next);
+});
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+const hamburger = document.getElementById("hamburger");
+const mobileMenu = document.getElementById("mobileMenu");
+hamburger.addEventListener("click",() => {
+    mobileMenu.classList.toggle("open");
+    hamburger.textContent =
+        mobileMenu.classList.contains("open")
+        ? "✕"
+        : "☰";
+});
+/* =====================================================
+   LANGUAGE PREFERENCE
+===================================================== */
+const languageSelect =
+    document.getElementById("languageSelect");
+const mobileLanguageSelect =
+    document.getElementById("mobileLanguageSelect");
+function setLanguage(language) {
+    const supported = [
+        "en","es","fr","de","pt","ar","it","zh"
+    ];
+    if (!supported.includes(language)) {
+        language = "en";
+    }
+    localStorage.setItem("foster_language",language);
+    languageSelect.value = language;
+    mobileLanguageSelect.value = language;
+    document.documentElement.lang = language;
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
 }
-/* ==========================================
-   BRAND LOGO
-========================================== */
-const logo =
-    document.getElementById("headerLogo");
-if(BRAND_LOGO_URL.startsWith("https://")){
-    logo.src = BRAND_LOGO_URL;
-}else{
-    logo.style.display = "none";
-}
-/* ==========================================
-   INITIALIZATION
-========================================== */
+setLanguage(
+    localStorage.getItem("foster_language") || "en"
+);
+languageSelect.addEventListener("change",event => {
+    setLanguage(event.target.value);
+});
+mobileLanguageSelect.addEventListener("change",event => {
+    setLanguage(event.target.value);
+});
+/* =====================================================
+   FOOTER YEAR
+===================================================== */
 document.getElementById("year").textContent =
     new Date().getFullYear();
-applyLanguage();
-renderCheckout();
-updateCartCount();
-/* Refresh cart if another tab changes it */
-window.addEventListener("storage",event=>{
-    if(event.key==="foster_cart"){
-        renderCheckout();
-    }
-});
+/* =====================================================
+   INITIALIZE
+===================================================== */
+if (cart.length === 0) {
+    document.getElementById("checkoutContent").style.display =
+        "none";
+    document.getElementById("emptyCart").style.display =
+        "block";
+} else {
+    renderOrder();
+    updatePaymentMethods();
+    updateLocalCurrency();
+    loadExchangeRates("USD");
+}
 </script>
 </body>
 </html>
