@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#e32636">
+<meta name="description" content="Contact Foster Gaming for Pokémon GO account enquiries, account swaps and customer support.">
 <title>Contact Us | Foster Gaming</title>
+
 <style>
 :root {
     --red:#e32636;
@@ -12,538 +13,635 @@
     --green:#159447;
     --bg:#f5f6f8;
     --card:#ffffff;
-    --text:#171717;
-    --muted:#707782;
+    --text:#202124;
+    --muted:#6b7280;
     --border:#e5e7eb;
-    --header:#ffffff;
-    --shadow:0 10px 30px rgba(0,0,0,.06);
 }
+
 body.dark {
-    --bg:#101114;
-    --card:#191b20;
+    --bg:#111318;
+    --card:#1b1e25;
     --text:#f5f5f5;
-    --muted:#a0a5af;
-    --border:#30333a;
-    --header:#191b20;
-    --shadow:0 10px 30px rgba(0,0,0,.2);
+    --muted:#a5aab5;
+    --border:#30343d;
 }
+
 * {
     margin:0;
     padding:0;
     box-sizing:border-box;
 }
+
+html {
+    scroll-behavior:smooth;
+}
+
 body {
     font-family:Arial,Helvetica,sans-serif;
     background:var(--bg);
     color:var(--text);
-    line-height:1.6;
-    transition:.25s;
+    line-height:1.7;
 }
+
 a {
     color:inherit;
     text-decoration:none;
 }
+
 button,input,textarea,select {
     font:inherit;
 }
-button {
-    cursor:pointer;
-}
+
 .container {
-    width:min(1150px,92%);
+    width:min(1160px,92%);
     margin:auto;
 }
+
 /* HEADER */
+
 header {
-    background:var(--header);
+    background:var(--card);
     border-bottom:1px solid var(--border);
     position:sticky;
     top:0;
     z-index:1000;
 }
-.navbar {
-    min-height:75px;
+
+.header-inner {
+    min-height:76px;
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:20px;
 }
-.logo {
+
+.brand {
     display:flex;
     align-items:center;
     gap:10px;
-    font-size:21px;
-    font-weight:900;
-    color:var(--text);
+    flex-shrink:0;
 }
-.logo img {
-    width:42px;
-    height:42px;
+
+.brand img {
+    width:48px;
+    height:48px;
     object-fit:contain;
 }
-.logo span {
+
+.brand-name {
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:-.6px;
+}
+
+.brand-name span {
     color:var(--red);
 }
-.nav-links {
+
+nav {
     display:flex;
     align-items:center;
     gap:22px;
 }
-.nav-links a {
-    font-size:14px;
+
+nav a {
+    font-size:13px;
     font-weight:700;
     color:var(--muted);
-    transition:.2s;
 }
-.nav-links a:hover,
-.nav-links a.active {
+
+nav a:hover,
+nav a.active {
     color:var(--red);
 }
-.nav-actions {
+
+.header-actions {
     display:flex;
     align-items:center;
     gap:10px;
 }
-.icon-btn {
-    background:var(--bg);
+
+.header-select,
+.icon-button {
     border:1px solid var(--border);
+    background:var(--bg);
     color:var(--text);
-    padding:9px 11px;
     border-radius:9px;
+    padding:9px 10px;
+}
+
+.icon-button {
+    min-width:39px;
+    position:relative;
     font-size:17px;
 }
-.cart-link {
-    position:relative;
-    background:var(--red);
-    color:white;
-    padding:10px 13px;
-    border-radius:9px;
-    font-size:14px;
-    font-weight:bold;
-}
+
 .cart-count {
     position:absolute;
-    top:-8px;
-    right:-8px;
-    background:var(--green);
+    top:-7px;
+    right:-7px;
+    background:var(--red);
     color:white;
     font-size:10px;
-    min-width:19px;
-    height:19px;
+    font-weight:800;
+    min-width:18px;
+    height:18px;
     border-radius:50%;
     display:grid;
     place-items:center;
-    padding:2px;
 }
-select {
-    background:var(--bg);
-    color:var(--text);
-    border:1px solid var(--border);
-    border-radius:8px;
-    padding:9px 7px;
-    max-width:105px;
-}
-.menu-btn {
+
+.menu-toggle {
     display:none;
-}
-/* MOBILE MENU */
-.mobile-menu {
-    display:none;
-    background:var(--card);
-    border-top:1px solid var(--border);
-    padding:15px 4%;
-}
-.mobile-menu.open {
-    display:grid;
-    gap:13px;
-}
-.mobile-menu a {
+    border:0;
+    background:transparent;
     color:var(--text);
-    font-weight:bold;
-    padding:5px 0;
+    font-size:25px;
 }
+
 /* HERO */
+
 .hero {
-    padding:85px 0 75px;
-    text-align:center;
-    background:linear-gradient(135deg,#171717,#303030);
+    background:linear-gradient(120deg,#111,#292929 65%,#641b23);
     color:white;
-    position:relative;
-    overflow:hidden;
-}
-.hero::before {
-    content:"";
-    position:absolute;
-    width:350px;
-    height:350px;
-    background:rgba(227,38,54,.2);
-    border-radius:50%;
-    top:-180px;
-    right:-70px;
-}
-.hero-content {
-    position:relative;
-    z-index:1;
-}
-.hero-label {
-    display:inline-block;
-    background:rgba(227,38,54,.17);
-    color:#ff6672;
-    padding:7px 16px;
-    border-radius:30px;
-    font-size:12px;
-    font-weight:bold;
-    margin-bottom:18px;
-}
-.hero h1 {
-    font-size:clamp(34px,6vw,55px);
-    line-height:1.15;
-    margin-bottom:17px;
-}
-.hero p {
-    max-width:620px;
-    margin:auto;
-    color:#d0d0d0;
-    font-size:16px;
-}
-/* CONTACT CONTENT */
-.contact-section {
-    padding:75px 0;
-}
-.section-heading {
+    padding:85px 0;
     text-align:center;
-    margin-bottom:42px;
 }
+
+.hero .eyebrow {
+    color:#ff9aa3;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.hero h1 {
+    font-size:clamp(35px,6vw,54px);
+    line-height:1.15;
+    margin-bottom:16px;
+}
+
+.hero h1 span {
+    color:#ff4656;
+}
+
+.hero p {
+    color:#ddd;
+    max-width:650px;
+    margin:auto;
+    font-size:15px;
+}
+
+/* GENERAL */
+
+.section {
+    padding:65px 0;
+}
+
+.section-heading {
+    margin-bottom:28px;
+}
+
+.section-label {
+    color:var(--red);
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:8px;
+}
+
 .section-heading h2 {
     font-size:30px;
-    margin-bottom:9px;
+    line-height:1.25;
 }
+
 .section-heading p {
     color:var(--muted);
+    font-size:14px;
+    margin-top:10px;
 }
+
+/* CONTACT LAYOUT */
+
 .contact-grid {
     display:grid;
     grid-template-columns:.85fr 1.15fr;
-    gap:25px;
+    gap:28px;
     align-items:start;
 }
-.contact-info {
-    display:grid;
-    gap:17px;
-}
-.info-card {
+
+.contact-card,
+.form-card {
     background:var(--card);
     border:1px solid var(--border);
-    border-radius:15px;
-    padding:23px;
-    box-shadow:var(--shadow);
-    display:flex;
-    gap:16px;
-    align-items:flex-start;
+    border-radius:16px;
+    padding:28px;
 }
-.info-icon {
-    width:48px;
-    height:48px;
-    flex-shrink:0;
+
+.contact-card h2,
+.form-card h2 {
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.contact-card > p,
+.form-intro {
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:23px;
+}
+
+.contact-method {
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:16px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.contact-method:last-child {
+    border-bottom:0;
+}
+
+.contact-icon {
+    width:43px;
+    height:43px;
+    min-width:43px;
+    border-radius:11px;
     background:rgba(227,38,54,.1);
     color:var(--red);
     display:grid;
     place-items:center;
-    border-radius:12px;
-    font-size:22px;
+    font-size:20px;
 }
-.info-card h3 {
-    font-size:16px;
-    margin-bottom:5px;
+
+.contact-method h3 {
+    font-size:14px;
+    margin-bottom:3px;
 }
-.info-card p {
+
+.contact-method p,
+.contact-method a {
     color:var(--muted);
     font-size:13px;
-    margin-bottom:5px;
+    overflow-wrap:anywhere;
 }
-.info-card a {
+
+.contact-method a:hover {
     color:var(--red);
-    font-weight:bold;
-    font-size:14px;
-    word-break:break-word;
 }
-.social-card {
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:15px;
-    padding:23px;
-    box-shadow:var(--shadow);
-}
-.social-card h3 {
-    margin-bottom:14px;
-}
+
+/* SOCIAL */
+
 .social-links {
     display:flex;
     flex-wrap:wrap;
-    gap:9px;
+    gap:10px;
+    margin-top:20px;
 }
-.social-links a {
-    background:var(--bg);
-    border:1px solid var(--border);
+
+.social-link {
     padding:9px 13px;
+    border:1px solid var(--border);
     border-radius:8px;
     font-size:12px;
-    font-weight:bold;
-    transition:.2s;
+    font-weight:800;
+    background:var(--bg);
 }
-.social-links a:hover {
-    background:var(--red);
-    color:white;
+
+.social-link:hover {
     border-color:var(--red);
+    color:var(--red);
 }
+
 /* FORM */
-.contact-form {
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:17px;
-    padding:30px;
-    box-shadow:var(--shadow);
-}
-.contact-form h2 {
-    font-size:24px;
-    margin-bottom:7px;
-}
-.form-intro {
-    color:var(--muted);
-    font-size:13px;
-    margin-bottom:25px;
-}
+
 .form-group {
-    margin-bottom:18px;
+    margin-bottom:17px;
 }
+
 .form-group label {
     display:block;
     font-size:13px;
-    font-weight:bold;
+    font-weight:800;
     margin-bottom:7px;
 }
+
 .form-group input,
-.form-group textarea {
+.form-group textarea,
+.form-group select {
     width:100%;
-    padding:13px 14px;
+    padding:12px 13px;
     border:1px solid var(--border);
     background:var(--bg);
     color:var(--text);
-    border-radius:9px;
+    border-radius:8px;
     outline:none;
-    transition:.2s;
+    font-size:14px;
 }
+
 .form-group input:focus,
-.form-group textarea:focus {
+.form-group textarea:focus,
+.form-group select:focus {
     border-color:var(--red);
-    box-shadow:0 0 0 3px rgba(227,38,54,.1);
 }
+
 .form-group textarea {
     min-height:145px;
     resize:vertical;
 }
-.submit-btn {
+
+.form-row {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.submit-button {
     width:100%;
-    border:none;
+    border:0;
     background:var(--red);
     color:white;
     padding:14px;
     border-radius:9px;
-    font-weight:bold;
-    font-size:15px;
+    font-weight:900;
+    cursor:pointer;
     transition:.2s;
 }
-.submit-btn:hover {
+
+.submit-button:hover {
     background:var(--red-dark);
-    transform:translateY(-2px);
 }
+
 .form-note {
-    color:var(--muted);
-    font-size:12px;
     margin-top:13px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.form-status {
+    display:none;
+    margin-top:15px;
+    padding:12px;
+    border-radius:8px;
+    background:rgba(21,148,71,.1);
+    color:var(--green);
+    font-size:13px;
+}
+
+/* FAQ */
+
+.faq-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:17px;
+}
+
+.faq-card {
+    padding:22px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+
+.faq-card h3 {
+    font-size:15px;
+    margin-bottom:8px;
+}
+
+.faq-card p {
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* CTA */
+
+.cta {
+    background:linear-gradient(120deg,#171717,#292929);
+    color:white;
+    padding:45px 25px;
+    border-radius:17px;
     text-align:center;
 }
-.status-message {
-    display:none;
-    padding:13px;
-    margin-top:15px;
-    border-radius:9px;
+
+.cta h2 {
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.cta p {
+    color:#ccc;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.cta a {
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:8px;
+    background:var(--red);
+    color:white;
     font-size:13px;
-    line-height:1.5;
+    font-weight:900;
 }
-.status-message.show {
-    display:block;
-}
-.status-message.success {
-    background:rgba(21,148,71,.12);
-    color:var(--green);
-}
-.status-message.error {
-    background:rgba(227,38,54,.12);
-    color:var(--red);
-}
+
 /* FOOTER */
+
 footer {
-    background:#111;
+    background:#101010;
     color:white;
     padding:55px 0 20px;
-    margin-top:20px;
+    margin-top:65px;
 }
+
 .footer-grid {
     display:grid;
-    grid-template-columns:1.5fr 1fr 1fr;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
     gap:35px;
-    padding-bottom:35px;
+    margin-bottom:40px;
 }
+
 .footer-brand {
-    font-size:23px;
+    font-size:22px;
     font-weight:900;
     margin-bottom:12px;
 }
+
 .footer-brand span {
     color:var(--red);
 }
-.footer-grid p {
+
+.footer-about {
     color:#aaa;
     font-size:13px;
-    max-width:340px;
+    max-width:290px;
 }
-.footer-grid h3 {
-    font-size:15px;
+
+footer h4 {
+    font-size:14px;
     margin-bottom:15px;
 }
+
 .footer-links {
-    display:grid;
+    display:flex;
+    flex-direction:column;
     gap:10px;
 }
+
 .footer-links a {
     color:#aaa;
     font-size:13px;
 }
+
 .footer-links a:hover {
     color:white;
 }
+
 .footer-bottom {
-    border-top:1px solid #333;
+    border-top:1px solid #303030;
     padding-top:20px;
     display:flex;
     justify-content:space-between;
-    gap:15px;
     flex-wrap:wrap;
-    color:#aaa;
-    font-size:12px;
+    gap:12px;
+    color:#999;
+    font-size:11px;
 }
-.developer {
-    color:white;
-    font-weight:bold;
+
+.developer-credit {
+    color:#ddd;
+    font-weight:800;
+    letter-spacing:.5px;
 }
-.developer span {
-    color:var(--red);
-}
-/* RTL */
-body.rtl {
-    direction:rtl;
-    text-align:right;
-}
-body.rtl .navbar,
-body.rtl .nav-actions,
-body.rtl .info-card,
-body.rtl .footer-bottom {
-    direction:rtl;
-}
-body.rtl .cart-count {
-    right:auto;
-    left:-8px;
-}
-body.rtl .info-card {
-    text-align:right;
-}
+
 /* RESPONSIVE */
-@media(max-width:950px) {
-    .nav-links {
-        gap:12px;
+
+@media(max-width:1000px) {
+    nav {
+        gap:13px;
     }
-    .nav-links a {
+
+    nav a {
         font-size:12px;
     }
-}
-@media(max-width:780px) {
-    .nav-links {
-        display:none;
+
+    .header-select {
+        max-width:90px;
+        font-size:11px;
     }
-    .menu-btn {
+
+    .footer-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:800px) {
+    .menu-toggle {
         display:block;
     }
-    .navbar {
-        min-height:68px;
+
+    nav {
+        display:none;
+        position:absolute;
+        top:76px;
+        left:0;
+        right:0;
+        background:var(--card);
+        border-bottom:1px solid var(--border);
+        padding:20px 4%;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:17px;
     }
+
+    nav.open {
+        display:flex;
+    }
+
     .contact-grid {
         grid-template-columns:1fr;
     }
-    .footer-grid {
-        grid-template-columns:1fr 1fr;
-    }
-    .footer-grid > div:first-child {
-        grid-column:1/-1;
-    }
 }
-@media(max-width:480px) {
-    .nav-actions {
-        gap:6px;
+
+@media(max-width:540px) {
+    .header-select {
+        padding:7px 5px;
+        max-width:76px;
     }
-    select {
-        max-width:82px;
-        font-size:11px;
+
+    .brand-name {
+        font-size:16px;
     }
-    .icon-btn {
-        padding:8px;
+
+    .brand img {
+        width:40px;
+        height:40px;
     }
-    .logo {
-        font-size:17px;
-    }
-    .logo img {
-        width:34px;
-        height:34px;
-    }
-    .cart-link {
-        padding:9px;
-        font-size:12px;
-    }
+
     .hero {
         padding:65px 0;
     }
-    .contact-section {
-        padding:55px 0;
+
+    .section {
+        padding:45px 0;
     }
-    .contact-form {
+
+    .contact-card,
+    .form-card {
         padding:21px;
     }
-    .footer-grid {
+
+    .form-row,
+    .faq-grid {
         grid-template-columns:1fr;
     }
-    .footer-grid > div:first-child {
-        grid-column:auto;
+
+    .footer-grid {
+        grid-template-columns:1fr 1fr;
+        gap:25px 15px;
     }
+
+    .footer-bottom {
+        flex-direction:column;
+    }
+}
+
+[dir="rtl"] {
+    direction:rtl;
+    text-align:right;
+}
+
+[dir="rtl"] .contact-method {
+    flex-direction:row-reverse;
 }
 </style>
 </head>
+
 <body>
+
 <header>
-    <div class="container navbar">
-        <a href="index.html" class="logo">
-            <img id="brandLogo" src="" alt="Foster Gaming Logo" style="display:none">
-            <span id="logoFallback">FOSTER <span>GAMING</span></span>
+    <div class="container header-inner">
+
+        <a href="index.html" class="brand">
+            <img src="D5F4AEFF-E655-4BDB-A114-BF5AAE8E7A1D.png" alt="Foster Gaming Logo">
+            <div class="brand-name">FOSTER <span>GAMING</span></div>
         </a>
-        <nav class="nav-links">
+
+        <nav id="mainNav">
             <a href="index.html" data-i18n="home">Home</a>
-            <a href="accounts.html" data-i18n="accounts">Accounts</a>
+            <a href="accounts.html" data-i18n="accounts">Available Accounts</a>
             <a href="blog.html" data-i18n="blog">Blog</a>
             <a href="about.html" data-i18n="about">About</a>
-            <a href="reviews.html" data-i18n="reviews">Reviews</a>
             <a href="contact.html" class="active" data-i18n="contact">Contact</a>
+            <a href="reviews.html" data-i18n="reviews">Reviews</a>
         </nav>
-        <div class="nav-actions">
-            <select id="languageSelect" aria-label="Language">
+
+        <div class="header-actions">
+
+            <select class="header-select" id="languageSelect" aria-label="Select language">
                 <option value="en">EN</option>
                 <option value="es">ES</option>
                 <option value="fr">FR</option>
@@ -553,659 +651,921 @@ body.rtl .info-card {
                 <option value="it">IT</option>
                 <option value="zh">中文</option>
             </select>
-            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
-            <a href="cart.html" class="cart-link">
-                🛒 <span data-i18n="cart">Cart</span>
+
+            <button class="icon-button" id="themeToggle" aria-label="Toggle theme">🌙</button>
+
+            <a href="cart.html" class="icon-button" aria-label="Shopping cart">
+                🛒
                 <span class="cart-count" id="cartCount">0</span>
             </a>
-            <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
         </div>
     </div>
-    <nav class="mobile-menu" id="mobileMenu">
-        <a href="index.html" data-i18n="home">Home</a>
-        <a href="accounts.html" data-i18n="accounts">Accounts</a>
-        <a href="blog.html" data-i18n="blog">Blog</a>
-        <a href="about.html" data-i18n="about">About</a>
-        <a href="reviews.html" data-i18n="reviews">Reviews</a>
-        <a href="contact.html" data-i18n="contact">Contact</a>
-    </nav>
 </header>
+
+
+<!-- HERO -->
+
 <section class="hero">
-    <div class="container hero-content">
-        <span class="hero-label" data-i18n="heroLabel">WE ARE HERE TO HELP</span>
-        <h1 data-i18n="heroTitle">Get In Touch With Us</h1>
-        <p data-i18n="heroText">
-            Have a question about an account, a purchase, or a possible swap?
-            Contact Foster Gaming and let us know how we can help.
+    <div class="container">
+
+        <div class="eyebrow" data-i18n="eyebrow">We're Here to Help</div>
+
+        <h1 data-i18n="heroTitle">
+            Contact <span>Foster Gaming</span>
+        </h1>
+
+        <p data-i18n="heroDescription">
+            Have a question about an account, an order or a possible swap? Reach out to us through any of our contact channels.
         </p>
+
     </div>
 </section>
-<main class="contact-section">
+
+
+<!-- CONTACT CONTENT -->
+
+<section class="section">
     <div class="container">
-        <div class="section-heading">
-            <h2 data-i18n="sectionTitle">Let's Talk</h2>
-            <p data-i18n="sectionText">Choose your preferred way to reach our team.</p>
-        </div>
+
         <div class="contact-grid">
-            <div class="contact-info">
-                <div class="info-card">
-                    <div class="info-icon">✉️</div>
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-card">
+
+                <h2 data-i18n="infoHeading">Get in Touch</h2>
+
+                <p data-i18n="infoDescription">
+                    Choose a contact channel that works best for you. We're happy to receive account enquiries and order questions.
+                </p>
+
+                <div class="contact-method">
+                    <div class="contact-icon">✉️</div>
                     <div>
-                        <h3 data-i18n="emailTitle">Email Us</h3>
-                        <p data-i18n="emailDescription">For questions, orders and business enquiries.</p>
+                        <h3 data-i18n="emailLabel">Email Address</h3>
                         <a href="mailto:harishwilliams010@gmail.com">
                             harishwilliams010@gmail.com
                         </a>
                     </div>
                 </div>
-                <div class="info-card">
-                    <div class="info-icon">💬</div>
+
+                <div class="contact-method">
+                    <div class="contact-icon">🎵</div>
                     <div>
-                        <h3 data-i18n="discordTitle">Discord Community</h3>
-                        <p data-i18n="discordDescription">Connect with us through our Discord server.</p>
-                        <a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener noreferrer" data-i18n="joinDiscord">
-                            Join Our Discord
+                        <h3>TikTok</h3>
+                        <p>
+                            <a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener noreferrer">
+                                @williamfoster83
+                            </a>
+                        </p>
+                        <p>
+                            <a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener noreferrer">
+                                @fostergames5
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <div class="contact-icon">👻</div>
+                    <div>
+                        <h3>Snapchat</h3>
+                        <a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener noreferrer">
+                            Connect with Foster Gaming
                         </a>
                     </div>
                 </div>
-                <div class="info-card">
-                    <div class="info-icon">👻</div>
+
+                <div class="contact-method">
+                    <div class="contact-icon">💬</div>
                     <div>
-                        <h3 data-i18n="snapTitle">Snapchat</h3>
-                        <p data-i18n="snapDescription">Reach us directly on Snapchat.</p>
-                        <a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener noreferrer" data-i18n="openSnap">
-                            Open Snapchat
+                        <h3>Discord</h3>
+                        <a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener noreferrer">
+                            Join our Discord community
                         </a>
                     </div>
                 </div>
-                <div class="social-card">
-                    <h3 data-i18n="followTitle">Follow Foster Gaming</h3>
-                    <div class="social-links">
-                        <a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener noreferrer">TikTok 1</a>
-                        <a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener noreferrer">TikTok 2</a>
-                        <a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener noreferrer">Snapchat</a>
-                        <a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener noreferrer">Discord</a>
-                    </div>
+
+                <div class="social-links">
+
+                    <a class="social-link" href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener noreferrer">
+                        TikTok 1
+                    </a>
+
+                    <a class="social-link" href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener noreferrer">
+                        TikTok 2
+                    </a>
+
+                    <a class="social-link" href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener noreferrer">
+                        Snapchat
+                    </a>
+
+                    <a class="social-link" href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener noreferrer">
+                        Discord
+                    </a>
+
                 </div>
+
             </div>
-            <form class="contact-form" id="contactForm">
-                <h2 data-i18n="formTitle">Send Us a Message</h2>
-                <p class="form-intro" data-i18n="formIntro">
-                    Fill in the details below. Your email application will open with your message prepared.
+
+
+            <!-- CONTACT FORM -->
+
+            <div class="form-card">
+
+                <h2 data-i18n="formHeading">Send Us a Message</h2>
+
+                <p class="form-intro" data-i18n="formDescription">
+                    Complete the form below. Your email application will open with your message prepared for sending.
                 </p>
-                <div class="form-group">
-                    <label for="name" data-i18n="nameLabel">Full Name</label>
-                    <input
-                        type="text"
-                        id="name"
-                        required
-                        maxlength="100"
-                        autocomplete="name"
-                        placeholder="Enter your full name"
-                        data-i18n-placeholder="namePlaceholder">
-                </div>
-                <div class="form-group">
-                    <label for="email" data-i18n="emailLabel">Email Address</label>
-                    <input
-                        type="email"
-                        id="email"
-                        required
-                        maxlength="150"
-                        autocomplete="email"
-                        placeholder="Enter your email address"
-                        data-i18n-placeholder="emailPlaceholder">
-                </div>
-                <div class="form-group">
-                    <label for="subject" data-i18n="subjectLabel">Subject</label>
-                    <input
-                        type="text"
-                        id="subject"
-                        required
-                        maxlength="150"
-                        placeholder="What is your message about?"
-                        data-i18n-placeholder="subjectPlaceholder">
-                </div>
-                <div class="form-group">
-                    <label for="message" data-i18n="messageLabel">Your Message</label>
-                    <textarea
-                        id="message"
-                        required
-                        maxlength="5000"
-                        placeholder="Write your message here..."
-                        data-i18n-placeholder="messagePlaceholder"></textarea>
-                </div>
-                <button type="submit" class="submit-btn" data-i18n="sendButton">
-                    Send Message →
-                </button>
-                <p class="form-note" data-i18n="formNote">
-                    This form opens your email application. You must send the email from there.
-                </p>
-                <div class="status-message" id="formStatus" role="status" aria-live="polite"></div>
-            </form>
+
+                <form id="contactForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="name" data-i18n="nameLabel">Full Name *</label>
+                            <input
+                                type="text"
+                                id="name"
+                                required
+                                maxlength="100"
+                                placeholder="Your name"
+                                data-placeholder="namePlaceholder"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" data-i18n="emailFieldLabel">Email Address *</label>
+                            <input
+                                type="email"
+                                id="email"
+                                required
+                                maxlength="150"
+                                placeholder="you@example.com"
+                                data-placeholder="emailPlaceholder"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" data-i18n="subjectLabel">Subject *</label>
+
+                        <select id="subject" required>
+                            <option value="" data-i18n="subjectChoose">Choose a subject</option>
+                            <option value="Account Enquiry" data-i18n="subjectAccount">Account Enquiry</option>
+                            <option value="Order Support" data-i18n="subjectOrder">Order Support</option>
+                            <option value="Account Swap" data-i18n="subjectSwap">Account Swap</option>
+                            <option value="Payment Question" data-i18n="subjectPayment">Payment Question</option>
+                            <option value="Other" data-i18n="subjectOther">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" data-i18n="messageLabel">Your Message *</label>
+
+                        <textarea
+                            id="message"
+                            required
+                            maxlength="4000"
+                            placeholder="Write your message here..."
+                            data-placeholder="messagePlaceholder"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button" data-i18n="sendButton">
+                        Prepare Email Message
+                    </button>
+
+                    <div class="form-status" id="formStatus" role="status">
+                        Your email application should open with your message prepared. Please review and send it.
+                    </div>
+
+                    <p class="form-note" data-i18n="formNote">
+                        This website does not automatically send messages. You must send the prepared email from your own email application.
+                    </p>
+
+                </form>
+
+            </div>
+
         </div>
+
     </div>
-</main>
+</section>
+
+
+<!-- FAQ -->
+
+<section class="section" style="padding-top:0;">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label" data-i18n="faqLabel">Need More Information?</div>
+            <h2 data-i18n="faqHeading">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-grid">
+
+            <div class="faq-card">
+                <h3 data-i18n="faq1Title">How can I enquire about an account?</h3>
+                <p data-i18n="faq1Text">
+                    Visit the Available Accounts page, select an account and contact us with its account ID.
+                </p>
+            </div>
+
+            <div class="faq-card">
+                <h3 data-i18n="faq2Title">Can I request an account swap?</h3>
+                <p data-i18n="faq2Text">
+                    Yes. Contact us with details of the account you want to swap and the account you are interested in.
+                </p>
+            </div>
+
+            <div class="faq-card">
+                <h3 data-i18n="faq3Title">How are orders reviewed?</h3>
+                <p data-i18n="faq3Text">
+                    Orders and payment information are reviewed manually before delivery is arranged.
+                </p>
+            </div>
+
+            <div class="faq-card">
+                <h3 data-i18n="faq4Title">When will I receive my account?</h3>
+                <p data-i18n="faq4Text">
+                    Account delivery details are provided after the order and payment review process is completed.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CTA -->
+
+<section class="section" style="padding-top:0;">
+    <div class="container">
+
+        <div class="cta">
+
+            <h2 data-i18n="ctaHeading">Looking for a Pokémon GO Account?</h2>
+
+            <p data-i18n="ctaText">
+                Browse our available listings and find an account that matches your interests.
+            </p>
+
+            <a href="accounts.html" data-i18n="ctaButton">
+                Explore Available Accounts
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
 <footer>
     <div class="container">
+
         <div class="footer-grid">
+
             <div>
                 <div class="footer-brand">FOSTER <span>GAMING</span></div>
-                <p data-i18n="footerDescription">
-                    Your destination for premium Pokémon GO accounts, account trading and gaming services.
+
+                <p class="footer-about" data-i18n="footerDescription">
+                    Your destination for premium Pokémon GO accounts, account swaps and gaming support.
                 </p>
             </div>
+
             <div>
-                <h3 data-i18n="quickLinks">Quick Links</h3>
+                <h4 data-i18n="quickLinks">Quick Links</h4>
+
                 <div class="footer-links">
                     <a href="index.html" data-i18n="home">Home</a>
-                    <a href="accounts.html" data-i18n="accounts">Accounts</a>
+                    <a href="accounts.html" data-i18n="accounts">Available Accounts</a>
                     <a href="blog.html" data-i18n="blog">Blog</a>
-                    <a href="about.html" data-i18n="about">About</a>
-                    <a href="reviews.html" data-i18n="reviews">Reviews</a>
-                    <a href="contact.html" data-i18n="contact">Contact</a>
+                    <a href="about.html" data-i18n="about">About Us</a>
                 </div>
             </div>
+
             <div>
-                <h3 data-i18n="connect">Connect With Us</h3>
+                <h4 data-i18n="support">Support</h4>
+
                 <div class="footer-links">
-                    <a href="mailto:harishwilliams010@gmail.com">Email</a>
+                    <a href="contact.html" data-i18n="contact">Contact</a>
+                    <a href="reviews.html" data-i18n="reviews">Customer Reviews</a>
+                    <a href="cart.html" data-i18n="cart">Shopping Cart</a>
+                    <a href="checkout.html" data-i18n="checkout">Checkout</a>
+                </div>
+            </div>
+
+            <div>
+                <h4 data-i18n="connect">Connect With Us</h4>
+
+                <div class="footer-links">
                     <a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener noreferrer">TikTok 1</a>
                     <a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener noreferrer">TikTok 2</a>
                     <a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener noreferrer">Snapchat</a>
                     <a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener noreferrer">Discord</a>
+                    <a href="mailto:harishwilliams010@gmail.com">Email Us</a>
                 </div>
             </div>
+
         </div>
+
         <div class="footer-bottom">
-            <span>© <span id="year"></span> Foster Gaming. <span data-i18n="rights">All rights reserved.</span></span>
-            <span class="developer">Developed by <span>BITBRIDGE TECHNOLOGIES INC</span></span>
+            <span>© <span id="year"></span> Foster Gaming. All rights reserved.</span>
+            <span class="developer-credit">Developed by BITBRIDGE TECHNOLOGIES INC</span>
         </div>
+
     </div>
 </footer>
+
+
 <script>
-/* ================================
-   BRAND CONFIGURATION
-================================ */
-const BRAND_LOGO_URL = "REPLACE_WITH_YOUR_RAW_GITHUB_LOGO_URL";
-const BUSINESS_EMAIL = "harishwilliams010@gmail.com";
-/* ================================
-   TRANSLATIONS
-================================ */
-const translations = {
-en: {
-    home:"Home",accounts:"Accounts",blog:"Blog",about:"About",
-    reviews:"Reviews",contact:"Contact",cart:"Cart",
-    heroLabel:"WE ARE HERE TO HELP",
-    heroTitle:"Get In Touch With Us",
-    heroText:"Have a question about an account, a purchase, or a possible swap? Contact Foster Gaming and let us know how we can help.",
-    sectionTitle:"Let's Talk",
-    sectionText:"Choose your preferred way to reach our team.",
-    emailTitle:"Email Us",
-    emailDescription:"For questions, orders and business enquiries.",
-    discordTitle:"Discord Community",
-    discordDescription:"Connect with us through our Discord server.",
-    joinDiscord:"Join Our Discord",
-    snapTitle:"Snapchat",
-    snapDescription:"Reach us directly on Snapchat.",
-    openSnap:"Open Snapchat",
-    followTitle:"Follow Foster Gaming",
-    formTitle:"Send Us a Message",
-    formIntro:"Fill in the details below. Your email application will open with your message prepared.",
-    nameLabel:"Full Name",
-    emailLabel:"Email Address",
-    subjectLabel:"Subject",
-    messageLabel:"Your Message",
-    namePlaceholder:"Enter your full name",
-    emailPlaceholder:"Enter your email address",
-    subjectPlaceholder:"What is your message about?",
-    messagePlaceholder:"Write your message here...",
-    sendButton:"Send Message →",
-    formNote:"This form opens your email application. You must send the email from there.",
-    errorMessage:"Please complete all fields with valid information.",
-    successMessage:"Your email application should now open with your message prepared. Review it and press Send to contact us.",
-    footerDescription:"Your destination for premium Pokémon GO accounts, account trading and gaming services.",
-    quickLinks:"Quick Links",
-    connect:"Connect With Us",
-    rights:"All rights reserved."
-},
-es: {
-    home:"Inicio",accounts:"Cuentas",blog:"Blog",about:"Nosotros",
-    reviews:"Reseñas",contact:"Contacto",cart:"Carrito",
-    heroLabel:"ESTAMOS AQUÍ PARA AYUDAR",
-    heroTitle:"Ponte en Contacto",
-    heroText:"¿Tienes preguntas sobre una cuenta, una compra o un intercambio? Contacta con Foster Gaming y cuéntanos cómo podemos ayudarte.",
-    sectionTitle:"Hablemos",
-    sectionText:"Elige tu forma preferida de contactar con nuestro equipo.",
-    emailTitle:"Envíanos un correo",
-    emailDescription:"Para preguntas, pedidos y consultas comerciales.",
-    discordTitle:"Comunidad de Discord",
-    discordDescription:"Conéctate con nosotros a través de Discord.",
-    joinDiscord:"Únete a Discord",
-    snapTitle:"Snapchat",
-    snapDescription:"Contáctanos directamente por Snapchat.",
-    openSnap:"Abrir Snapchat",
-    followTitle:"Sigue a Foster Gaming",
-    formTitle:"Envíanos un mensaje",
-    formIntro:"Completa los datos. Tu aplicación de correo se abrirá con el mensaje preparado.",
-    nameLabel:"Nombre completo",
-    emailLabel:"Correo electrónico",
-    subjectLabel:"Asunto",
-    messageLabel:"Tu mensaje",
-    namePlaceholder:"Escribe tu nombre completo",
-    emailPlaceholder:"Escribe tu correo electrónico",
-    subjectPlaceholder:"¿Sobre qué trata tu mensaje?",
-    messagePlaceholder:"Escribe tu mensaje aquí...",
-    sendButton:"Enviar mensaje →",
-    formNote:"Este formulario abre tu aplicación de correo. Debes enviar el correo desde allí.",
-    errorMessage:"Completa todos los campos con información válida.",
-    successMessage:"Tu aplicación de correo debería abrirse con el mensaje preparado. Revísalo y pulsa Enviar.",
-    footerDescription:"Tu destino para cuentas premium de Pokémon GO, intercambios y servicios de videojuegos.",
-    quickLinks:"Enlaces rápidos",
-    connect:"Conéctate con nosotros",
-    rights:"Todos los derechos reservados."
-},
-fr: {
-    home:"Accueil",accounts:"Comptes",blog:"Blog",about:"À propos",
-    reviews:"Avis",contact:"Contact",cart:"Panier",
-    heroLabel:"NOUS SOMMES LÀ POUR VOUS AIDER",
-    heroTitle:"Contactez-Nous",
-    heroText:"Une question sur un compte, un achat ou un échange ? Contactez Foster Gaming pour nous expliquer comment nous pouvons vous aider.",
-    sectionTitle:"Parlons-en",
-    sectionText:"Choisissez votre moyen préféré pour contacter notre équipe.",
-    emailTitle:"Envoyez-nous un e-mail",
-    emailDescription:"Pour les questions, commandes et demandes professionnelles.",
-    discordTitle:"Communauté Discord",
-    discordDescription:"Connectez-vous avec nous sur notre serveur Discord.",
-    joinDiscord:"Rejoindre Discord",
-    snapTitle:"Snapchat",
-    snapDescription:"Contactez-nous directement sur Snapchat.",
-    openSnap:"Ouvrir Snapchat",
-    followTitle:"Suivez Foster Gaming",
-    formTitle:"Envoyez-nous un message",
-    formIntro:"Remplissez les informations. Votre application de messagerie s'ouvrira avec votre message préparé.",
-    nameLabel:"Nom complet",
-    emailLabel:"Adresse e-mail",
-    subjectLabel:"Sujet",
-    messageLabel:"Votre message",
-    namePlaceholder:"Entrez votre nom complet",
-    emailPlaceholder:"Entrez votre adresse e-mail",
-    subjectPlaceholder:"Quel est le sujet de votre message ?",
-    messagePlaceholder:"Écrivez votre message ici...",
-    sendButton:"Envoyer le message →",
-    formNote:"Ce formulaire ouvre votre application de messagerie. Vous devez envoyer l'e-mail depuis celle-ci.",
-    errorMessage:"Veuillez remplir tous les champs avec des informations valides.",
-    successMessage:"Votre application de messagerie devrait s'ouvrir avec votre message préparé. Vérifiez-le puis appuyez sur Envoyer.",
-    footerDescription:"Votre destination pour les comptes Pokémon GO premium, les échanges et les services de jeu.",
-    quickLinks:"Liens rapides",
-    connect:"Contactez-nous",
-    rights:"Tous droits réservés."
-},
-de: {
-    home:"Startseite",accounts:"Konten",blog:"Blog",about:"Über uns",
-    reviews:"Bewertungen",contact:"Kontakt",cart:"Warenkorb",
-    heroLabel:"WIR SIND FÜR SIE DA",
-    heroTitle:"Kontaktieren Sie Uns",
-    heroText:"Haben Sie eine Frage zu einem Konto, einem Kauf oder einem Tausch? Kontaktieren Sie Foster Gaming.",
-    sectionTitle:"Sprechen wir",
-    sectionText:"Wählen Sie Ihre bevorzugte Kontaktmöglichkeit.",
-    emailTitle:"E-Mail senden",
-    emailDescription:"Für Fragen, Bestellungen und geschäftliche Anfragen.",
-    discordTitle:"Discord-Community",
-    discordDescription:"Verbinden Sie sich über unseren Discord-Server mit uns.",
-    joinDiscord:"Discord beitreten",
-    snapTitle:"Snapchat",
-    snapDescription:"Kontaktieren Sie uns direkt über Snapchat.",
-    openSnap:"Snapchat öffnen",
-    followTitle:"Foster Gaming folgen",
-    formTitle:"Nachricht senden",
-    formIntro:"Füllen Sie die folgenden Angaben aus. Ihre E-Mail-Anwendung wird mit Ihrer vorbereiteten Nachricht geöffnet.",
-    nameLabel:"Vollständiger Name",
-    emailLabel:"E-Mail-Adresse",
-    subjectLabel:"Betreff",
-    messageLabel:"Ihre Nachricht",
-    namePlaceholder:"Geben Sie Ihren vollständigen Namen ein",
-    emailPlaceholder:"Geben Sie Ihre E-Mail-Adresse ein",
-    subjectPlaceholder:"Worum geht es in Ihrer Nachricht?",
-    messagePlaceholder:"Schreiben Sie Ihre Nachricht hier...",
-    sendButton:"Nachricht senden →",
-    formNote:"Dieses Formular öffnet Ihre E-Mail-Anwendung. Sie müssen die Nachricht dort selbst senden.",
-    errorMessage:"Bitte füllen Sie alle Felder mit gültigen Angaben aus.",
-    successMessage:"Ihre E-Mail-Anwendung sollte sich mit Ihrer vorbereiteten Nachricht öffnen. Überprüfen Sie diese und klicken Sie auf Senden.",
-    footerDescription:"Ihre Anlaufstelle für Premium-Pokémon-GO-Konten, Kontotausch und Gaming-Dienste.",
-    quickLinks:"Schnellzugriff",
-    connect:"Kontaktieren Sie uns",
-    rights:"Alle Rechte vorbehalten."
-},
-pt: {
-    home:"Início",accounts:"Contas",blog:"Blog",about:"Sobre",
-    reviews:"Avaliações",contact:"Contato",cart:"Carrinho",
-    heroLabel:"ESTAMOS AQUI PARA AJUDAR",
-    heroTitle:"Entre em Contato",
-    heroText:"Tem dúvidas sobre uma conta, compra ou troca? Entre em contato com a Foster Gaming.",
-    sectionTitle:"Vamos Conversar",
-    sectionText:"Escolha sua forma preferida de falar com nossa equipe.",
-    emailTitle:"Envie-nos um e-mail",
-    emailDescription:"Para dúvidas, pedidos e consultas comerciais.",
-    discordTitle:"Comunidade Discord",
-    discordDescription:"Conecte-se conosco através do nosso servidor Discord.",
-    joinDiscord:"Entrar no Discord",
-    snapTitle:"Snapchat",
-    snapDescription:"Fale conosco diretamente pelo Snapchat.",
-    openSnap:"Abrir Snapchat",
-    followTitle:"Siga a Foster Gaming",
-    formTitle:"Envie uma Mensagem",
-    formIntro:"Preencha os dados abaixo. Seu aplicativo de e-mail será aberto com a mensagem preparada.",
-    nameLabel:"Nome completo",
-    emailLabel:"Endereço de e-mail",
-    subjectLabel:"Assunto",
-    messageLabel:"Sua mensagem",
-    namePlaceholder:"Digite seu nome completo",
-    emailPlaceholder:"Digite seu endereço de e-mail",
-    subjectPlaceholder:"Sobre o que é sua mensagem?",
-    messagePlaceholder:"Escreva sua mensagem aqui...",
-    sendButton:"Enviar mensagem →",
-    formNote:"Este formulário abre seu aplicativo de e-mail. Você deverá enviar a mensagem por ele.",
-    errorMessage:"Preencha todos os campos com informações válidas.",
-    successMessage:"Seu aplicativo de e-mail deverá abrir com a mensagem preparada. Revise e pressione Enviar.",
-    footerDescription:"Seu destino para contas premium de Pokémon GO, trocas e serviços de jogos.",
-    quickLinks:"Links rápidos",
-    connect:"Conecte-se conosco",
-    rights:"Todos os direitos reservados."
-},
-ar: {
-    home:"الرئيسية",accounts:"الحسابات",blog:"المدونة",about:"من نحن",
-    reviews:"التقييمات",contact:"اتصل بنا",cart:"السلة",
-    heroLabel:"نحن هنا لمساعدتك",
-    heroTitle:"تواصل معنا",
-    heroText:"هل لديك سؤال حول حساب أو عملية شراء أو مبادلة؟ تواصل مع Foster Gaming وأخبرنا كيف يمكننا مساعدتك.",
-    sectionTitle:"لنتحدث",
-    sectionText:"اختر الطريقة المفضلة للتواصل مع فريقنا.",
-    emailTitle:"راسلنا عبر البريد الإلكتروني",
-    emailDescription:"للأسئلة والطلبات والاستفسارات التجارية.",
-    discordTitle:"مجتمع ديسكورد",
-    discordDescription:"تواصل معنا عبر خادم ديسكورد الخاص بنا.",
-    joinDiscord:"انضم إلى ديسكورد",
-    snapTitle:"سناب شات",
-    snapDescription:"تواصل معنا مباشرة عبر سناب شات.",
-    openSnap:"افتح سناب شات",
-    followTitle:"تابع Foster Gaming",
-    formTitle:"أرسل لنا رسالة",
-    formIntro:"املأ التفاصيل أدناه. سيتم فتح تطبيق البريد الإلكتروني مع تجهيز رسالتك.",
-    nameLabel:"الاسم الكامل",
-    emailLabel:"البريد الإلكتروني",
-    subjectLabel:"الموضوع",
-    messageLabel:"رسالتك",
-    namePlaceholder:"أدخل اسمك الكامل",
-    emailPlaceholder:"أدخل بريدك الإلكتروني",
-    subjectPlaceholder:"ما موضوع رسالتك؟",
-    messagePlaceholder:"اكتب رسالتك هنا...",
-    sendButton:"إرسال الرسالة ←",
-    formNote:"يفتح هذا النموذج تطبيق البريد الإلكتروني. يجب عليك إرسال الرسالة من هناك.",
-    errorMessage:"يرجى ملء جميع الحقول بمعلومات صحيحة.",
-    successMessage:"من المفترض أن يفتح تطبيق البريد الإلكتروني مع رسالتك جاهزة. راجعها واضغط على إرسال.",
-    footerDescription:"وجهتك لحسابات Pokémon GO المميزة وتبادل الحسابات وخدمات الألعاب.",
-    quickLinks:"روابط سريعة",
-    connect:"تواصل معنا",
-    rights:"جميع الحقوق محفوظة."
-},
-it: {
-    home:"Home",accounts:"Account",blog:"Blog",about:"Chi siamo",
-    reviews:"Recensioni",contact:"Contatti",cart:"Carrello",
-    heroLabel:"SIAMO QUI PER AIUTARTI",
-    heroTitle:"Contattaci",
-    heroText:"Hai domande su un account, un acquisto o uno scambio? Contatta Foster Gaming e spiegaci come possiamo aiutarti.",
-    sectionTitle:"Parliamone",
-    sectionText:"Scegli il tuo metodo preferito per contattare il nostro team.",
-    emailTitle:"Scrivici un'e-mail",
-    emailDescription:"Per domande, ordini e richieste commerciali.",
-    discordTitle:"Community Discord",
-    discordDescription:"Connettiti con noi tramite il nostro server Discord.",
-    joinDiscord:"Unisciti a Discord",
-    snapTitle:"Snapchat",
-    snapDescription:"Contattaci direttamente su Snapchat.",
-    openSnap:"Apri Snapchat",
-    followTitle:"Segui Foster Gaming",
-    formTitle:"Inviaci un messaggio",
-    formIntro:"Compila i dettagli. La tua applicazione e-mail si aprirà con il messaggio preparato.",
-    nameLabel:"Nome completo",
-    emailLabel:"Indirizzo e-mail",
-    subjectLabel:"Oggetto",
-    messageLabel:"Il tuo messaggio",
-    namePlaceholder:"Inserisci il tuo nome completo",
-    emailPlaceholder:"Inserisci il tuo indirizzo e-mail",
-    subjectPlaceholder:"Di cosa tratta il tuo messaggio?",
-    messagePlaceholder:"Scrivi qui il tuo messaggio...",
-    sendButton:"Invia messaggio →",
-    formNote:"Questo modulo apre la tua applicazione e-mail. Devi inviare il messaggio da lì.",
-    errorMessage:"Compila tutti i campi con informazioni valide.",
-    successMessage:"La tua applicazione e-mail dovrebbe aprirsi con il messaggio preparato. Controllalo e premi Invia.",
-    footerDescription:"La tua destinazione per account Pokémon GO premium, scambi e servizi di gioco.",
-    quickLinks:"Link rapidi",
-    connect:"Contattaci",
-    rights:"Tutti i diritti riservati."
-},
-zh: {
-    home:"首页",accounts:"账号",blog:"博客",about:"关于我们",
-    reviews:"评价",contact:"联系我们",cart:"购物车",
-    heroLabel:"我们随时为您提供帮助",
-    heroTitle:"联系我们",
-    heroText:"对账号、购买或交换有疑问？请联系 Foster Gaming，告诉我们如何帮助您。",
-    sectionTitle:"与我们交流",
-    sectionText:"选择您喜欢的方式联系我们的团队。",
-    emailTitle:"发送电子邮件",
-    emailDescription:"用于问题、订单和商务咨询。",
-    discordTitle:"Discord 社区",
-    discordDescription:"通过我们的 Discord 服务器与我们联系。",
-    joinDiscord:"加入 Discord",
-    snapTitle:"Snapchat",
-    snapDescription:"通过 Snapchat 直接联系我们。",
-    openSnap:"打开 Snapchat",
-    followTitle:"关注 Foster Gaming",
-    formTitle:"给我们留言",
-    formIntro:"填写以下信息。您的电子邮件应用将打开，并自动准备好消息。",
-    nameLabel:"姓名",
-    emailLabel:"电子邮件地址",
-    subjectLabel:"主题",
-    messageLabel:"您的消息",
-    namePlaceholder:"输入您的姓名",
-    emailPlaceholder:"输入您的电子邮件地址",
-    subjectPlaceholder:"您的消息主题是什么？",
-    messagePlaceholder:"在此输入您的消息...",
-    sendButton:"发送消息 →",
-    formNote:"此表单将打开您的电子邮件应用。您需要在那里发送邮件。",
-    errorMessage:"请填写所有字段并提供有效信息。",
-    successMessage:"您的电子邮件应用应该会打开，并准备好消息。请检查后点击发送。",
-    footerDescription:"您获取优质 Pokémon GO 账号、账号交易和游戏服务的首选平台。",
-    quickLinks:"快速链接",
-    connect:"联系我们",
-    rights:"版权所有。"
+
+/* MOBILE MENU */
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+    mainNav.classList.toggle("open");
+    menuToggle.textContent =
+        mainNav.classList.contains("open") ? "✕" : "☰";
+});
+
+
+/* THEME */
+
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+
+    document.body.classList.toggle("dark", theme === "dark");
+
+    themeToggle.textContent =
+        theme === "dark" ? "☀️" : "🌙";
+
+    localStorage.setItem("foster_theme", theme);
+
 }
-};
-/* ================================
-   LOGO
-================================ */
-const brandLogo = document.getElementById("brandLogo");
-const logoFallback = document.getElementById("logoFallback");
-if (
-    BRAND_LOGO_URL &&
-    !BRAND_LOGO_URL.includes("REPLACE_WITH")
-) {
-    brandLogo.src = BRAND_LOGO_URL;
-    brandLogo.onload = () => {
-        brandLogo.style.display = "block";
-        logoFallback.style.display = "none";
-    };
-    brandLogo.onerror = () => {
-        brandLogo.style.display = "none";
-        logoFallback.style.display = "block";
-    };
-}
-/* ================================
-   LANGUAGE
-================================ */
-const languageSelect = document.getElementById("languageSelect");
-function setLanguage(language) {
-    const selected = translations[language]
-        ? language
-        : "en";
-    const dictionary = translations[selected];
-    document.documentElement.lang = selected;
-    document.body.classList.toggle(
-        "rtl",
-        selected === "ar"
+
+applyTheme(localStorage.getItem("foster_theme") || "light");
+
+themeToggle.addEventListener("click", () => {
+
+    applyTheme(
+        document.body.classList.contains("dark") ? "light" : "dark"
     );
-    document.documentElement.dir =
-        selected === "ar" ? "rtl" : "ltr";
+
+});
+
+
+/* CART COUNT */
+
+function updateCartCount() {
+
+    let cart = [];
+
+    try {
+        cart = JSON.parse(localStorage.getItem("foster_cart")) || [];
+    } catch(error) {
+        cart = [];
+    }
+
+    const count = Array.isArray(cart)
+        ? cart.reduce((total,item) => {
+            return total + (Number(item.quantity) || 1);
+        },0)
+        : 0;
+
+    document.getElementById("cartCount").textContent = count;
+
+}
+
+updateCartCount();
+
+
+/* CONTACT FORM */
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !subject || !message) {
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    const emailSubject =
+        encodeURIComponent("Foster Gaming Contact: " + subject);
+
+    const emailBody = encodeURIComponent(
+`Hello Foster Gaming,
+
+My name is ${name}.
+My email address is ${email}.
+
+Subject: ${subject}
+
+Message:
+${message}
+
+Thank you.`
+    );
+
+    const mailto =
+        `mailto:harishwilliams010@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+
+    document.getElementById("formStatus").style.display = "block";
+
+    window.location.href = mailto;
+
+});
+
+
+/* TRANSLATIONS */
+
+const translations = {
+
+en: {
+    home:"Home",
+    accounts:"Available Accounts",
+    blog:"Blog",
+    about:"About",
+    contact:"Contact",
+    reviews:"Reviews",
+    eyebrow:"We're Here to Help",
+    heroTitle:'Contact <span>Foster Gaming</span>',
+    heroDescription:"Have a question about an account, an order or a possible swap? Reach out to us through any of our contact channels.",
+    infoHeading:"Get in Touch",
+    infoDescription:"Choose a contact channel that works best for you. We're happy to receive account enquiries and order questions.",
+    emailLabel:"Email Address",
+    formHeading:"Send Us a Message",
+    formDescription:"Complete the form below. Your email application will open with your message prepared for sending.",
+    nameLabel:"Full Name *",
+    emailFieldLabel:"Email Address *",
+    subjectLabel:"Subject *",
+    subjectChoose:"Choose a subject",
+    subjectAccount:"Account Enquiry",
+    subjectOrder:"Order Support",
+    subjectSwap:"Account Swap",
+    subjectPayment:"Payment Question",
+    subjectOther:"Other",
+    messageLabel:"Your Message *",
+    namePlaceholder:"Your name",
+    emailPlaceholder:"you@example.com",
+    messagePlaceholder:"Write your message here...",
+    sendButton:"Prepare Email Message",
+    formNote:"This website does not automatically send messages. You must send the prepared email from your own email application.",
+    faqLabel:"Need More Information?",
+    faqHeading:"Frequently Asked Questions",
+    faq1Title:"How can I enquire about an account?",
+    faq1Text:"Visit the Available Accounts page, select an account and contact us with its account ID.",
+    faq2Title:"Can I request an account swap?",
+    faq2Text:"Yes. Contact us with details of the account you want to swap and the account you are interested in.",
+    faq3Title:"How are orders reviewed?",
+    faq3Text:"Orders and payment information are reviewed manually before delivery is arranged.",
+    faq4Title:"When will I receive my account?",
+    faq4Text:"Account delivery details are provided after the order and payment review process is completed.",
+    ctaHeading:"Looking for a Pokémon GO Account?",
+    ctaText:"Browse our available listings and find an account that matches your interests.",
+    ctaButton:"Explore Available Accounts",
+    footerDescription:"Your destination for premium Pokémon GO accounts, account swaps and gaming support.",
+    quickLinks:"Quick Links",
+    support:"Support",
+    connect:"Connect With Us",
+    cart:"Shopping Cart",
+    checkout:"Checkout"
+},
+
+es: {
+    home:"Inicio",
+    accounts:"Cuentas disponibles",
+    blog:"Blog",
+    about:"Nosotros",
+    contact:"Contacto",
+    reviews:"Reseñas",
+    eyebrow:"Estamos aquí para ayudarte",
+    heroTitle:'Contacta con <span>Foster Gaming</span>',
+    heroDescription:"¿Tienes preguntas sobre una cuenta, un pedido o un intercambio? Contáctanos.",
+    infoHeading:"Ponte en contacto",
+    infoDescription:"Elige el canal que prefieras para comunicarte con nosotros.",
+    emailLabel:"Correo electrónico",
+    formHeading:"Envíanos un mensaje",
+    formDescription:"Completa el formulario y se abrirá tu aplicación de correo con el mensaje preparado.",
+    nameLabel:"Nombre completo *",
+    emailFieldLabel:"Correo electrónico *",
+    subjectLabel:"Asunto *",
+    subjectChoose:"Elige un asunto",
+    subjectAccount:"Consulta sobre una cuenta",
+    subjectOrder:"Ayuda con un pedido",
+    subjectSwap:"Intercambio de cuenta",
+    subjectPayment:"Pregunta sobre el pago",
+    subjectOther:"Otro",
+    messageLabel:"Tu mensaje *",
+    namePlaceholder:"Tu nombre",
+    emailPlaceholder:"tu@ejemplo.com",
+    messagePlaceholder:"Escribe tu mensaje aquí...",
+    sendButton:"Preparar correo",
+    formNote:"El sitio no envía mensajes automáticamente. Debes enviar el correo desde tu propia aplicación.",
+    faqLabel:"¿Necesitas más información?",
+    faqHeading:"Preguntas frecuentes",
+    faq1Title:"¿Cómo puedo consultar una cuenta?",
+    faq1Text:"Visita la página de cuentas disponibles y contáctanos con el ID de la cuenta.",
+    faq2Title:"¿Puedo solicitar un intercambio?",
+    faq2Text:"Sí. Envíanos los detalles de la cuenta que quieres intercambiar.",
+    faq3Title:"¿Cómo se revisan los pedidos?",
+    faq3Text:"Los pedidos y pagos se revisan manualmente antes de la entrega.",
+    faq4Title:"¿Cuándo recibiré mi cuenta?",
+    faq4Text:"La información de entrega se facilita después de revisar el pedido y el pago.",
+    ctaHeading:"¿Buscas una cuenta de Pokémon GO?",
+    ctaText:"Explora nuestros anuncios disponibles.",
+    ctaButton:"Ver cuentas disponibles",
+    footerDescription:"Tu destino para cuentas prémium de Pokémon GO, intercambios y asistencia.",
+    quickLinks:"Enlaces rápidos",
+    support:"Ayuda",
+    connect:"Conéctate",
+    cart:"Carrito",
+    checkout:"Pago"
+},
+
+fr: {
+    home:"Accueil",
+    accounts:"Comptes disponibles",
+    blog:"Blog",
+    about:"À propos",
+    contact:"Contact",
+    reviews:"Avis",
+    eyebrow:"Nous sommes là pour vous aider",
+    heroTitle:'Contactez <span>Foster Gaming</span>',
+    heroDescription:"Une question sur un compte, une commande ou un échange ? Contactez-nous.",
+    infoHeading:"Nous contacter",
+    infoDescription:"Choisissez le moyen de contact qui vous convient.",
+    emailLabel:"Adresse e-mail",
+    formHeading:"Envoyez-nous un message",
+    formDescription:"Remplissez le formulaire. Votre application de messagerie s'ouvrira avec le message préparé.",
+    nameLabel:"Nom complet *",
+    emailFieldLabel:"Adresse e-mail *",
+    subjectLabel:"Sujet *",
+    subjectChoose:"Choisissez un sujet",
+    subjectAccount:"Question sur un compte",
+    subjectOrder:"Assistance commande",
+    subjectSwap:"Échange de compte",
+    subjectPayment:"Question de paiement",
+    subjectOther:"Autre",
+    messageLabel:"Votre message *",
+    namePlaceholder:"Votre nom",
+    emailPlaceholder:"vous@exemple.com",
+    messagePlaceholder:"Écrivez votre message ici...",
+    sendButton:"Préparer l'e-mail",
+    formNote:"Le site n'envoie pas automatiquement les messages. Vous devez envoyer l'e-mail depuis votre application.",
+    faqLabel:"Besoin d'informations ?",
+    faqHeading:"Questions fréquentes",
+    faq1Title:"Comment poser une question sur un compte ?",
+    faq1Text:"Consultez les comptes disponibles et contactez-nous avec l'identifiant du compte.",
+    faq2Title:"Puis-je demander un échange ?",
+    faq2Text:"Oui. Contactez-nous avec les détails du compte que vous souhaitez échanger.",
+    faq3Title:"Comment les commandes sont-elles vérifiées ?",
+    faq3Text:"Les commandes et paiements sont vérifiés manuellement avant livraison.",
+    faq4Title:"Quand recevrai-je mon compte ?",
+    faq4Text:"Les informations de livraison sont fournies après vérification.",
+    ctaHeading:"Vous cherchez un compte Pokémon GO ?",
+    ctaText:"Découvrez nos annonces disponibles.",
+    ctaButton:"Voir les comptes",
+    footerDescription:"Votre destination pour les comptes Pokémon GO premium et l'assistance.",
+    quickLinks:"Liens rapides",
+    support:"Assistance",
+    connect:"Nous suivre",
+    cart:"Panier",
+    checkout:"Paiement"
+},
+
+de: {
+    home:"Startseite",
+    accounts:"Verfügbare Konten",
+    blog:"Blog",
+    about:"Über uns",
+    contact:"Kontakt",
+    reviews:"Bewertungen",
+    eyebrow:"Wir helfen dir gerne",
+    heroTitle:'Kontaktiere <span>Foster Gaming</span>',
+    heroDescription:"Fragen zu einem Konto, einer Bestellung oder einem Tausch? Kontaktiere uns.",
+    infoHeading:"Kontakt aufnehmen",
+    infoDescription:"Wähle den Kontaktweg, der für dich am besten funktioniert.",
+    emailLabel:"E-Mail-Adresse",
+    formHeading:"Sende uns eine Nachricht",
+    formDescription:"Fülle das Formular aus. Deine E-Mail-Anwendung öffnet sich mit deiner Nachricht.",
+    nameLabel:"Vollständiger Name *",
+    emailFieldLabel:"E-Mail-Adresse *",
+    subjectLabel:"Betreff *",
+    subjectChoose:"Betreff auswählen",
+    subjectAccount:"Kontofrage",
+    subjectOrder:"Bestellhilfe",
+    subjectSwap:"Kontotausch",
+    subjectPayment:"Zahlungsfrage",
+    subjectOther:"Sonstiges",
+    messageLabel:"Deine Nachricht *",
+    namePlaceholder:"Dein Name",
+    emailPlaceholder:"du@beispiel.com",
+    messagePlaceholder:"Schreibe hier deine Nachricht...",
+    sendButton:"E-Mail vorbereiten",
+    formNote:"Diese Website versendet keine Nachrichten automatisch. Du musst die E-Mail selbst versenden.",
+    faqLabel:"Weitere Informationen?",
+    faqHeading:"Häufig gestellte Fragen",
+    faq1Title:"Wie kann ich mich nach einem Konto erkundigen?",
+    faq1Text:"Besuche die Kontoseite und kontaktiere uns mit der Konto-ID.",
+    faq2Title:"Kann ich einen Kontotausch anfragen?",
+    faq2Text:"Ja. Sende uns die Details des Kontos, das du tauschen möchtest.",
+    faq3Title:"Wie werden Bestellungen geprüft?",
+    faq3Text:"Bestellungen und Zahlungen werden vor der Lieferung manuell geprüft.",
+    faq4Title:"Wann erhalte ich mein Konto?",
+    faq4Text:"Lieferinformationen erhältst du nach Abschluss der Prüfung.",
+    ctaHeading:"Suchst du ein Pokémon-GO-Konto?",
+    ctaText:"Entdecke unsere verfügbaren Angebote.",
+    ctaButton:"Konten entdecken",
+    footerDescription:"Deine Anlaufstelle für Premium-Pokémon-GO-Konten und Unterstützung.",
+    quickLinks:"Direktlinks",
+    support:"Support",
+    connect:"Verbinde dich",
+    cart:"Warenkorb",
+    checkout:"Kasse"
+},
+
+pt: {
+    home:"Início",
+    accounts:"Contas disponíveis",
+    blog:"Blog",
+    about:"Sobre",
+    contact:"Contato",
+    reviews:"Avaliações",
+    eyebrow:"Estamos aqui para ajudar",
+    heroTitle:'Entre em contato com <span>Foster Gaming</span>',
+    heroDescription:"Tem dúvidas sobre uma conta, pedido ou troca? Fale conosco.",
+    infoHeading:"Entre em contato",
+    infoDescription:"Escolha o canal de contato que funciona melhor para você.",
+    emailLabel:"Endereço de e-mail",
+    formHeading:"Envie uma mensagem",
+    formDescription:"Preencha o formulário. Seu aplicativo de e-mail será aberto com a mensagem preparada.",
+    nameLabel:"Nome completo *",
+    emailFieldLabel:"E-mail *",
+    subjectLabel:"Assunto *",
+    subjectChoose:"Escolha um assunto",
+    subjectAccount:"Dúvida sobre conta",
+    subjectOrder:"Suporte ao pedido",
+    subjectSwap:"Troca de conta",
+    subjectPayment:"Dúvida sobre pagamento",
+    subjectOther:"Outro",
+    messageLabel:"Sua mensagem *",
+    namePlaceholder:"Seu nome",
+    emailPlaceholder:"voce@exemplo.com",
+    messagePlaceholder:"Escreva sua mensagem aqui...",
+    sendButton:"Preparar e-mail",
+    formNote:"O site não envia mensagens automaticamente. Você precisa enviar o e-mail pelo seu aplicativo.",
+    faqLabel:"Precisa de mais informações?",
+    faqHeading:"Perguntas frequentes",
+    faq1Title:"Como posso perguntar sobre uma conta?",
+    faq1Text:"Visite a página de contas disponíveis e entre em contato com o ID da conta.",
+    faq2Title:"Posso solicitar uma troca?",
+    faq2Text:"Sim. Envie os detalhes da conta que deseja trocar.",
+    faq3Title:"Como os pedidos são revisados?",
+    faq3Text:"Os pedidos e pagamentos são revisados manualmente antes da entrega.",
+    faq4Title:"Quando receberei minha conta?",
+    faq4Text:"Os detalhes de entrega são fornecidos após a revisão do pedido e pagamento.",
+    ctaHeading:"Procurando uma conta Pokémon GO?",
+    ctaText:"Explore nossos anúncios disponíveis.",
+    ctaButton:"Explorar contas",
+    footerDescription:"Seu destino para contas premium de Pokémon GO e suporte.",
+    quickLinks:"Links rápidos",
+    support:"Suporte",
+    connect:"Conecte-se",
+    cart:"Carrinho",
+    checkout:"Finalizar compra"
+},
+
+ar: {
+    home:"الرئيسية",
+    accounts:"الحسابات المتاحة",
+    blog:"المدونة",
+    about:"من نحن",
+    contact:"اتصل بنا",
+    reviews:"التقييمات",
+    eyebrow:"نحن هنا لمساعدتك",
+    heroTitle:'تواصل مع <span>Foster Gaming</span>',
+    heroDescription:"هل لديك سؤال حول حساب أو طلب أو تبادل؟ تواصل معنا عبر قنوات الاتصال.",
+    infoHeading:"تواصل معنا",
+    infoDescription:"اختر وسيلة الاتصال المناسبة لك.",
+    emailLabel:"البريد الإلكتروني",
+    formHeading:"أرسل لنا رسالة",
+    formDescription:"أكمل النموذج وسيفتح تطبيق البريد الإلكتروني برسالتك جاهزة.",
+    nameLabel:"الاسم الكامل *",
+    emailFieldLabel:"البريد الإلكتروني *",
+    subjectLabel:"الموضوع *",
+    subjectChoose:"اختر موضوعاً",
+    subjectAccount:"استفسار عن حساب",
+    subjectOrder:"دعم الطلب",
+    subjectSwap:"تبادل حساب",
+    subjectPayment:"سؤال عن الدفع",
+    subjectOther:"أخرى",
+    messageLabel:"رسالتك *",
+    namePlaceholder:"اسمك",
+    emailPlaceholder:"you@example.com",
+    messagePlaceholder:"اكتب رسالتك هنا...",
+    sendButton:"تجهيز البريد الإلكتروني",
+    formNote:"لا يرسل الموقع الرسائل تلقائياً. يجب عليك إرسال البريد من تطبيقك.",
+    faqLabel:"هل تحتاج إلى مزيد من المعلومات؟",
+    faqHeading:"الأسئلة الشائعة",
+    faq1Title:"كيف أستفسر عن حساب؟",
+    faq1Text:"زر صفحة الحسابات المتاحة وتواصل معنا مع رقم الحساب.",
+    faq2Title:"هل يمكنني طلب تبادل حساب؟",
+    faq2Text:"نعم. أرسل تفاصيل الحساب الذي تريد تبادله.",
+    faq3Title:"كيف تتم مراجعة الطلبات؟",
+    faq3Text:"تتم مراجعة الطلبات والمدفوعات يدوياً قبل التسليم.",
+    faq4Title:"متى سأحصل على الحساب؟",
+    faq4Text:"يتم توفير تفاصيل التسليم بعد إكمال مراجعة الطلب والدفع.",
+    ctaHeading:"هل تبحث عن حساب Pokémon GO؟",
+    ctaText:"استكشف الحسابات المتاحة لدينا.",
+    ctaButton:"استكشف الحسابات",
+    footerDescription:"وجهتك لحسابات Pokémon GO المميزة والدعم.",
+    quickLinks:"روابط سريعة",
+    support:"الدعم",
+    connect:"تواصل معنا",
+    cart:"سلة التسوق",
+    checkout:"الدفع"
+},
+
+it: {
+    home:"Home",
+    accounts:"Account disponibili",
+    blog:"Blog",
+    about:"Chi siamo",
+    contact:"Contatti",
+    reviews:"Recensioni",
+    eyebrow:"Siamo qui per aiutarti",
+    heroTitle:'Contatta <span>Foster Gaming</span>',
+    heroDescription:"Hai domande su un account, un ordine o uno scambio? Contattaci.",
+    infoHeading:"Mettiti in contatto",
+    infoDescription:"Scegli il canale di contatto più adatto a te.",
+    emailLabel:"Indirizzo e-mail",
+    formHeading:"Inviaci un messaggio",
+    formDescription:"Compila il modulo. La tua applicazione e-mail si aprirà con il messaggio preparato.",
+    nameLabel:"Nome completo *",
+    emailFieldLabel:"Indirizzo e-mail *",
+    subjectLabel:"Oggetto *",
+    subjectChoose:"Scegli un argomento",
+    subjectAccount:"Informazioni su un account",
+    subjectOrder:"Assistenza ordine",
+    subjectSwap:"Scambio account",
+    subjectPayment:"Domanda sul pagamento",
+    subjectOther:"Altro",
+    messageLabel:"Il tuo messaggio *",
+    namePlaceholder:"Il tuo nome",
+    emailPlaceholder:"tu@esempio.com",
+    messagePlaceholder:"Scrivi qui il tuo messaggio...",
+    sendButton:"Prepara e-mail",
+    formNote:"Il sito non invia automaticamente i messaggi. Devi inviare l'e-mail dalla tua applicazione.",
+    faqLabel:"Hai bisogno di altre informazioni?",
+    faqHeading:"Domande frequenti",
+    faq1Title:"Come posso chiedere informazioni su un account?",
+    faq1Text:"Visita la pagina degli account disponibili e contattaci indicando l'ID.",
+    faq2Title:"Posso richiedere uno scambio?",
+    faq2Text:"Sì. Contattaci con i dettagli dell'account che vuoi scambiare.",
+    faq3Title:"Come vengono controllati gli ordini?",
+    faq3Text:"Ordini e pagamenti vengono verificati manualmente prima della consegna.",
+    faq4Title:"Quando riceverò il mio account?",
+    faq4Text:"I dettagli di consegna vengono forniti dopo la verifica.",
+    ctaHeading:"Cerchi un account Pokémon GO?",
+    ctaText:"Esplora i nostri annunci disponibili.",
+    ctaButton:"Esplora gli account",
+    footerDescription:"La tua destinazione per account Pokémon GO premium e assistenza.",
+    quickLinks:"Link rapidi",
+    support:"Assistenza",
+    connect:"Seguici",
+    cart:"Carrello",
+    checkout:"Pagamento"
+},
+
+zh: {
+    home:"首页",
+    accounts:"可用账号",
+    blog:"博客",
+    about:"关于我们",
+    contact:"联系我们",
+    reviews:"评价",
+    eyebrow:"我们随时为您提供帮助",
+    heroTitle:'联系 <span>Foster Gaming</span>',
+    heroDescription:"对账号、订单或交换有疑问？请通过我们的联系方式联系我们。",
+    infoHeading:"联系我们",
+    infoDescription:"选择适合您的联系方式。",
+    emailLabel:"电子邮件地址",
+    formHeading:"给我们留言",
+    formDescription:"填写下面的表格，您的邮件应用将打开并准备好邮件内容。",
+    nameLabel:"姓名 *",
+    emailFieldLabel:"电子邮件 *",
+    subjectLabel:"主题 *",
+    subjectChoose:"选择主题",
+    subjectAccount:"账号咨询",
+    subjectOrder:"订单支持",
+    subjectSwap:"账号交换",
+    subjectPayment:"付款问题",
+    subjectOther:"其他",
+    messageLabel:"您的留言 *",
+    namePlaceholder:"您的姓名",
+    emailPlaceholder:"you@example.com",
+    messagePlaceholder:"在此输入您的留言...",
+    sendButton:"准备电子邮件",
+    formNote:"本网站不会自动发送消息。您需要通过自己的邮件应用发送邮件。",
+    faqLabel:"需要更多信息？",
+    faqHeading:"常见问题",
+    faq1Title:"如何咨询账号？",
+    faq1Text:"访问可用账号页面，选择账号并提供账号 ID 联系我们。",
+    faq2Title:"可以申请账号交换吗？",
+    faq2Text:"可以。请发送您想交换的账号详情。",
+    faq3Title:"订单如何审核？",
+    faq3Text:"订单和付款信息会在交付前进行人工审核。",
+    faq4Title:"我什么时候能收到账号？",
+    faq4Text:"订单和付款审核完成后，我们会提供交付信息。",
+    ctaHeading:"正在寻找 Pokémon GO 账号？",
+    ctaText:"浏览我们的可用账号列表。",
+    ctaButton:"浏览可用账号",
+    footerDescription:"优质 Pokémon GO 账号、交换和游戏支持服务。",
+    quickLinks:"快速链接",
+    support:"支持",
+    connect:"关注我们",
+    cart:"购物车",
+    checkout:"结账"
+}
+
+};
+
+
+/* APPLY LANGUAGE */
+
+function applyLanguage(language) {
+
+    const dictionary = translations[language] || translations.en;
+
     document.querySelectorAll("[data-i18n]").forEach(element => {
+
         const key = element.dataset.i18n;
+
         if (dictionary[key]) {
-            element.textContent = dictionary[key];
+            element.innerHTML = dictionary[key];
         }
+
     });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-        const key = element.dataset.i18nPlaceholder;
+
+    document.querySelectorAll("[data-placeholder]").forEach(element => {
+
+        const key = element.dataset.placeholder;
+
         if (dictionary[key]) {
             element.placeholder = dictionary[key];
         }
+
     });
-    languageSelect.value = selected;
-    localStorage.setItem("foster_language", selected);
-    updateFormStatusLanguage();
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("languageSelect").value = language;
+
+    localStorage.setItem("foster_language", language);
+
 }
+
+
+const languageSelect = document.getElementById("languageSelect");
+
 languageSelect.addEventListener("change", () => {
-    setLanguage(languageSelect.value);
+    applyLanguage(languageSelect.value);
 });
-/* ================================
-   THEME
-================================ */
-const themeToggle = document.getElementById("themeToggle");
-function setTheme(theme) {
-    const dark = theme === "dark";
-    document.body.classList.toggle("dark", dark);
-    themeToggle.textContent = dark ? "☀️" : "🌙";
-    localStorage.setItem(
-        "foster_theme",
-        dark ? "dark" : "light"
-    );
-}
-themeToggle.addEventListener("click", () => {
-    const currentlyDark =
-        document.body.classList.contains("dark");
-    setTheme(currentlyDark ? "light" : "dark");
-});
-/* ================================
-   MOBILE MENU
-================================ */
-const menuToggle = document.getElementById("menuToggle");
-const mobileMenu = document.getElementById("mobileMenu");
-menuToggle.addEventListener("click", () => {
-    mobileMenu.classList.toggle("open");
-    menuToggle.textContent =
-        mobileMenu.classList.contains("open")
-        ? "✕"
-        : "☰";
-});
-/* ================================
-   CART COUNT
-================================ */
-function updateCartCount() {
-    let count = 0;
-    try {
-        const cart = JSON.parse(
-            localStorage.getItem("foster_cart") || "[]"
-        );
-        if (Array.isArray(cart)) {
-            count = cart.reduce((total, item) => {
-                const quantity = Number(item.quantity);
-                return total +
-                    (Number.isFinite(quantity) && quantity > 0
-                    ? quantity
-                    : 1);
-            }, 0);
-        }
-    } catch(error) {
-        count = 0;
-    }
-    document.getElementById("cartCount").textContent = count;
-}
-/* ================================
-   CONTACT FORM
-================================ */
-const contactForm = document.getElementById("contactForm");
-const formStatus = document.getElementById("formStatus");
-let lastStatusType = "";
-function showStatus(type, message) {
-    formStatus.className =
-        "status-message show " + type;
-    formStatus.textContent = message;
-    lastStatusType = type;
-}
-function updateFormStatusLanguage() {
-    if (!lastStatusType) return;
-    const dictionary =
-        translations[languageSelect.value] || translations.en;
-    const message = lastStatusType === "success"
-        ? dictionary.successMessage
-        : dictionary.errorMessage;
-    formStatus.textContent = message;
-}
-contactForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-    const dictionary =
-        translations[languageSelect.value] || translations.en;
-    const name =
-        document.getElementById("name").value.trim();
-    const email =
-        document.getElementById("email").value.trim();
-    const subject =
-        document.getElementById("subject").value.trim();
-    const message =
-        document.getElementById("message").value.trim();
-    const emailPattern =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (
-        !name ||
-        !emailPattern.test(email) ||
-        !subject ||
-        !message
-    ) {
-        showStatus(
-            "error",
-            dictionary.errorMessage
-        );
-        return;
-    }
-    const emailSubject = encodeURIComponent(
-        "Foster Gaming Contact: " + subject
-    );
-    const emailBody = encodeURIComponent(
-        "Name: " + name +
-        "\nEmail: " + email +
-        "\n\nMessage:\n" + message
-    );
-    const mailtoLink =
-        "mailto:" + BUSINESS_EMAIL +
-        "?subject=" + emailSubject +
-        "&body=" + emailBody;
-    showStatus(
-        "success",
-        dictionary.successMessage
-    );
-    window.location.href = mailtoLink;
-});
-/* ================================
-   INITIALIZE
-================================ */
+
+applyLanguage(localStorage.getItem("foster_language") || "en");
+
+
+/* FOOTER YEAR */
+
 document.getElementById("year").textContent =
     new Date().getFullYear();
-setLanguage(
-    localStorage.getItem("foster_language") || "en"
-);
-setTheme(
-    localStorage.getItem("foster_theme") || "light"
-);
-updateCartCount();
-window.addEventListener("storage", updateCartCount);
+
 </script>
+
 </body>
 </html>
