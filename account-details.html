@@ -4,56 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#e32636">
-
 <title>Account Details | Foster Gaming</title>
-
 <style>
 :root {
     --red:#e32636;
     --red-dark:#bd1726;
     --green:#159447;
-    --black:#111;
-    --white:#fff;
     --bg:#f5f6f8;
-    --card:#fff;
+    --card:#ffffff;
     --text:#171717;
-    --muted:#737373;
+    --muted:#747474;
     --border:#e5e5e5;
-    --shadow:0 8px 30px rgba(0,0,0,.07);
+    --shadow:0 5px 22px rgba(0,0,0,.07);
 }
-
 body.dark {
     --bg:#111214;
     --card:#1c1e22;
-    --text:#f5f5f5;
-    --muted:#aaa;
-    --border:#333;
-    --shadow:0 8px 30px rgba(0,0,0,.25);
+    --text:#f4f4f4;
+    --muted:#a4a4a4;
+    --border:#33363b;
+    --shadow:0 5px 22px rgba(0,0,0,.25);
 }
-
 * {
     margin:0;
     padding:0;
     box-sizing:border-box;
 }
-
 body {
+    font-family:Arial,Helvetica,sans-serif;
     background:var(--bg);
     color:var(--text);
-    font-family:Arial,Helvetica,sans-serif;
-    transition:.3s;
+    transition:.25s;
 }
-
 a {
     text-decoration:none;
     color:inherit;
 }
-
-button {
-    font-family:inherit;
+button,select {
+    font:inherit;
     cursor:pointer;
 }
-
 header {
     background:var(--card);
     border-bottom:1px solid var(--border);
@@ -61,556 +51,522 @@ header {
     top:0;
     z-index:1000;
 }
-
-.header-inner {
-    max-width:1200px;
+.navbar {
+    max-width:1250px;
     margin:auto;
-    padding:15px 20px;
+    padding:13px 20px;
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    justify-content:space-between;
+    gap:20px;
 }
-
-.logo {
+.brand {
     display:flex;
     align-items:center;
     gap:10px;
-    font-size:22px;
+    font-size:21px;
     font-weight:900;
-    color:var(--red);
 }
-
-.logo img {
+.brand img {
     width:43px;
     height:43px;
     object-fit:contain;
+    border-radius:10px;
 }
-
-nav {
+.brand span {
+    color:var(--red);
+}
+.nav-links {
     display:flex;
     align-items:center;
-    gap:23px;
-}
-
-nav a {
+    gap:22px;
     font-size:14px;
     font-weight:600;
 }
-
-nav a:hover {
+.nav-links a:hover {
     color:var(--red);
 }
-
-.header-actions {
+.nav-actions {
     display:flex;
     align-items:center;
-    gap:13px;
+    gap:10px;
 }
-
 .icon-btn {
     background:var(--bg);
     border:1px solid var(--border);
     color:var(--text);
-    padding:9px 12px;
     border-radius:9px;
-    font-size:17px;
+    padding:9px 12px;
+    font-size:15px;
 }
-
 .cart-link {
     position:relative;
-    font-size:21px;
 }
-
 .cart-count {
-    position:absolute;
-    top:-10px;
-    right:-11px;
     background:var(--red);
     color:white;
-    border-radius:50%;
+    position:absolute;
+    top:-8px;
+    right:-8px;
     min-width:19px;
     height:19px;
+    border-radius:50%;
     font-size:11px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    display:grid;
+    place-items:center;
+    padding:2px;
 }
-
-.menu-btn {
+.hamburger {
     display:none;
 }
-
 .mobile-menu {
     display:none;
     background:var(--card);
-    padding:20px;
     border-top:1px solid var(--border);
+    padding:18px 22px;
 }
-
+.mobile-menu.open {
+    display:grid;
+    gap:17px;
+}
 .mobile-menu a {
-    display:block;
-    padding:12px 0;
-    border-bottom:1px solid var(--border);
+    font-size:14px;
     font-weight:600;
 }
-
-.container {
-    max-width:1150px;
-    margin:auto;
-    padding:25px 20px 65px;
+.mobile-menu a:hover {
+    color:var(--red);
 }
-
+.mobile-controls {
+    display:flex;
+    gap:10px;
+}
+.mobile-controls select {
+    padding:9px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    background:var(--bg);
+    color:var(--text);
+}
+/* BREADCRUMB */
 .breadcrumb {
-    color:var(--muted);
+    max-width:1200px;
+    margin:25px auto 0;
+    padding:0 20px;
     font-size:13px;
-    margin:12px 0 25px;
+    color:var(--muted);
 }
-
 .breadcrumb a {
     color:var(--red);
 }
-
+.breadcrumb span {
+    margin:0 8px;
+}
+/* MAIN CONTENT */
+.container {
+    max-width:1200px;
+    margin:auto;
+    padding:30px 20px 65px;
+}
 .product-layout {
     display:grid;
-    grid-template-columns:1.1fr .9fr;
-    gap:40px;
+    grid-template-columns:1.15fr .85fr;
+    gap:35px;
     align-items:start;
 }
-
+/* GALLERY */
 .gallery {
     background:var(--card);
     border:1px solid var(--border);
-    padding:15px;
-    border-radius:16px;
+    border-radius:15px;
+    padding:18px;
     box-shadow:var(--shadow);
 }
-
-.main-image-wrap {
-    width:100%;
-    height:480px;
-    background:#ededed;
-    border-radius:12px;
-    overflow:hidden;
+.main-image {
+    height:450px;
+    background:#e9e9e9;
+    border-radius:10px;
     display:flex;
     align-items:center;
     justify-content:center;
+    overflow:hidden;
     position:relative;
 }
-
-.main-image {
+.main-image img {
     width:100%;
     height:100%;
     object-fit:contain;
-    cursor:zoom-in;
+    object-position:center;
+    display:block;
 }
-
 .image-counter {
     position:absolute;
     bottom:12px;
     right:12px;
     background:rgba(0,0,0,.75);
     color:white;
-    padding:7px 12px;
-    border-radius:20px;
+    padding:7px 11px;
+    border-radius:7px;
     font-size:12px;
 }
-
 .thumbnails {
     display:grid;
-    grid-template-columns:repeat(6,1fr);
+    grid-template-columns:repeat(6,minmax(0,1fr));
     gap:9px;
-    margin-top:13px;
+    margin-top:14px;
 }
-
-.thumb {
-    height:85px;
-    background:#eee;
+.thumbnail {
+    height:90px;
+    border:2px solid transparent;
     border-radius:8px;
     overflow:hidden;
-    border:2px solid transparent;
-    cursor:pointer;
+    background:#e9e9e9;
+    padding:0;
 }
-
-.thumb img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.thumb.active {
+.thumbnail.active {
     border-color:var(--red);
 }
-
-.product-info {
+.thumbnail img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+}
+.gallery-note {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:13px;
+    line-height:1.6;
+}
+/* PRODUCT DETAILS */
+.details {
     background:var(--card);
-    padding:28px;
     border:1px solid var(--border);
-    border-radius:16px;
+    border-radius:15px;
+    padding:27px;
     box-shadow:var(--shadow);
 }
-
 .status {
     display:inline-block;
-    padding:7px 13px;
-    border-radius:30px;
+    background:#e4f6eb;
+    color:#13843f;
+    padding:7px 12px;
+    border-radius:20px;
     font-size:11px;
-    font-weight:800;
-    letter-spacing:.5px;
-    background:#e5f7eb;
-    color:#13813a;
-    margin-bottom:16px;
+    font-weight:bold;
+    margin-bottom:17px;
 }
-
 .status.sold {
-    background:#ffe5e5;
-    color:#c51919;
+    background:#eeeeee;
+    color:#666;
 }
-
-.product-info h1 {
-    font-size:30px;
+.account-code {
+    color:var(--red);
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:.7px;
+    margin-bottom:10px;
+}
+.details h1 {
+    font-size:29px;
     line-height:1.3;
     margin-bottom:12px;
 }
-
-.product-description {
+.subtitle {
     color:var(--muted);
     font-size:14px;
     line-height:1.8;
-    margin:20px 0;
+    margin-bottom:20px;
 }
-
+.price-box {
+    background:var(--bg);
+    border:1px solid var(--border);
+    padding:18px;
+    border-radius:11px;
+    margin-bottom:22px;
+}
+.price-label {
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:7px;
+}
 .price {
-    font-size:36px;
-    font-weight:900;
     color:var(--red);
-    margin:15px 0;
+    font-size:34px;
+    font-weight:900;
 }
-
-.details-list {
+.price-note {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:5px;
+}
+.specifications {
     border-top:1px solid var(--border);
     border-bottom:1px solid var(--border);
-    padding:17px 0;
-    margin:20px 0;
+    padding:18px 0;
+    margin-bottom:20px;
 }
-
-.detail-row {
+.spec-row {
     display:flex;
     justify-content:space-between;
+    gap:15px;
     padding:9px 0;
-    font-size:14px;
+    font-size:13px;
 }
-
-.detail-row span:first-child {
+.spec-row span:first-child {
     color:var(--muted);
 }
-
-.detail-row strong {
-    font-weight:700;
+.spec-row strong {
+    text-align:right;
 }
-
-.buttons {
+.available-text {
+    color:var(--green);
+}
+.sold-text {
+    color:#888;
+}
+.description h3 {
+    font-size:16px;
+    margin-bottom:10px;
+}
+.description p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+}
+.action-buttons {
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:12px;
+    gap:11px;
     margin-top:25px;
 }
-
 .btn {
-    padding:15px 12px;
     border:none;
     border-radius:9px;
-    font-weight:800;
+    padding:14px 10px;
     font-size:13px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
     transition:.2s;
 }
-
-.btn:hover {
-    transform:translateY(-2px);
-}
-
 .btn-primary {
     background:var(--red);
     color:white;
 }
-
 .btn-primary:hover {
     background:var(--red-dark);
 }
-
 .btn-secondary {
-    background:var(--green);
-    color:white;
+    background:var(--bg);
+    color:var(--text);
+    border:1px solid var(--border);
 }
-
+.btn-secondary:hover {
+    border-color:var(--red);
+    color:var(--red);
+}
 .btn-disabled {
-    background:#888;
+    background:#777;
     color:white;
     cursor:not-allowed;
-    grid-column:1/-1;
 }
-
-.trust-box {
-    background:var(--bg);
-    border:1px solid var(--border);
-    padding:16px;
-    border-radius:10px;
-    margin-top:23px;
-    font-size:12px;
-    line-height:2;
-    color:var(--muted);
+.back-link {
+    display:inline-block;
+    margin-top:20px;
+    color:var(--red);
+    font-size:13px;
+    font-weight:bold;
 }
-
-.trust-box strong {
-    color:var(--text);
-}
-
-.section {
-    margin-top:55px;
-}
-
-.section h2 {
-    font-size:24px;
-    margin-bottom:20px;
-}
-
-.features {
+/* BENEFITS */
+.benefits {
+    margin-top:35px;
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:17px;
+    gap:15px;
 }
-
-.feature {
+.benefit {
     background:var(--card);
-    padding:22px;
-    border-radius:12px;
     border:1px solid var(--border);
+    border-radius:11px;
+    padding:18px;
 }
-
-.feature h3 {
-    margin-bottom:9px;
-    font-size:15px;
+.benefit strong {
+    display:block;
+    font-size:14px;
+    margin-bottom:7px;
 }
-
-.feature p {
-    font-size:13px;
+.benefit p {
     color:var(--muted);
+    font-size:12px;
     line-height:1.7;
 }
-
+/* NOT FOUND */
 .not-found {
+    display:none;
+    max-width:650px;
+    margin:70px auto;
+    padding:45px 25px;
     background:var(--card);
-    text-align:center;
-    padding:70px 20px;
+    border:1px solid var(--border);
     border-radius:15px;
+    text-align:center;
 }
-
 .not-found h2 {
-    margin-bottom:15px;
+    margin-bottom:12px;
 }
-
 .not-found p {
     color:var(--muted);
+    line-height:1.7;
     margin-bottom:20px;
 }
-
+/* FOOTER */
 footer {
-    background:#101010;
+    background:#111;
     color:white;
     padding:45px 20px 20px;
 }
-
-.footer-inner {
-    max-width:1150px;
+.footer-content {
+    max-width:1200px;
     margin:auto;
     display:grid;
-    grid-template-columns:2fr 1fr 1fr 1fr;
-    gap:30px;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:35px;
 }
-
-footer h3 {
-    color:white;
-    margin-bottom:17px;
+.footer-content h3 {
+    font-size:17px;
+    margin-bottom:15px;
 }
-
-footer p,footer a {
-    color:#aaa;
+.footer-content p,
+.footer-content a {
+    color:#bdbdbd;
     font-size:13px;
     line-height:2;
 }
-
-footer a:hover {
-    color:white;
+.footer-content a:hover {
+    color:#ff5360;
 }
-
+.footer-links {
+    display:grid;
+    gap:5px;
+}
 .footer-bottom {
-    max-width:1150px;
+    max-width:1200px;
     margin:30px auto 0;
-    padding-top:20px;
+    padding-top:18px;
     border-top:1px solid #333;
     text-align:center;
-    color:#999;
-    font-size:12px;
+    color:#aaa;
+    font-size:11px;
+    line-height:2;
 }
-
-.toast {
-    position:fixed;
-    bottom:25px;
-    right:20px;
-    background:#159447;
+.footer-bottom strong {
     color:white;
-    padding:15px 22px;
-    border-radius:9px;
-    box-shadow:var(--shadow);
-    z-index:3000;
-    display:none;
-    font-size:14px;
 }
-
-.lightbox {
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.94);
-    z-index:5000;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-}
-
-.lightbox img {
-    max-width:95%;
-    max-height:90vh;
-    object-fit:contain;
-}
-
-.lightbox-close {
-    position:absolute;
-    top:20px;
-    right:25px;
-    color:white;
-    font-size:35px;
-    background:none;
-    border:none;
-}
-
-@media(max-width:900px) {
-    nav {
-        display:none;
+/* RESPONSIVE */
+@media(max-width:950px) {
+    .nav-links {
+        gap:13px;
+        font-size:12px;
     }
-
-    .menu-btn {
-        display:block;
-    }
-
     .product-layout {
         grid-template-columns:1fr;
-        gap:22px;
     }
-
-    .main-image-wrap {
+    .main-image {
         height:430px;
     }
 }
-
-@media(max-width:600px) {
-    .header-inner {
-        padding:12px;
+@media(max-width:700px) {
+    .nav-links {
+        display:none;
     }
-
-    .logo {
+    .hamburger {
+        display:block;
+    }
+    .navbar {
+        padding:11px 15px;
+    }
+    .brand {
         font-size:18px;
     }
-
-    .logo img {
-        width:35px;
-        height:35px;
+    .brand img {
+        width:37px;
+        height:37px;
     }
-
-    .header-actions {
+    .nav-actions {
         gap:7px;
     }
-
     .icon-btn {
-        padding:8px;
+        padding:8px 10px;
     }
-
     .container {
-        padding:15px 12px 45px;
+        padding:25px 14px 45px;
     }
-
-    .product-info {
-        padding:20px;
+    .breadcrumb {
+        padding:0 14px;
     }
-
-    .product-info h1 {
+    .main-image {
+        height:350px;
+    }
+    .thumbnails {
+        gap:6px;
+    }
+    .thumbnail {
+        height:70px;
+    }
+    .details {
+        padding:21px;
+    }
+    .details h1 {
         font-size:24px;
     }
-
-    .price {
-        font-size:30px;
-    }
-
-    .main-image-wrap {
-        height:370px;
-    }
-
-    .thumbnails {
-        grid-template-columns:repeat(3,1fr);
-    }
-
-    .thumb {
-        height:95px;
-    }
-
-    .buttons {
+    .benefits {
         grid-template-columns:1fr;
     }
-
-    .features {
-        grid-template-columns:1fr;
-    }
-
-    .footer-inner {
+    .footer-content {
         grid-template-columns:1fr 1fr;
     }
-}
-
-@media(max-width:380px) {
-    .main-image-wrap {
-        height:300px;
+    .footer-content > div:first-child {
+        grid-column:1/-1;
     }
-
-    .footer-inner {
+}
+@media(max-width:430px) {
+    .main-image {
+        height:290px;
+    }
+    .thumbnail {
+        height:55px;
+    }
+    .action-buttons {
         grid-template-columns:1fr;
+    }
+    .footer-content {
+        grid-template-columns:1fr;
+    }
+    .footer-content > div:first-child {
+        grid-column:auto;
     }
 }
 </style>
 </head>
-
 <body>
-
 <header>
-    <div class="header-inner">
-
-        <a href="index.html" class="logo">
-            <img id="headerLogo" src="" alt="Foster Gaming Logo">
-            FOSTER GAMING
+    <div class="navbar">
+        <a href="index.html" class="brand">
+            <img src="D5F4AEFF-E655-4BDB-A114-BF5AAE8E7A1D.png" alt="Foster Gaming Logo">
+            <div>FOSTER <span>GAMING</span></div>
         </a>
-
-        <nav>
-            <a href="index.html" data-i18n="home">Home</a>
-            <a href="accounts.html" data-i18n="accounts">Accounts</a>
-            <a href="blog.html" data-i18n="blog">Blog</a>
-            <a href="about.html" data-i18n="about">About</a>
-            <a href="reviews.html" data-i18n="reviews">Reviews</a>
-            <a href="contact.html" data-i18n="contact">Contact</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="accounts.html">Available Accounts</a>
+            <a href="blog.html">Blog</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="reviews.html">Reviews</a>
         </nav>
-
-        <div class="header-actions">
-
-            <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">◐</button>
-
-            <select id="languageSelect" class="icon-btn" onchange="changeLanguage()" aria-label="Language">
+        <div class="nav-actions">
+            <select id="languageSelect" class="icon-btn" aria-label="Select language">
                 <option value="en">EN</option>
                 <option value="es">ES</option>
                 <option value="fr">FR</option>
@@ -620,954 +576,474 @@ footer a:hover {
                 <option value="it">IT</option>
                 <option value="zh">中文</option>
             </select>
-
-            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+            <a href="cart.html" class="icon-btn cart-link" aria-label="Shopping cart">
                 🛒
                 <span class="cart-count" id="cartCount">0</span>
             </a>
-
-            <button class="icon-btn menu-btn" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
-
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu">☰</button>
         </div>
     </div>
-
     <div class="mobile-menu" id="mobileMenu">
         <a href="index.html">Home</a>
         <a href="accounts.html">Available Accounts</a>
         <a href="blog.html">Blog</a>
-        <a href="about.html">About Us</a>
-        <a href="reviews.html">Customer Reviews</a>
-        <a href="contact.html">Contact Us</a>
-        <a href="cart.html">Shopping Cart</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="reviews.html">Reviews</a>
+        <div class="mobile-controls">
+            <select id="mobileLanguageSelect" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="pt">Portuguese</option>
+                <option value="ar">Arabic</option>
+                <option value="it">Italian</option>
+                <option value="zh">Chinese</option>
+            </select>
+        </div>
     </div>
 </header>
-
-<main class="container">
-
-    <div class="breadcrumb">
-        <a href="index.html" data-i18n="home">Home</a> /
-        <a href="accounts.html" data-i18n="accounts">Available Accounts</a> /
-        <span data-i18n="details">Account Details</span>
-    </div>
-
-    <div id="productContainer">
-
-        <div class="not-found">
-            <h2>Loading Account...</h2>
-            <p>Please wait.</p>
-        </div>
-
-    </div>
-
-</main>
-
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <button class="lightbox-close" aria-label="Close image">×</button>
-    <img id="lightboxImage" src="" alt="Full account screenshot">
+<div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>›</span>
+    <a href="accounts.html">Available Accounts</a>
+    <span>›</span>
+    <span id="breadcrumbAccount">Account Details</span>
 </div>
-
-<div class="toast" id="toast"></div>
-
-<footer>
-
-    <div class="footer-inner">
-
-        <div>
-            <h3>FOSTER GAMING</h3>
-            <p>Premium, top-level and stacked Pokémon GO accounts. Explore our collection and find your next account.</p>
+<main class="container" id="mainContent">
+    <div class="product-layout">
+        <!-- IMAGE GALLERY -->
+        <section class="gallery">
+            <div class="main-image">
+                <img id="mainImage" src="" alt="Pokémon GO account screenshot">
+                <div class="image-counter" id="imageCounter">1 / 6</div>
+            </div>
+            <div class="thumbnails" id="thumbnails"></div>
+            <p class="gallery-note">
+                These six images are provided to give you a closer look at the account.
+                Select any thumbnail to view it in the main preview.
+            </p>
+        </section>
+        <!-- ACCOUNT INFORMATION -->
+        <section class="details">
+            <span class="status" id="accountStatus">AVAILABLE</span>
+            <p class="account-code" id="accountCode">FG001</p>
+            <h1 id="accountTitle">Pokémon GO Account</h1>
+            <p class="subtitle" id="accountSubtitle">
+                View the account information and screenshots before placing your order.
+            </p>
+            <div class="price-box">
+                <div class="price-label">Account Price</div>
+                <div class="price" id="accountPrice">$65</div>
+                <div class="price-note">USD · One-time purchase</div>
+            </div>
+            <div class="specifications">
+                <div class="spec-row">
+                    <span>Account ID</span>
+                    <strong id="specId">FG001</strong>
+                </div>
+                <div class="spec-row">
+                    <span>Pokémon GO Level</span>
+                    <strong id="specLevel">65</strong>
+                </div>
+                <div class="spec-row">
+                    <span>Account Status</span>
+                    <strong id="specStatus" class="available-text">Available</strong>
+                </div>
+                <div class="spec-row">
+                    <span>Number of Previews</span>
+                    <strong>6 Images</strong>
+                </div>
+                <div class="spec-row">
+                    <span>Price Currency</span>
+                    <strong>USD</strong>
+                </div>
+            </div>
+            <div class="description">
+                <h3>About This Account</h3>
+                <p id="accountDescription">
+                    This Pokémon GO account is listed by Foster Gaming.
+                    Review the available screenshots and account information
+                    before making your purchase.
+                </p>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="addToCart">🛒 Add to Cart</button>
+                <button class="btn btn-secondary" id="orderNow">Order Now</button>
+            </div>
+            <a href="accounts.html" class="back-link">← Back to All Accounts</a>
+        </section>
+    </div>
+    <section class="benefits">
+        <div class="benefit">
+            <strong>✓ Detailed Previews</strong>
+            <p>View six individual images for each listed account before ordering.</p>
         </div>
-
+        <div class="benefit">
+            <strong>✓ Manual Order Review</strong>
+            <p>Orders and submitted payment information are reviewed before delivery.</p>
+        </div>
+        <div class="benefit">
+            <strong>✓ Customer Support</strong>
+            <p>Contact Foster Gaming if you need assistance with your order.</p>
+        </div>
+    </section>
+</main>
+<section class="not-found" id="notFound">
+    <h2>Account Not Found</h2>
+    <p>
+        The account ID in this link does not match an account in our listing.
+        Please return to the accounts page to select another account.
+    </p>
+    <a href="accounts.html" class="btn btn-primary">View Available Accounts</a>
+</section>
+<footer>
+    <div class="footer-content">
+        <div>
+            <h3>Foster Gaming</h3>
+            <p>
+                Your destination for Pokémon GO account purchases and swaps.
+                Explore our account listings and contact us for assistance.
+            </p>
+        </div>
         <div>
             <h3>Quick Links</h3>
-            <p><a href="index.html">Home</a></p>
-            <p><a href="accounts.html">Available Accounts</a></p>
-            <p><a href="blog.html">Blog</a></p>
-            <p><a href="about.html">About Us</a></p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="accounts.html">Available Accounts</a>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="blog.html">Blog</a>
+                <a href="about.html">About Us</a>
+                <a href="reviews.html">Reviews</a>
+            </div>
         </div>
-
         <div>
-            <h3>Customer Service</h3>
-            <p><a href="contact.html">Contact</a></p>
-            <p><a href="reviews.html">Reviews</a></p>
-            <p><a href="cart.html">Shopping Cart</a></p>
+            <h3>Contact</h3>
+            <div class="footer-links">
+                <a href="mailto:harishwilliams010@gmail.com">Email Us</a>
+                <a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener">TikTok</a>
+                <a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener">TikTok 2</a>
+                <a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener">Snapchat</a>
+                <a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener">Discord</a>
+            </div>
         </div>
-
-        <div>
-            <h3>Connect With Us</h3>
-            <p><a href="https://www.tiktok.com/@williamfoster83" target="_blank" rel="noopener">TikTok</a></p>
-            <p><a href="https://www.tiktok.com/@fostergames5" target="_blank" rel="noopener">TikTok 2</a></p>
-            <p><a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener">Snapchat</a></p>
-            <p><a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener">Discord</a></p>
-            <p><a href="mailto:harishwilliams010@gmail.com">Email Us</a></p>
-        </div>
-
     </div>
-
     <div class="footer-bottom">
-        <p>© <span id="year"></span> Foster Gaming. All rights reserved.</p>
-        <p>Developed by BITBRIDGE TECHNOLOGIES INC</p>
+        © <span id="year"></span> Foster Gaming. All rights reserved.<br>
+        <strong>Developed by BITBRIDGE TECHNOLOGIES INC</strong>
     </div>
-
 </footer>
-
 <script>
-
-/* ==========================================
-   FOSTER GAMING IMAGE CONFIGURATION
-
-   All images are hosted externally.
-
-   Replace the logo URL with your actual
-   RAW GitHub logo URL when available.
-========================================== */
-
-const BRAND_IMAGES = {
-
-    // PLACEHOLDER: Replace with your actual RAW GitHub logo URL.
-    logo: "REPLACE_WITH_YOUR_RAW_GITHUB_LOGO_URL"
-
-};
-
-
-/* ==========================================
-   ACCOUNT IMAGE CONFIGURATION
-
-   FG001 and FG002 are actual supplied URLs.
-
-   FG003-FG019 and FGS001-FGS005 are DEMO URLs.
-   Replace DEMO URLs with your actual images.
-========================================== */
-
-const ACCOUNT_IMAGES = {
-
-    FG001: [
-        "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2913.jpeg",
-        "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2914.jpeg",
-        "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2915.jpeg",
-        "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2916.jpeg",
-        "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2917.jpeg",
-        "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2918.jpeg"
-    ],
-
-    FG002: [
-        "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2920.jpeg",
-        "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2921.jpeg",
-        "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2922.jpeg",
-        "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2923.jpeg",
-        "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2924.jpeg",
-        "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2925.jpeg"
-    ]
-
-};
-
-
-/* Generate clearly labelled DEMO image URLs */
-
-for(let i=3;i<=19;i++){
-
-    const id="FG"+String(i).padStart(3,"0");
-
-    ACCOUNT_IMAGES[id]=Array.from({length:6},(_,index)=>
-        `https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Account-Images/refs/heads/main/${id}/${index+1}.jpeg`
-    );
-
-}
-
-for(let i=1;i<=5;i++){
-
-    const id="FGS"+String(i).padStart(3,"0");
-
-    ACCOUNT_IMAGES[id]=Array.from({length:6},(_,index)=>
-        `https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Account-Images/refs/heads/main/${id}/${index+1}.jpeg`
-    );
-
-}
-
-
-/* ==========================================
-   ACCOUNT DATABASE
-========================================== */
-
-const ACCOUNTS = [];
-
-const levels = [
-    65,66,67,68,69,
-    70,70,70,70,
-    71,72,73,74,75,76,77,
-    80,80,80
-];
-
-levels.forEach((level,index)=>{
-
-    const id="FG"+String(index+1).padStart(3,"0");
-
-    ACCOUNTS.push({
-
-        id:id,
-
-        level:level,
-
-        title:`Pokémon GO Level ${level} Premium Account`,
-
-        description:
-        `This is Foster Gaming account ${id}, a Pokémon GO account at level ${level}. Explore the six account screenshots to review the account before purchasing. Contact Foster Gaming if you need additional information.`,
-
-        price:level<=70?65:78,
-
+/* =====================================================
+   FOSTER GAMING ACCOUNT DATABASE
+   Each account has exactly six image URLs.
+   FG001 and FG002 use the actual supplied image URLs.
+   FG003-FG019 and sold accounts use DEMO image URLs.
+   Replace those demo URLs when the real screenshots
+   have been uploaded to the separate public GitHub repo.
+===================================================== */
+const accounts = [
+    {
+        id:"FG001",
+        level:65,
+        price:65,
         status:"available",
-
-        images:ACCOUNT_IMAGES[id],
-
-        imageType:index<2?"ACTUAL GITHUB IMAGES":"DEMO GITHUB IMAGES - REPLACE LATER"
-
-    });
-
-});
-
-
-/* SOLD ACCOUNTS */
-
-const SOLD_LEVELS=[65,67,69,70,71];
-
-SOLD_LEVELS.forEach((level,index)=>{
-
-    const id="FGS"+String(index+1).padStart(3,"0");
-
-    ACCOUNTS.push({
-
-        id:id,
-
-        level:level,
-
-        title:`Pokémon GO Level ${level} Account`,
-
-        description:
-        `This Foster Gaming account has already been sold. It remains visible for customers to explore previously listed account examples.`,
-
-        price:level<=70?65:78,
-
+        demo:false,
+        images:[
+            "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2913.jpeg",
+            "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2914.jpeg",
+            "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2915.jpeg",
+            "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2916.jpeg",
+            "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2917.jpeg",
+            "https://raw.githubusercontent.com/BitbridgeHQ/Level-61-images/refs/heads/main/IMG_2918.jpeg"
+        ]
+    },
+    {
+        id:"FG002",
+        level:66,
+        price:65,
+        status:"available",
+        demo:false,
+        images:[
+            "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2920.jpeg",
+            "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2921.jpeg",
+            "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2922.jpeg",
+            "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2923.jpeg",
+            "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2924.jpeg",
+            "https://raw.githubusercontent.com/BitbridgeHQ/Level-66/refs/heads/main/IMG_2925.jpeg"
+        ]
+    },
+    ...[
+        [ "FG003",67 ],
+        [ "FG004",68 ],
+        [ "FG005",69 ],
+        [ "FG006",70 ],
+        [ "FG007",70 ],
+        [ "FG008",70 ],
+        [ "FG009",70 ],
+        [ "FG010",71 ],
+        [ "FG011",72 ],
+        [ "FG012",73 ],
+        [ "FG013",74 ],
+        [ "FG014",75 ],
+        [ "FG015",76 ],
+        [ "FG016",77 ],
+        [ "FG017",80 ],
+        [ "FG018",80 ],
+        [ "FG019",80 ]
+    ].map(([id,level]) => ({
+        id,
+        level,
+        price:level <= 70 ? 65 : 78,
+        status:"available",
+        demo:true,
+        images:Array.from(
+            {length:6},
+            (_,i) =>
+                `https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Account-Images/refs/heads/main/${id}/${i+1}.jpeg`
+        )
+    })),
+    ...[
+        ["FGS001",65],
+        ["FGS002",67],
+        ["FGS003",69],
+        ["FGS004",70],
+        ["FGS005",71]
+    ].map(([id,level]) => ({
+        id,
+        level,
+        price:level <= 70 ? 65 : 78,
         status:"sold",
-
-        images:ACCOUNT_IMAGES[id],
-
-        imageType:"DEMO GITHUB IMAGES - REPLACE LATER"
-
-    });
-
-});
-
-
-/* ==========================================
-   TRANSLATIONS
-========================================== */
-
-const translations={
-
-en:{
-home:"Home",
-accounts:"Available Accounts",
-blog:"Blog",
-about:"About",
-reviews:"Reviews",
-contact:"Contact",
-details:"Account Details",
-available:"AVAILABLE",
-sold:"SOLD",
-level:"Account Level",
-id:"Account ID",
-price:"Price",
-status:"Status",
-description:"Account Description",
-add:"ADD TO CART",
-order:"ORDER NOW",
-back:"Back to Accounts",
-gallery:"Account Screenshot Gallery",
-why:"Why Buy From Foster Gaming?",
-prepared:"Carefully Prepared Accounts",
-previews:"Detailed Account Previews",
-support:"Customer Support",
-notfound:"Account Not Found",
-soldmessage:"This account has already been sold.",
-added:"Account added to cart successfully!",
-unavailable:"This account is not available for purchase."
-},
-
-es:{
-home:"Inicio",
-accounts:"Cuentas disponibles",
-blog:"Blog",
-about:"Nosotros",
-reviews:"Reseñas",
-contact:"Contacto",
-details:"Detalles de la cuenta",
-available:"DISPONIBLE",
-sold:"VENDIDO",
-level:"Nivel de cuenta",
-id:"ID de cuenta",
-price:"Precio",
-status:"Estado",
-description:"Descripción de la cuenta",
-add:"AÑADIR AL CARRITO",
-order:"COMPRAR AHORA",
-back:"Volver a las cuentas",
-gallery:"Galería de capturas",
-why:"¿Por qué comprar con nosotros?",
-prepared:"Cuentas cuidadosamente preparadas",
-previews:"Vistas detalladas",
-support:"Atención al cliente",
-notfound:"Cuenta no encontrada",
-soldmessage:"Esta cuenta ya ha sido vendida.",
-added:"¡Cuenta añadida correctamente!",
-unavailable:"Esta cuenta no está disponible."
-},
-
-fr:{
-home:"Accueil",
-accounts:"Comptes disponibles",
-blog:"Blog",
-about:"À propos",
-reviews:"Avis",
-contact:"Contact",
-details:"Détails du compte",
-available:"DISPONIBLE",
-sold:"VENDU",
-level:"Niveau du compte",
-id:"Identifiant",
-price:"Prix",
-status:"Statut",
-description:"Description du compte",
-add:"AJOUTER AU PANIER",
-order:"COMMANDER",
-back:"Retour aux comptes",
-gallery:"Galerie de captures",
-why:"Pourquoi acheter chez nous ?",
-prepared:"Comptes soigneusement préparés",
-previews:"Aperçus détaillés",
-support:"Assistance client",
-notfound:"Compte introuvable",
-soldmessage:"Ce compte a déjà été vendu.",
-added:"Compte ajouté au panier !",
-unavailable:"Ce compte n'est pas disponible."
-},
-
-de:{
-home:"Startseite",
-accounts:"Verfügbare Konten",
-blog:"Blog",
-about:"Über uns",
-reviews:"Bewertungen",
-contact:"Kontakt",
-details:"Kontodetails",
-available:"VERFÜGBAR",
-sold:"VERKAUFT",
-level:"Kontostufe",
-id:"Konto-ID",
-price:"Preis",
-status:"Status",
-description:"Kontobeschreibung",
-add:"IN DEN WARENKORB",
-order:"JETZT BESTELLEN",
-back:"Zurück zu den Konten",
-gallery:"Screenshot-Galerie",
-why:"Warum bei uns kaufen?",
-prepared:"Sorgfältig vorbereitete Konten",
-previews:"Detaillierte Vorschauen",
-support:"Kundenservice",
-notfound:"Konto nicht gefunden",
-soldmessage:"Dieses Konto wurde bereits verkauft.",
-added:"Konto erfolgreich hinzugefügt!",
-unavailable:"Dieses Konto ist nicht verfügbar."
-},
-
-pt:{
-home:"Início",
-accounts:"Contas disponíveis",
-blog:"Blog",
-about:"Sobre",
-reviews:"Avaliações",
-contact:"Contato",
-details:"Detalhes da conta",
-available:"DISPONÍVEL",
-sold:"VENDIDO",
-level:"Nível da conta",
-id:"ID da conta",
-price:"Preço",
-status:"Estado",
-description:"Descrição da conta",
-add:"ADICIONAR AO CARRINHO",
-order:"COMPRAR AGORA",
-back:"Voltar às contas",
-gallery:"Galeria de capturas",
-why:"Por que comprar conosco?",
-prepared:"Contas cuidadosamente preparadas",
-previews:"Pré-visualizações detalhadas",
-support:"Suporte ao cliente",
-notfound:"Conta não encontrada",
-soldmessage:"Esta conta já foi vendida.",
-added:"Conta adicionada com sucesso!",
-unavailable:"Esta conta não está disponível."
-},
-
-ar:{
-home:"الرئيسية",
-accounts:"الحسابات المتاحة",
-blog:"المدونة",
-about:"من نحن",
-reviews:"التقييمات",
-contact:"اتصل بنا",
-details:"تفاصيل الحساب",
-available:"متاح",
-sold:"مباع",
-level:"مستوى الحساب",
-id:"رقم الحساب",
-price:"السعر",
-status:"الحالة",
-description:"وصف الحساب",
-add:"أضف إلى السلة",
-order:"اطلب الآن",
-back:"العودة إلى الحسابات",
-gallery:"معرض الصور",
-why:"لماذا تشتري منا؟",
-prepared:"حسابات مجهزة بعناية",
-previews:"معاينات مفصلة",
-support:"دعم العملاء",
-notfound:"الحساب غير موجود",
-soldmessage:"تم بيع هذا الحساب بالفعل.",
-added:"تمت إضافة الحساب إلى السلة!",
-unavailable:"هذا الحساب غير متاح."
-},
-
-it:{
-home:"Home",
-accounts:"Account disponibili",
-blog:"Blog",
-about:"Chi siamo",
-reviews:"Recensioni",
-contact:"Contatti",
-details:"Dettagli account",
-available:"DISPONIBILE",
-sold:"VENDUTO",
-level:"Livello account",
-id:"ID account",
-price:"Prezzo",
-status:"Stato",
-description:"Descrizione account",
-add:"AGGIUNGI AL CARRELLO",
-order:"ORDINA ORA",
-back:"Torna agli account",
-gallery:"Galleria immagini",
-why:"Perché acquistare da noi?",
-prepared:"Account preparati con cura",
-previews:"Anteprime dettagliate",
-support:"Assistenza clienti",
-notfound:"Account non trovato",
-soldmessage:"Questo account è già stato venduto.",
-added:"Account aggiunto al carrello!",
-unavailable:"Questo account non è disponibile."
-},
-
-zh:{
-home:"首页",
-accounts:"可用账号",
-blog:"博客",
-about:"关于我们",
-reviews:"客户评价",
-contact:"联系我们",
-details:"账号详情",
-available:"可购买",
-sold:"已售出",
-level:"账号等级",
-id:"账号编号",
-price:"价格",
-status:"状态",
-description:"账号介绍",
-add:"加入购物车",
-order:"立即订购",
-back:"返回账号列表",
-gallery:"账号截图",
-why:"为什么选择我们？",
-prepared:"精心准备的账号",
-previews:"详细账号预览",
-support:"客户支持",
-notfound:"未找到账号",
-soldmessage:"此账号已售出。",
-added:"账号已成功加入购物车！",
-unavailable:"此账号暂不可购买。"
+        demo:true,
+        images:Array.from(
+            {length:6},
+            (_,i) =>
+                `https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Account-Images/refs/heads/main/${id}/${i+1}.jpeg`
+        )
+    }))
+];
+/* =====================================================
+   GET ACCOUNT ID FROM URL
+   Example: account-details.html?id=FG001
+===================================================== */
+const params = new URLSearchParams(window.location.search);
+const accountId = params.get("id");
+const account = accounts.find(item =>
+    item.id.toUpperCase() === String(accountId || "").toUpperCase()
+);
+const mainContent = document.getElementById("mainContent");
+const notFound = document.getElementById("notFound");
+if (!account) {
+    mainContent.style.display = "none";
+    notFound.style.display = "block";
+    document.title = "Account Not Found | Foster Gaming";
+} else {
+    loadAccount(account);
 }
-
-};
-
-
-/* ==========================================
-   LANGUAGE SYSTEM
-========================================== */
-
-let currentLanguage=localStorage.getItem("foster_language")||"en";
-
-function changeLanguage(){
-
-    currentLanguage=document.getElementById("languageSelect").value;
-
-    localStorage.setItem("foster_language",currentLanguage);
-
-    applyLanguage();
-
-}
-
-function applyLanguage(){
-
-    const lang=translations[currentLanguage]||translations.en;
-
-    document.documentElement.lang=currentLanguage;
-
-    document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
-
-    document.getElementById("languageSelect").value=currentLanguage;
-
-    document.querySelectorAll("[data-i18n]").forEach(element=>{
-
-        const key=element.dataset.i18n;
-
-        if(lang[key]) element.textContent=lang[key];
-
-    });
-
-}
-
-
-/* ==========================================
-   THEME SYSTEM
-========================================== */
-
-function toggleTheme(){
-
-    const dark=document.body.classList.toggle("dark");
-
-    localStorage.setItem("foster_theme",dark?"dark":"light");
-
-}
-
-if(localStorage.getItem("foster_theme")==="dark"){
-
-    document.body.classList.add("dark");
-
-}
-
-
-/* ==========================================
-   MOBILE NAVIGATION
-========================================== */
-
-function toggleMenu(){
-
-    const menu=document.getElementById("mobileMenu");
-
-    menu.style.display=menu.style.display==="block"?"none":"block";
-
-}
-
-
-/* ==========================================
-   ACCOUNT DETAILS DISPLAY
-========================================== */
-
-const params=new URLSearchParams(window.location.search);
-
-const accountId=params.get("id");
-
-const account=ACCOUNTS.find(item=>item.id===accountId);
-
-const container=document.getElementById("productContainer");
-
-function renderAccount(){
-
-    if(!account){
-
-        container.innerHTML=`
-        <div class="not-found">
-            <h2>${translations[currentLanguage].notfound}</h2>
-            <p>Please check the account ID and try again.</p>
-            <a href="accounts.html" class="btn btn-primary">
-                ${translations[currentLanguage].back}
-            </a>
-        </div>`;
-
-        return;
-
+/* =====================================================
+   DISPLAY ACCOUNT INFORMATION
+===================================================== */
+function loadAccount(item) {
+    document.title = `${item.id} Level ${item.level} | Foster Gaming`;
+    document.getElementById("breadcrumbAccount").textContent = item.id;
+    document.getElementById("accountCode").textContent = item.id;
+    document.getElementById("accountTitle").textContent =
+        `Pokémon GO Level ${item.level} Account`;
+    document.getElementById("accountSubtitle").textContent =
+        `Explore the six preview images and details for Foster Gaming account ${item.id}.`;
+    document.getElementById("accountPrice").textContent =
+        `$${item.price}`;
+    document.getElementById("specId").textContent = item.id;
+    document.getElementById("specLevel").textContent =
+        `Level ${item.level}`;
+    const status = document.getElementById("accountStatus");
+    const statusText = document.getElementById("specStatus");
+    if (item.status === "sold") {
+        status.textContent = "SOLD";
+        status.classList.add("sold");
+        statusText.textContent = "Sold";
+        statusText.className = "sold-text";
+        document.getElementById("addToCart").disabled = true;
+        document.getElementById("orderNow").disabled = true;
+        document.getElementById("addToCart").textContent = "Account Sold";
+        document.getElementById("orderNow").textContent = "Unavailable";
+        document.getElementById("addToCart").className =
+            "btn btn-disabled";
+        document.getElementById("orderNow").className =
+            "btn btn-disabled";
+    } else {
+        status.textContent = "AVAILABLE";
+        status.classList.remove("sold");
+        statusText.textContent = "Available";
+        statusText.className = "available-text";
     }
-
-    const t=translations[currentLanguage];
-
-    const available=account.status==="available";
-
-    container.innerHTML=`
-
-    <div class="product-layout">
-
-        <div class="gallery">
-
-            <div class="main-image-wrap">
-
-                <img
-                    class="main-image"
-                    id="mainImage"
-                    src="${account.images[0]}"
-                    alt="${account.title} screenshot"
-                    onclick="openLightbox()"
-                >
-
-                <span class="image-counter" id="imageCounter">
-                    1 / 6
-                </span>
-
-            </div>
-
-            <div class="thumbnails">
-
-                ${account.images.map((image,index)=>`
-
-                    <div class="thumb ${index===0?"active":""}"
-                         onclick="changeImage(${index})">
-
-                        <img src="${image}" alt="Account screenshot ${index+1}" loading="lazy">
-
-                    </div>
-
-                `).join("")}
-
-            </div>
-
-        </div>
-
-
-        <div class="product-info">
-
-            <span class="status ${available?"":"sold"}">
-
-                ${available?t.available:t.sold}
-
-            </span>
-
-            <h1>${account.title}</h1>
-
-            <div class="price">$${account.price.toFixed(2)} USD</div>
-
-            <p class="product-description">
-
-                ${account.description}
-
-            </p>
-
-            <div class="details-list">
-
-                <div class="detail-row">
-                    <span>${t.id}</span>
-                    <strong>${account.id}</strong>
-                </div>
-
-                <div class="detail-row">
-                    <span>${t.level}</span>
-                    <strong>Level ${account.level}</strong>
-                </div>
-
-                <div class="detail-row">
-                    <span>${t.price}</span>
-                    <strong>$${account.price} USD</strong>
-                </div>
-
-                <div class="detail-row">
-                    <span>${t.status}</span>
-                    <strong>${available?t.available:t.sold}</strong>
-                </div>
-
-            </div>
-
-            <h3>${t.description}</h3>
-
-            <p class="product-description">
-                ${account.description}
-            </p>
-
-            <div class="buttons">
-
-                ${available?`
-
-                    <button class="btn btn-primary" onclick="addToCart()">
-                        🛒 ${t.add}
-                    </button>
-
-                    <button class="btn btn-secondary" onclick="orderNow()">
-                        ${t.order} →
-                    </button>
-
-                `:`
-
-                    <button class="btn btn-disabled" disabled>
-                        ${t.sold}
-                    </button>
-
-                `}
-
-            </div>
-
-            <div class="trust-box">
-
-                <strong>✓ Detailed Account Previews</strong><br>
-
-                <strong>✓ Manual Payment Review</strong><br>
-
-                <strong>✓ Customer Support</strong><br>
-
-                <strong>✓ Account Delivery After Payment Approval</strong>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <section class="section">
-
-        <h2>${t.gallery}</h2>
-
-        <p class="product-description">
-            Explore all six screenshots of this Pokémon GO account.
-            Select any screenshot to view it in full size.
-        </p>
-
-    </section>
-
-
-    <section class="section">
-
-        <h2>${t.why}</h2>
-
-        <div class="features">
-
-            <div class="feature">
-                <h3>🎮 ${t.prepared}</h3>
-                <p>Explore our collection of premium Pokémon GO accounts.</p>
-            </div>
-
-            <div class="feature">
-                <h3>📸 ${t.previews}</h3>
-                <p>Review account screenshots before making your purchase.</p>
-            </div>
-
-            <div class="feature">
-                <h3>💬 ${t.support}</h3>
-                <p>Contact our team whenever you need assistance.</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    `;
-
-    document.title=account.id+" | Foster Gaming";
-
+    document.getElementById("accountDescription").textContent =
+        `Foster Gaming account ${item.id} is a Pokémon GO account listed at level ${item.level}. The listed price is $${item.price} USD. Review all six individual screenshots before placing your order. Orders are subject to payment review and confirmation.`;
+    document.getElementById("mainImage").src = item.images[0];
+    renderThumbnails(item);
 }
-
-
-/* ==========================================
-   GALLERY FUNCTIONS
-========================================== */
-
-let activeImage=0;
-
-function changeImage(index){
-
-    if(!account)return;
-
-    activeImage=index;
-
-    document.getElementById("mainImage").src=account.images[index];
-
-    document.getElementById("imageCounter").textContent=(index+1)+" / 6";
-
-    document.querySelectorAll(".thumb").forEach((thumb,i)=>{
-
-        thumb.classList.toggle("active",i===index);
-
+/* =====================================================
+   IMAGE GALLERY
+===================================================== */
+function renderThumbnails(item) {
+    const thumbnails = document.getElementById("thumbnails");
+    thumbnails.innerHTML = "";
+    item.images.forEach((url,index) => {
+        const button = document.createElement("button");
+        button.className = "thumbnail" + (index === 0 ? " active" : "");
+        button.type = "button";
+        button.setAttribute("aria-label",`View image ${index+1}`);
+        const image = document.createElement("img");
+        image.src = url;
+        image.alt = `${item.id} screenshot ${index+1}`;
+        image.loading = "lazy";
+        image.onerror = function() {
+            this.style.opacity = ".25";
+        };
+        button.appendChild(image);
+        button.addEventListener("click",() => {
+            document.getElementById("mainImage").src = url;
+            document.getElementById("imageCounter").textContent =
+                `${index+1} / 6`;
+            document.querySelectorAll(".thumbnail").forEach(thumb =>
+                thumb.classList.remove("active")
+            );
+            button.classList.add("active");
+        });
+        thumbnails.appendChild(button);
     });
-
 }
-
-function openLightbox(){
-
-    if(!account)return;
-
-    document.getElementById("lightboxImage").src=account.images[activeImage];
-
-    document.getElementById("lightbox").style.display="flex";
-
-}
-
-function closeLightbox(){
-
-    document.getElementById("lightbox").style.display="none";
-
-}
-
-
-/* ==========================================
-   SHOPPING CART
-
+/* =====================================================
+   CART SYSTEM
    Storage key: foster_cart
-
-   Cart format:
-   {
-       id,
-       level,
-       price,
-       title,
-       image,
-       quantity
-   }
-========================================== */
-
-function getCart(){
-
-    try{
-
-        return JSON.parse(localStorage.getItem("foster_cart"))||[];
-
-    }catch(error){
-
+   Cart entries contain:
+   id, level, price, image, title, quantity
+===================================================== */
+function getCart() {
+    try {
+        const stored = JSON.parse(
+            localStorage.getItem("foster_cart") || "[]"
+        );
+        return Array.isArray(stored) ? stored : [];
+    } catch(error) {
         return [];
-
     }
-
 }
-
-function saveCart(cart){
-
+function saveCart(cart) {
     localStorage.setItem("foster_cart",JSON.stringify(cart));
-
     updateCartCount();
-
 }
-
-function updateCartCount(){
-
-    const cart=getCart();
-
-    const count=cart.reduce((sum,item)=>sum+(Number(item.quantity)||1),0);
-
-    document.getElementById("cartCount").textContent=count;
-
+function updateCartCount() {
+    const cart = getCart();
+    const count = cart.reduce(
+        (total,item) => total + Number(item.quantity || 1),
+        0
+    );
+    document.getElementById("cartCount").textContent = count;
 }
-
-function addToCart(){
-
-    if(!account||account.status!=="available"){
-
-        showToast(translations[currentLanguage].unavailable);
-
-        return;
-
+function addAccountToCart(item) {
+    if (item.status !== "available") {
+        alert("This account is no longer available.");
+        return false;
     }
-
-    const cart=getCart();
-
-    if(cart.some(item=>item.id===account.id)){
-
-        showToast("This account is already in your cart.");
-
-        return;
-
+    const cart = getCart();
+    const existing = cart.find(product => product.id === item.id);
+    if (existing) {
+        alert("This account is already in your cart.");
+        window.location.href = "cart.html";
+        return false;
     }
-
     cart.push({
-
-        id:account.id,
-
-        level:account.level,
-
-        price:account.price,
-
-        title:account.title,
-
-        image:account.images[0],
-
+        id:item.id,
+        level:item.level,
+        price:item.price,
+        image:item.images[0],
+        title:`Pokémon GO Level ${item.level} Account`,
         quantity:1
-
     });
-
     saveCart(cart);
-
-    showToast(translations[currentLanguage].added);
-
+    return true;
 }
-
-function orderNow(){
-
-    if(!account||account.status!=="available")return;
-
-    const cart=getCart();
-
-    if(!cart.some(item=>item.id===account.id)){
-
-        addToCart();
-
+/* ADD TO CART */
+document.getElementById("addToCart").addEventListener("click",() => {
+    if (!account || account.status !== "available") return;
+    const added = addAccountToCart(account);
+    if (added) {
+        alert(`${account.id} has been added to your cart.`);
     }
-
-    window.location.href="checkout.html";
-
+});
+/* ORDER NOW */
+document.getElementById("orderNow").addEventListener("click",() => {
+    if (!account || account.status !== "available") return;
+    addAccountToCart(account);
+    window.location.href = "checkout.html";
+});
+/* =====================================================
+   THEME SWITCHER
+===================================================== */
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(theme) {
+    document.body.classList.toggle("dark",theme === "dark");
+    themeToggle.textContent =
+        theme === "dark" ? "☀️" : "🌙";
+    localStorage.setItem("foster_theme",theme);
 }
-
-
-/* ==========================================
-   NOTIFICATIONS
-========================================== */
-
-function showToast(message){
-
-    const toast=document.getElementById("toast");
-
-    toast.textContent=message;
-
-    toast.style.display="block";
-
-    setTimeout(()=>{
-
-        toast.style.display="none";
-
-    },3000);
-
+const savedTheme = localStorage.getItem("foster_theme") || "light";
+applyTheme(savedTheme);
+themeToggle.addEventListener("click",() => {
+    const newTheme =
+        document.body.classList.contains("dark") ? "light" : "dark";
+    applyTheme(newTheme);
+});
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+const hamburger = document.getElementById("hamburger");
+const mobileMenu = document.getElementById("mobileMenu");
+hamburger.addEventListener("click",() => {
+    mobileMenu.classList.toggle("open");
+    hamburger.textContent =
+        mobileMenu.classList.contains("open") ? "✕" : "☰";
+});
+/* =====================================================
+   LANGUAGE PREFERENCE
+   The selected language is saved for use across pages.
+   Full page translations will be connected through the
+   individual page language dictionaries.
+===================================================== */
+const languageSelect = document.getElementById("languageSelect");
+const mobileLanguageSelect =
+    document.getElementById("mobileLanguageSelect");
+function setLanguage(language) {
+    const supported = [
+        "en","es","fr","de","pt","ar","it","zh"
+    ];
+    if (!supported.includes(language)) language = "en";
+    localStorage.setItem("foster_language",language);
+    languageSelect.value = language;
+    mobileLanguageSelect.value = language;
+    document.documentElement.lang = language;
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
 }
-
-
-/* ==========================================
-   LOGO
-========================================== */
-
-if(BRAND_IMAGES.logo.startsWith("https://")){
-
-    document.getElementById("headerLogo").src=BRAND_IMAGES.logo;
-
-}else{
-
-    document.getElementById("headerLogo").style.display="none";
-
-}
-
-
-/* ==========================================
-   INITIALIZATION
-========================================== */
-
-document.getElementById("year").textContent=new Date().getFullYear();
-
-applyLanguage();
-
-renderAccount();
-
+const savedLanguage =
+    localStorage.getItem("foster_language") || "en";
+setLanguage(savedLanguage);
+languageSelect.addEventListener("change",event => {
+    setLanguage(event.target.value);
+});
+mobileLanguageSelect.addEventListener("change",event => {
+    setLanguage(event.target.value);
+});
+/* =====================================================
+   FOOTER YEAR
+===================================================== */
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+/* INITIALIZE */
 updateCartCount();
-
 </script>
-
 </body>
 </html>
