@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#e32636">
+<meta name="description" content="Read customer reviews and share your experience with Foster Gaming.">
 <title>Customer Reviews | Foster Gaming</title>
+
 <style>
 :root {
     --red:#e32636;
@@ -12,597 +13,747 @@
     --green:#159447;
     --bg:#f5f6f8;
     --card:#ffffff;
-    --text:#171717;
-    --muted:#707782;
+    --text:#202124;
+    --muted:#6b7280;
     --border:#e5e7eb;
-    --header:#ffffff;
-    --shadow:0 10px 30px rgba(0,0,0,.06);
+    --star:#f5a623;
 }
+
 body.dark {
-    --bg:#101114;
-    --card:#191b20;
+    --bg:#111318;
+    --card:#1b1e25;
     --text:#f5f5f5;
-    --muted:#a0a5af;
-    --border:#30333a;
-    --header:#191b20;
-    --shadow:0 10px 30px rgba(0,0,0,.2);
+    --muted:#a5aab5;
+    --border:#30343d;
 }
+
 * {
     margin:0;
     padding:0;
     box-sizing:border-box;
 }
+
+html {
+    scroll-behavior:smooth;
+}
+
 body {
     font-family:Arial,Helvetica,sans-serif;
     background:var(--bg);
     color:var(--text);
-    line-height:1.6;
-    transition:.25s;
+    line-height:1.7;
 }
+
 a {
     color:inherit;
     text-decoration:none;
 }
+
 button,input,textarea,select {
     font:inherit;
 }
-button {
-    cursor:pointer;
-}
+
 .container {
-    width:min(1150px,92%);
+    width:min(1160px,92%);
     margin:auto;
 }
+
 /* HEADER */
+
 header {
-    background:var(--header);
+    background:var(--card);
     border-bottom:1px solid var(--border);
     position:sticky;
     top:0;
     z-index:1000;
 }
-.navbar {
-    min-height:75px;
+
+.header-inner {
+    min-height:76px;
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:20px;
 }
-.logo {
+
+.brand {
     display:flex;
     align-items:center;
     gap:10px;
-    font-size:21px;
-    font-weight:900;
+    flex-shrink:0;
 }
-.logo img {
-    width:42px;
-    height:42px;
+
+.brand img {
+    width:48px;
+    height:48px;
     object-fit:contain;
 }
-.logo span {
+
+.brand-name {
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:-.6px;
+}
+
+.brand-name span {
     color:var(--red);
 }
-.nav-links {
+
+nav {
     display:flex;
     align-items:center;
     gap:22px;
 }
-.nav-links a {
-    font-size:14px;
+
+nav a {
+    font-size:13px;
     font-weight:700;
     color:var(--muted);
-    transition:.2s;
 }
-.nav-links a:hover,
-.nav-links a.active {
+
+nav a:hover,
+nav a.active {
     color:var(--red);
 }
-.nav-actions {
+
+.header-actions {
     display:flex;
     align-items:center;
     gap:10px;
 }
-.icon-btn {
-    background:var(--bg);
+
+.header-select,
+.icon-button {
     border:1px solid var(--border);
+    background:var(--bg);
     color:var(--text);
-    padding:9px 11px;
     border-radius:9px;
+    padding:9px 10px;
+}
+
+.icon-button {
+    min-width:39px;
+    position:relative;
     font-size:17px;
 }
-.cart-link {
-    position:relative;
-    background:var(--red);
-    color:white;
-    padding:10px 13px;
-    border-radius:9px;
-    font-size:14px;
-    font-weight:bold;
-}
+
 .cart-count {
     position:absolute;
-    top:-8px;
-    right:-8px;
-    background:var(--green);
+    top:-7px;
+    right:-7px;
+    background:var(--red);
     color:white;
     font-size:10px;
-    min-width:19px;
-    height:19px;
+    font-weight:800;
+    min-width:18px;
+    height:18px;
     border-radius:50%;
     display:grid;
     place-items:center;
-    padding:2px;
 }
-select {
-    background:var(--bg);
-    color:var(--text);
-    border:1px solid var(--border);
-    border-radius:8px;
-    padding:9px 7px;
-    max-width:105px;
-}
-.menu-btn {
+
+.menu-toggle {
     display:none;
-}
-.mobile-menu {
-    display:none;
-    background:var(--card);
-    border-top:1px solid var(--border);
-    padding:15px 4%;
-}
-.mobile-menu.open {
-    display:grid;
-    gap:13px;
-}
-.mobile-menu a {
+    border:0;
+    background:transparent;
     color:var(--text);
-    font-weight:bold;
-    padding:5px 0;
+    font-size:25px;
 }
+
 /* HERO */
+
 .hero {
-    padding:85px 0 75px;
-    text-align:center;
-    background:linear-gradient(135deg,#171717,#303030);
+    background:linear-gradient(120deg,#111,#292929 65%,#641b23);
     color:white;
-    position:relative;
-    overflow:hidden;
-}
-.hero::before {
-    content:"";
-    position:absolute;
-    width:350px;
-    height:350px;
-    background:rgba(227,38,54,.2);
-    border-radius:50%;
-    top:-180px;
-    right:-70px;
-}
-.hero-content {
-    position:relative;
-    z-index:1;
-}
-.hero-label {
-    display:inline-block;
-    background:rgba(227,38,54,.17);
-    color:#ff6672;
-    padding:7px 16px;
-    border-radius:30px;
-    font-size:12px;
-    font-weight:bold;
-    margin-bottom:18px;
-}
-.hero h1 {
-    font-size:clamp(34px,6vw,55px);
-    line-height:1.15;
-    margin-bottom:17px;
-}
-.hero p {
-    max-width:650px;
-    margin:auto;
-    color:#d0d0d0;
-    font-size:16px;
-}
-/* INTRO */
-.intro-section {
-    padding:65px 0 35px;
-}
-.section-heading {
+    padding:85px 0;
     text-align:center;
-    margin-bottom:35px;
 }
+
+.hero-label {
+    color:#ff9aa3;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.hero h1 {
+    font-size:clamp(35px,6vw,54px);
+    line-height:1.15;
+    margin-bottom:16px;
+}
+
+.hero h1 span {
+    color:#ff4656;
+}
+
+.hero p {
+    color:#ddd;
+    max-width:680px;
+    margin:auto;
+    font-size:15px;
+}
+
+/* GENERAL */
+
+.section {
+    padding:65px 0;
+}
+
+.section-heading {
+    margin-bottom:28px;
+}
+
+.section-label {
+    color:var(--red);
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:8px;
+}
+
 .section-heading h2 {
     font-size:30px;
-    margin-bottom:9px;
+    line-height:1.25;
 }
+
 .section-heading p {
     color:var(--muted);
-    max-width:650px;
-    margin:auto;
+    font-size:14px;
+    margin-top:10px;
 }
-/* REVIEW NOTICE */
-.review-notice {
-    max-width:850px;
-    margin:0 auto 35px;
-    padding:20px 22px;
-    border:1px solid rgba(227,38,54,.25);
-    background:rgba(227,38,54,.06);
-    border-radius:13px;
-    display:flex;
-    align-items:flex-start;
-    gap:15px;
+
+/* REVIEW SUMMARY */
+
+.summary-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:30px;
+    display:grid;
+    grid-template-columns:1fr 1.5fr;
+    gap:35px;
+    align-items:center;
 }
-.notice-icon {
-    font-size:25px;
+
+.rating-overview {
+    text-align:center;
+    padding:15px;
 }
-.review-notice h3 {
-    font-size:15px;
-    margin-bottom:4px;
+
+.rating-number {
+    font-size:58px;
+    font-weight:900;
+    line-height:1.1;
 }
-.review-notice p {
-    font-size:13px;
+
+.stars {
+    color:var(--star);
+    letter-spacing:3px;
+    font-size:22px;
+    margin:8px 0;
+}
+
+.rating-caption {
     color:var(--muted);
+    font-size:13px;
 }
-/* REVIEW FORM */
-.review-section {
-    padding:30px 0 75px;
+
+.rating-notice {
+    background:rgba(227,38,54,.08);
+    border:1px solid rgba(227,38,54,.2);
+    border-radius:10px;
+    padding:18px;
 }
-.review-layout {
+
+.rating-notice strong {
+    display:block;
+    color:var(--red);
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.rating-notice p {
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* REVIEWS GRID */
+
+.reviews-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.review-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:23px;
+    display:flex;
+    flex-direction:column;
+    min-height:260px;
+    transition:.2s;
+}
+
+.review-card:hover {
+    transform:translateY(-3px);
+    border-color:rgba(227,38,54,.5);
+}
+
+.review-top {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-bottom:16px;
+}
+
+.review-avatar {
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    object-fit:cover;
+    background:var(--bg);
+    border:1px solid var(--border);
+}
+
+.review-name {
+    font-size:14px;
+    font-weight:900;
+}
+
+.demo-tag {
+    display:inline-block;
+    font-size:9px;
+    font-weight:900;
+    color:var(--red);
+    background:rgba(227,38,54,.1);
+    padding:3px 7px;
+    border-radius:5px;
+    margin-top:3px;
+    text-transform:uppercase;
+}
+
+.review-stars {
+    color:var(--star);
+    font-size:15px;
+    letter-spacing:2px;
+    margin-bottom:9px;
+}
+
+.review-title {
+    font-size:15px;
+    font-weight:900;
+    margin-bottom:7px;
+}
+
+.review-text {
+    color:var(--muted);
+    font-size:13px;
+    flex:1;
+}
+
+.review-date {
+    color:var(--muted);
+    font-size:10px;
+    margin-top:17px;
+    border-top:1px solid var(--border);
+    padding-top:12px;
+}
+
+/* SUBMIT REVIEW */
+
+.review-form-layout {
     display:grid;
     grid-template-columns:.8fr 1.2fr;
-    gap:25px;
+    gap:28px;
     align-items:start;
 }
-.review-side {
+
+.review-info {
     background:#171717;
     color:white;
-    border-radius:17px;
-    padding:30px;
-    position:relative;
-    overflow:hidden;
+    border-radius:16px;
+    padding:28px;
 }
-.review-side::after {
-    content:"★";
-    position:absolute;
-    font-size:180px;
-    color:rgba(227,38,54,.12);
-    right:-10px;
-    bottom:-75px;
-    line-height:1;
+
+.review-info h2 {
+    font-size:24px;
+    line-height:1.3;
+    margin-bottom:13px;
 }
-.review-side h2 {
-    font-size:25px;
-    margin-bottom:12px;
-    position:relative;
-    z-index:1;
+
+.review-info p {
+    color:#ccc;
+    font-size:13px;
+    margin-bottom:20px;
 }
-.review-side p {
-    color:#c7c7c7;
-    font-size:14px;
-    position:relative;
-    z-index:1;
-}
-.review-side ul {
-    list-style:none;
-    margin-top:25px;
-    display:grid;
-    gap:14px;
-    position:relative;
-    z-index:1;
-}
-.review-side li {
+
+.review-benefit {
+    display:flex;
+    gap:11px;
+    margin-top:15px;
     font-size:13px;
     color:#eee;
 }
-.review-side li span {
-    color:#ff6672;
-    margin-right:8px;
+
+.review-benefit span {
+    color:#ff4656;
+    font-weight:900;
 }
-.review-form {
+
+.form-card {
     background:var(--card);
     border:1px solid var(--border);
-    border-radius:17px;
-    padding:30px;
-    box-shadow:var(--shadow);
+    border-radius:16px;
+    padding:28px;
 }
-.review-form h2 {
-    font-size:24px;
-    margin-bottom:7px;
+
+.form-card h2 {
+    font-size:23px;
+    margin-bottom:8px;
 }
+
 .form-intro {
     color:var(--muted);
     font-size:13px;
-    margin-bottom:24px;
+    margin-bottom:23px;
 }
+
 .form-group {
-    margin-bottom:18px;
+    margin-bottom:17px;
 }
+
 .form-group label {
     display:block;
     font-size:13px;
-    font-weight:bold;
+    font-weight:800;
     margin-bottom:7px;
 }
+
 .form-group input,
 .form-group textarea,
 .form-group select {
     width:100%;
-    max-width:none;
-    padding:13px 14px;
+    padding:12px 13px;
     border:1px solid var(--border);
     background:var(--bg);
     color:var(--text);
-    border-radius:9px;
+    border-radius:8px;
     outline:none;
-    transition:.2s;
+    font-size:14px;
 }
+
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
     border-color:var(--red);
-    box-shadow:0 0 0 3px rgba(227,38,54,.1);
 }
+
 .form-group textarea {
-    min-height:140px;
+    min-height:135px;
     resize:vertical;
 }
-/* STAR RATING */
-.rating-options {
+
+.form-row {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+/* STAR RATING INPUT */
+
+.rating-picker {
     display:flex;
     flex-direction:row-reverse;
     justify-content:flex-end;
     gap:5px;
-    margin-top:5px;
 }
-.rating-options input {
+
+.rating-picker input {
     display:none;
 }
-.rating-options label {
-    font-size:34px;
-    color:#b9bdc5;
+
+.rating-picker label {
+    font-size:30px;
+    color:#c8c8c8;
     cursor:pointer;
     transition:.15s;
-    margin:0;
 }
-.rating-options label:hover,
-.rating-options label:hover ~ label,
-.rating-options input:checked ~ label {
-    color:#f5b400;
+
+.rating-picker label:hover,
+.rating-picker label:hover ~ label,
+.rating-picker input:checked ~ label {
+    color:var(--star);
 }
-.rating-caption {
-    font-size:12px;
-    color:var(--muted);
-    margin-top:5px;
-}
-.submit-btn {
+
+.submit-button {
     width:100%;
-    border:none;
+    border:0;
     background:var(--red);
     color:white;
     padding:14px;
     border-radius:9px;
-    font-weight:bold;
-    font-size:15px;
-    transition:.2s;
+    font-weight:900;
+    cursor:pointer;
 }
-.submit-btn:hover {
+
+.submit-button:hover {
     background:var(--red-dark);
-    transform:translateY(-2px);
 }
+
 .form-note {
-    color:var(--muted);
-    font-size:12px;
     margin-top:13px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.form-status {
+    display:none;
+    margin-top:15px;
+    padding:12px;
+    border-radius:8px;
+    background:rgba(21,148,71,.1);
+    color:var(--green);
+    font-size:13px;
+}
+
+/* CTA */
+
+.cta {
+    background:linear-gradient(120deg,#171717,#292929);
+    color:white;
+    padding:45px 25px;
+    border-radius:17px;
     text-align:center;
 }
-.status-message {
-    display:none;
-    padding:13px;
-    margin-top:15px;
-    border-radius:9px;
-    font-size:13px;
-    line-height:1.5;
-}
-.status-message.show {
-    display:block;
-}
-.status-message.success {
-    background:rgba(21,148,71,.12);
-    color:var(--green);
-}
-.status-message.error {
-    background:rgba(227,38,54,.12);
-    color:var(--red);
-}
-/* REVIEW POLICY */
-.policy-section {
-    padding:0 0 75px;
-}
-.policy-box {
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:15px;
-    padding:25px;
-}
-.policy-box h2 {
-    font-size:21px;
+
+.cta h2 {
+    font-size:28px;
     margin-bottom:10px;
 }
-.policy-box p {
-    color:var(--muted);
-    font-size:13px;
-    margin-bottom:9px;
+
+.cta p {
+    color:#ccc;
+    font-size:14px;
+    margin-bottom:20px;
 }
+
+.cta a {
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:8px;
+    background:var(--red);
+    color:white;
+    font-size:13px;
+    font-weight:900;
+}
+
 /* FOOTER */
+
 footer {
-    background:#111;
+    background:#101010;
     color:white;
     padding:55px 0 20px;
+    margin-top:65px;
 }
+
 .footer-grid {
     display:grid;
-    grid-template-columns:1.5fr 1fr 1fr;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
     gap:35px;
-    padding-bottom:35px;
+    margin-bottom:40px;
 }
+
 .footer-brand {
-    font-size:23px;
+    font-size:22px;
     font-weight:900;
     margin-bottom:12px;
 }
+
 .footer-brand span {
     color:var(--red);
 }
-.footer-grid p {
+
+.footer-about {
     color:#aaa;
     font-size:13px;
-    max-width:340px;
+    max-width:290px;
 }
-.footer-grid h3 {
-    font-size:15px;
+
+footer h4 {
+    font-size:14px;
     margin-bottom:15px;
 }
+
 .footer-links {
-    display:grid;
+    display:flex;
+    flex-direction:column;
     gap:10px;
 }
+
 .footer-links a {
     color:#aaa;
     font-size:13px;
 }
+
 .footer-links a:hover {
     color:white;
 }
+
 .footer-bottom {
-    border-top:1px solid #333;
+    border-top:1px solid #303030;
     padding-top:20px;
     display:flex;
     justify-content:space-between;
-    gap:15px;
     flex-wrap:wrap;
-    color:#aaa;
-    font-size:12px;
+    gap:12px;
+    color:#999;
+    font-size:11px;
 }
-.developer {
-    color:white;
-    font-weight:bold;
+
+.developer-credit {
+    color:#ddd;
+    font-weight:800;
+    letter-spacing:.5px;
 }
-.developer span {
-    color:var(--red);
-}
-/* RTL */
-body.rtl {
-    direction:rtl;
-    text-align:right;
-}
-body.rtl .navbar,
-body.rtl .nav-actions,
-body.rtl .footer-bottom {
-    direction:rtl;
-}
-body.rtl .cart-count {
-    right:auto;
-    left:-8px;
-}
-body.rtl .review-notice {
-    direction:rtl;
-}
-body.rtl .rating-options {
-    flex-direction:row;
-    justify-content:flex-end;
-}
-body.rtl .review-side li span {
-    margin-right:0;
-    margin-left:8px;
-}
+
 /* RESPONSIVE */
-@media(max-width:950px) {
-    .nav-links {
-        gap:12px;
+
+@media(max-width:1000px) {
+    nav {
+        gap:13px;
     }
-    .nav-links a {
+
+    nav a {
         font-size:12px;
     }
-}
-@media(max-width:780px) {
-    .nav-links {
-        display:none;
-    }
-    .menu-btn {
-        display:block;
-    }
-    .navbar {
-        min-height:68px;
-    }
-    .review-layout {
-        grid-template-columns:1fr;
-    }
-    .footer-grid {
-        grid-template-columns:1fr 1fr;
-    }
-    .footer-grid > div:first-child {
-        grid-column:1/-1;
-    }
-}
-@media(max-width:480px) {
-    .nav-actions {
-        gap:6px;
-    }
-    select {
-        max-width:82px;
+
+    .header-select {
+        max-width:90px;
         font-size:11px;
     }
-    .icon-btn {
-        padding:8px;
+
+    .footer-grid {
+        grid-template-columns:repeat(2,1fr);
     }
-    .logo {
-        font-size:17px;
+
+    .reviews-grid {
+        grid-template-columns:repeat(2,1fr);
     }
-    .logo img {
-        width:34px;
-        height:34px;
+}
+
+@media(max-width:800px) {
+    .menu-toggle {
+        display:block;
     }
-    .cart-link {
-        padding:9px;
-        font-size:12px;
+
+    nav {
+        display:none;
+        position:absolute;
+        top:76px;
+        left:0;
+        right:0;
+        background:var(--card);
+        border-bottom:1px solid var(--border);
+        padding:20px 4%;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:17px;
     }
+
+    nav.open {
+        display:flex;
+    }
+
+    .summary-card,
+    .review-form-layout {
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:540px) {
+    .header-select {
+        padding:7px 5px;
+        max-width:76px;
+    }
+
+    .brand-name {
+        font-size:16px;
+    }
+
+    .brand img {
+        width:40px;
+        height:40px;
+    }
+
     .hero {
         padding:65px 0;
     }
-    .intro-section {
-        padding-top:45px;
+
+    .section {
+        padding:45px 0;
     }
-    .review-form,
-    .review-side {
-        padding:22px;
-    }
-    .footer-grid {
+
+    .reviews-grid {
         grid-template-columns:1fr;
     }
-    .footer-grid > div:first-child {
-        grid-column:auto;
+
+    .form-row {
+        grid-template-columns:1fr;
     }
+
+    .form-card,
+    .review-info {
+        padding:21px;
+    }
+
+    .footer-grid {
+        grid-template-columns:1fr 1fr;
+        gap:25px 15px;
+    }
+
+    .footer-bottom {
+        flex-direction:column;
+    }
+}
+
+[dir="rtl"] {
+    direction:rtl;
+    text-align:right;
+}
+
+[dir="rtl"] .review-top {
+    flex-direction:row-reverse;
 }
 </style>
 </head>
+
 <body>
+
 <header>
-    <div class="container navbar">
-        <a href="index.html" class="logo">
-            <img id="brandLogo" src="" alt="Foster Gaming Logo" style="display:none">
-            <span id="logoFallback">FOSTER <span>GAMING</span></span>
+    <div class="container header-inner">
+
+        <a href="index.html" class="brand">
+            <img src="D5F4AEFF-E655-4BDB-A114-BF5AAE8E7A1D.png" alt="Foster Gaming Logo">
+            <div class="brand-name">FOSTER <span>GAMING</span></div>
         </a>
-        <nav class="nav-links">
+
+        <nav id="mainNav">
             <a href="index.html" data-i18n="home">Home</a>
-            <a href="accounts.html" data-i18n="accounts">Accounts</a>
+            <a href="accounts.html" data-i18n="accounts">Available Accounts</a>
             <a href="blog.html" data-i18n="blog">Blog</a>
             <a href="about.html" data-i18n="about">About</a>
-            <a href="reviews.html" class="active" data-i18n="reviews">Reviews</a>
             <a href="contact.html" data-i18n="contact">Contact</a>
+            <a href="reviews.html" class="active" data-i18n="reviews">Reviews</a>
         </nav>
-        <div class="nav-actions">
-            <select id="languageSelect" aria-label="Language">
+
+        <div class="header-actions">
+
+            <select class="header-select" id="languageSelect" aria-label="Select language">
                 <option value="en">EN</option>
                 <option value="es">ES</option>
                 <option value="fr">FR</option>
@@ -612,769 +763,1109 @@ body.rtl .review-side li span {
                 <option value="it">IT</option>
                 <option value="zh">中文</option>
             </select>
-            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
-            <a href="cart.html" class="cart-link">
-                🛒 <span data-i18n="cart">Cart</span>
+
+            <button class="icon-button" id="themeToggle" aria-label="Toggle theme">🌙</button>
+
+            <a href="cart.html" class="icon-button" aria-label="Shopping cart">
+                🛒
                 <span class="cart-count" id="cartCount">0</span>
             </a>
-            <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
         </div>
     </div>
-    <nav class="mobile-menu" id="mobileMenu">
-        <a href="index.html" data-i18n="home">Home</a>
-        <a href="accounts.html" data-i18n="accounts">Accounts</a>
-        <a href="blog.html" data-i18n="blog">Blog</a>
-        <a href="about.html" data-i18n="about">About</a>
-        <a href="reviews.html" data-i18n="reviews">Reviews</a>
-        <a href="contact.html" data-i18n="contact">Contact</a>
-    </nav>
 </header>
+
+
+<!-- HERO -->
+
 <section class="hero">
-    <div class="container hero-content">
-        <span class="hero-label" data-i18n="heroLabel">YOUR EXPERIENCE MATTERS</span>
-        <h1 data-i18n="heroTitle">Customer Reviews</h1>
-        <p data-i18n="heroText">
-            Your feedback helps Foster Gaming improve. Share your experience
-            with our Pokémon GO accounts and services.
+    <div class="container">
+
+        <div class="hero-label" data-i18n="heroLabel">
+            Customer Experiences
+        </div>
+
+        <h1 data-i18n="heroTitle">
+            Customer <span>Reviews</span>
+        </h1>
+
+        <p data-i18n="heroDescription">
+            Your feedback matters. Read customer experiences and share your own experience with Foster Gaming.
         </p>
+
     </div>
 </section>
-<section class="intro-section">
+
+
+<!-- REVIEW SUMMARY -->
+
+<section class="section">
     <div class="container">
-        <div class="section-heading">
-            <h2 data-i18n="introTitle">We Value Your Feedback</h2>
-            <p data-i18n="introText">
-                Every genuine customer experience matters. If you have purchased
-                or traded an account with us, we would love to hear from you.
-            </p>
-        </div>
-        <div class="review-notice">
-            <div class="notice-icon">⭐</div>
-            <div>
-                <h3 data-i18n="noticeTitle">Help Other Gamers Make Informed Decisions</h3>
-                <p data-i18n="noticeText">
-                    Submit an honest review about your experience. Reviews are
-                    not published automatically; they must be reviewed before
-                    being displayed on the website.
-                </p>
+
+        <div class="summary-card">
+
+            <div class="rating-overview">
+
+                <div class="rating-number">5.0</div>
+
+                <div class="stars">★★★★★</div>
+
+                <div class="rating-caption" data-i18n="ratingCaption">
+                    Example rating display
+                </div>
+
             </div>
+
+            <div class="rating-notice">
+
+                <strong data-i18n="demoNoticeTitle">
+                    Temporary Demo Content
+                </strong>
+
+                <p data-i18n="demoNoticeText">
+                    The review cards currently contain demonstration content and are not verified customer testimonials. Replace them with genuine customer feedback before publishing them as real reviews.
+                </p>
+
+            </div>
+
         </div>
+
     </div>
 </section>
-<section class="review-section">
+
+
+<!-- CUSTOMER REVIEWS -->
+
+<section class="section" style="padding-top:0;">
     <div class="container">
-        <div class="review-layout">
-            <aside class="review-side">
-                <h2 data-i18n="sideTitle">Your Opinion Matters</h2>
-                <p data-i18n="sideText">
-                    Whether you bought an account, completed a swap, or contacted
-                    our team, your feedback helps us understand what we are doing
-                    well and where we can improve.
+
+        <div class="section-heading">
+
+            <div class="section-label" data-i18n="reviewsLabel">
+                What Customers Say
+            </div>
+
+            <h2 data-i18n="reviewsHeading">
+                Customer Feedback
+            </h2>
+
+            <p data-i18n="reviewsDescription">
+                These 13 spaces are prepared for genuine customer reviews.
+            </p>
+
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+
+    </div>
+</section>
+
+
+<!-- SUBMIT REVIEW -->
+
+<section class="section">
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label" data-i18n="shareLabel">
+                Share Your Experience
+            </div>
+
+            <h2 data-i18n="shareHeading">
+                Leave a Review
+            </h2>
+
+            <p data-i18n="shareDescription">
+                Have purchased or swapped an account with Foster Gaming? Tell us about your experience.
+            </p>
+
+        </div>
+
+        <div class="review-form-layout">
+
+            <div class="review-info">
+
+                <h2 data-i18n="reviewInfoHeading">
+                    Your Feedback Helps Us Improve
+                </h2>
+
+                <p data-i18n="reviewInfoText">
+                    We appreciate customers who take the time to share honest feedback about their experience.
                 </p>
-                <ul>
-                    <li><span>✓</span><span data-i18n="point1">Share an honest experience</span></li>
-                    <li><span>✓</span><span data-i18n="point2">Tell us what went well</span></li>
-                    <li><span>✓</span><span data-i18n="point3">Help us improve our service</span></li>
-                    <li><span>✓</span><span data-i18n="point4">Help other customers make decisions</span></li>
-                </ul>
-            </aside>
-            <form class="review-form" id="reviewForm">
-                <h2 data-i18n="formTitle">Write a Review</h2>
+
+                <div class="review-benefit">
+                    <span>✓</span>
+                    <div data-i18n="benefit1">Share your honest experience.</div>
+                </div>
+
+                <div class="review-benefit">
+                    <span>✓</span>
+                    <div data-i18n="benefit2">Help other buyers make informed decisions.</div>
+                </div>
+
+                <div class="review-benefit">
+                    <span>✓</span>
+                    <div data-i18n="benefit3">Help Foster Gaming improve its service.</div>
+                </div>
+
+            </div>
+
+
+            <div class="form-card">
+
+                <h2 data-i18n="formHeading">
+                    Submit Your Review
+                </h2>
+
                 <p class="form-intro" data-i18n="formIntro">
-                    Complete the form below to prepare your review for submission.
+                    Complete the form below. Your email application will open with your review prepared.
                 </p>
-                <div class="form-group">
-                    <label for="reviewName" data-i18n="nameLabel">Your Name</label>
-                    <input
-                        type="text"
-                        id="reviewName"
-                        required
-                        maxlength="100"
-                        autocomplete="name"
-                        placeholder="Enter your name"
-                        data-i18n-placeholder="namePlaceholder">
-                </div>
-                <div class="form-group">
-                    <label for="reviewEmail" data-i18n="emailLabel">Email Address</label>
-                    <input
-                        type="email"
-                        id="reviewEmail"
-                        required
-                        maxlength="150"
-                        autocomplete="email"
-                        placeholder="Enter your email address"
-                        data-i18n-placeholder="emailPlaceholder">
-                </div>
-                <div class="form-group">
-                    <label for="accountType" data-i18n="experienceLabel">Your Experience</label>
-                    <select id="accountType" required>
-                        <option value="" data-i18n="chooseExperience">Select your experience</option>
-                        <option value="Account Purchase" data-i18n="purchaseOption">Account Purchase</option>
-                        <option value="Account Swap" data-i18n="swapOption">Account Swap</option>
-                        <option value="Customer Support" data-i18n="supportOption">Customer Support</option>
-                        <option value="Other" data-i18n="otherOption">Other</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label data-i18n="ratingLabel">Your Rating</label>
-                    <div class="rating-options" role="radiogroup" aria-label="Star rating">
-                        <input type="radio" id="star5" name="rating" value="5" required>
-                        <label for="star5" title="5 stars">★</label>
-                        <input type="radio" id="star4" name="rating" value="4">
-                        <label for="star4" title="4 stars">★</label>
-                        <input type="radio" id="star3" name="rating" value="3">
-                        <label for="star3" title="3 stars">★</label>
-                        <input type="radio" id="star2" name="rating" value="2">
-                        <label for="star2" title="2 stars">★</label>
-                        <input type="radio" id="star1" name="rating" value="1">
-                        <label for="star1" title="1 star">★</label>
+
+                <form id="reviewForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="reviewName" data-i18n="nameLabel">
+                                Your Name *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reviewName"
+                                maxlength="100"
+                                required
+                                placeholder="Enter your name"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reviewEmail" data-i18n="emailLabel">
+                                Email Address *
+                            </label>
+
+                            <input
+                                type="email"
+                                id="reviewEmail"
+                                maxlength="150"
+                                required
+                                placeholder="you@example.com"
+                            >
+                        </div>
+
                     </div>
-                    <p class="rating-caption" data-i18n="ratingHint">
-                        Select between 1 and 5 stars.
+
+
+                    <div class="form-group">
+
+                        <label data-i18n="ratingLabel">
+                            Your Rating *
+                        </label>
+
+                        <div class="rating-picker">
+
+                            <input type="radio" name="rating" id="star5" value="5" required>
+                            <label for="star5">★</label>
+
+                            <input type="radio" name="rating" id="star4" value="4">
+                            <label for="star4">★</label>
+
+                            <input type="radio" name="rating" id="star3" value="3">
+                            <label for="star3">★</label>
+
+                            <input type="radio" name="rating" id="star2" value="2">
+                            <label for="star2">★</label>
+
+                            <input type="radio" name="rating" id="star1" value="1">
+                            <label for="star1">★</label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="reviewTitle" data-i18n="titleLabel">
+                            Review Title *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="reviewTitle"
+                            maxlength="120"
+                            required
+                            placeholder="Give your review a title"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="reviewMessage" data-i18n="messageLabel">
+                            Your Review *
+                        </label>
+
+                        <textarea
+                            id="reviewMessage"
+                            maxlength="3000"
+                            required
+                            placeholder="Share your experience..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <button type="submit" class="submit-button" data-i18n="submitButton">
+                        Prepare Review Email
+                    </button>
+
+                    <div class="form-status" id="formStatus" role="status" data-i18n="formStatus">
+                        Your email application should open with your review prepared. Please review and send it.
+                    </div>
+
+                    <p class="form-note" data-i18n="formNote">
+                        Reviews are not published automatically. Foster Gaming must receive and review your submission before it is displayed publicly.
                     </p>
-                </div>
-                <div class="form-group">
-                    <label for="reviewMessage" data-i18n="reviewLabel">Your Review</label>
-                    <textarea
-                        id="reviewMessage"
-                        required
-                        maxlength="3000"
-                        placeholder="Tell us about your experience..."
-                        data-i18n-placeholder="reviewPlaceholder"></textarea>
-                </div>
-                <button type="submit" class="submit-btn" data-i18n="submitButton">
-                    Submit Review →
-                </button>
-                <p class="form-note" data-i18n="formNote">
-                    Your email application will open with your review prepared.
-                    You must send it from there.
-                </p>
-                <div class="status-message" id="formStatus" role="status" aria-live="polite"></div>
-            </form>
+
+                </form>
+
+            </div>
+
         </div>
+
     </div>
 </section>
-<section class="policy-section">
+
+
+<!-- CTA -->
+
+<section class="section" style="padding-top:0;">
     <div class="container">
-        <div class="policy-box">
-            <h2 data-i18n="policyTitle">Review Guidelines</h2>
-            <p data-i18n="policyText1">
-                Please submit genuine feedback based on your own experience
-                with Foster Gaming.
+
+        <div class="cta">
+
+            <h2 data-i18n="ctaHeading">
+                Ready to Find Your Next Account?
+            </h2>
+
+            <p data-i18n="ctaText">
+                Explore the available Pokémon GO accounts at Foster Gaming.
             </p>
-            <p data-i18n="policyText2">
-                Reviews containing abusive language, private information,
-                spam or misleading claims may not be published.
-            </p>
-            <p data-i18n="policyText3">
-                Submitting a review does not guarantee publication. Reviews
-                are subject to verification and moderation.
-            </p>
+
+            <a href="accounts.html" data-i18n="ctaButton">
+                Browse Accounts
+            </a>
+
         </div>
+
     </div>
 </section>
+
+
+<!-- FOOTER -->
+
 <footer>
     <div class="container">
+
         <div class="footer-grid">
+
             <div>
                 <div class="footer-brand">FOSTER <span>GAMING</span></div>
-                <p data-i18n="footerDescription">
-                    Your destination for premium Pokémon GO accounts,
-                    account trading and gaming services.
+
+                <p class="footer-about" data-i18n="footerDescription">
+                    Your destination for premium Pokémon GO accounts, account swaps and gaming support.
                 </p>
             </div>
+
             <div>
-                <h3 data-i18n="quickLinks">Quick Links</h3>
+                <h4 data-i18n="quickLinks">Quick Links</h4>
+
                 <div class="footer-links">
                     <a href="index.html" data-i18n="home">Home</a>
-                    <a href="accounts.html" data-i18n="accounts">Accounts</a>
+                    <a href="accounts.html" data-i18n="accounts">Available Accounts</a>
                     <a href="blog.html" data-i18n="blog">Blog</a>
-                    <a href="about.html" data-i18n="about">About</a>
-                    <a href="reviews.html" data-i18n="reviews">Reviews</a>
-                    <a href="contact.html" data-i18n="contact">Contact</a>
+                    <a href="about.html" data-i18n="about">About Us</a>
                 </div>
             </div>
+
             <div>
-                <h3 data-i18n="connect">Connect With Us</h3>
+                <h4 data-i18n="support">Support</h4>
+
                 <div class="footer-links">
-                    <a href="mailto:harishwilliams010@gmail.com">Email</a>
+                    <a href="contact.html" data-i18n="contact">Contact</a>
+                    <a href="reviews.html" data-i18n="reviews">Customer Reviews</a>
+                    <a href="cart.html" data-i18n="cart">Shopping Cart</a>
+                    <a href="checkout.html" data-i18n="checkout">Checkout</a>
+                </div>
+            </div>
+
+            <div>
+                <h4 data-i18n="connect">Connect With Us</h4>
+
+                <div class="footer-links">
                     <a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener noreferrer">TikTok 1</a>
                     <a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener noreferrer">TikTok 2</a>
                     <a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener noreferrer">Snapchat</a>
                     <a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener noreferrer">Discord</a>
+                    <a href="mailto:harishwilliams010@gmail.com">Email Us</a>
                 </div>
             </div>
+
         </div>
+
         <div class="footer-bottom">
-            <span>© <span id="year"></span> Foster Gaming. <span data-i18n="rights">All rights reserved.</span></span>
-            <span class="developer">
-                Developed by <span>BITBRIDGE TECHNOLOGIES INC</span>
+
+            <span>© <span id="year"></span> Foster Gaming. All rights reserved.</span>
+
+            <span class="developer-credit">
+                Developed by BITBRIDGE TECHNOLOGIES INC
             </span>
+
         </div>
+
     </div>
 </footer>
+
+
 <script>
-/* ================================
-   CONFIGURATION
-================================ */
-const BRAND_LOGO_URL = "REPLACE_WITH_YOUR_RAW_GITHUB_LOGO_URL";
-const BUSINESS_EMAIL = "harishwilliams010@gmail.com";
-/* ================================
-   TRANSLATIONS
-================================ */
-const translations = {
-en: {
-    home:"Home",accounts:"Accounts",blog:"Blog",about:"About",
-    reviews:"Reviews",contact:"Contact",cart:"Cart",
-    heroLabel:"YOUR EXPERIENCE MATTERS",
-    heroTitle:"Customer Reviews",
-    heroText:"Your feedback helps Foster Gaming improve. Share your experience with our Pokémon GO accounts and services.",
-    introTitle:"We Value Your Feedback",
-    introText:"Every genuine customer experience matters. If you have purchased or traded an account with us, we would love to hear from you.",
-    noticeTitle:"Help Other Gamers Make Informed Decisions",
-    noticeText:"Submit an honest review about your experience. Reviews are not published automatically; they must be reviewed before being displayed on the website.",
-    sideTitle:"Your Opinion Matters",
-    sideText:"Whether you bought an account, completed a swap, or contacted our team, your feedback helps us understand what we are doing well and where we can improve.",
-    point1:"Share an honest experience",
-    point2:"Tell us what went well",
-    point3:"Help us improve our service",
-    point4:"Help other customers make decisions",
-    formTitle:"Write a Review",
-    formIntro:"Complete the form below to prepare your review for submission.",
-    nameLabel:"Your Name",
-    emailLabel:"Email Address",
-    experienceLabel:"Your Experience",
-    chooseExperience:"Select your experience",
-    purchaseOption:"Account Purchase",
-    swapOption:"Account Swap",
-    supportOption:"Customer Support",
-    otherOption:"Other",
-    ratingLabel:"Your Rating",
-    ratingHint:"Select between 1 and 5 stars.",
-    reviewLabel:"Your Review",
-    namePlaceholder:"Enter your name",
-    emailPlaceholder:"Enter your email address",
-    reviewPlaceholder:"Tell us about your experience...",
-    submitButton:"Submit Review →",
-    formNote:"Your email application will open with your review prepared. You must send it from there.",
-    errorMessage:"Please complete all fields, provide a valid email address and select a star rating.",
-    successMessage:"Your email application should open with your review prepared. Check the details and press Send to submit your review.",
-    policyTitle:"Review Guidelines",
-    policyText1:"Please submit genuine feedback based on your own experience with Foster Gaming.",
-    policyText2:"Reviews containing abusive language, private information, spam or misleading claims may not be published.",
-    policyText3:"Submitting a review does not guarantee publication. Reviews are subject to verification and moderation.",
-    footerDescription:"Your destination for premium Pokémon GO accounts, account trading and gaming services.",
-    quickLinks:"Quick Links",
-    connect:"Connect With Us",
-    rights:"All rights reserved."
-},
-es: {
-    home:"Inicio",accounts:"Cuentas",blog:"Blog",about:"Nosotros",
-    reviews:"Reseñas",contact:"Contacto",cart:"Carrito",
-    heroLabel:"TU EXPERIENCIA IMPORTA",
-    heroTitle:"Opiniones de Clientes",
-    heroText:"Tus comentarios ayudan a Foster Gaming a mejorar. Comparte tu experiencia con nuestras cuentas y servicios de Pokémon GO.",
-    introTitle:"Valoramos tus comentarios",
-    introText:"Cada experiencia auténtica importa. Si has comprado o intercambiado una cuenta con nosotros, nos gustaría escucharte.",
-    noticeTitle:"Ayuda a Otros Jugadores a Decidir",
-    noticeText:"Envía una opinión honesta sobre tu experiencia. Las reseñas no se publican automáticamente; deben revisarse antes de aparecer en el sitio.",
-    sideTitle:"Tu Opinión Importa",
-    sideText:"Tanto si compraste una cuenta, realizaste un intercambio o contactaste con nuestro equipo, tus comentarios nos ayudan a mejorar.",
-    point1:"Comparte una experiencia honesta",
-    point2:"Cuéntanos qué salió bien",
-    point3:"Ayúdanos a mejorar nuestro servicio",
-    point4:"Ayuda a otros clientes a decidir",
-    formTitle:"Escribe una Reseña",
-    formIntro:"Completa el formulario para preparar tu reseña.",
-    nameLabel:"Tu nombre",
-    emailLabel:"Correo electrónico",
-    experienceLabel:"Tu experiencia",
-    chooseExperience:"Selecciona tu experiencia",
-    purchaseOption:"Compra de cuenta",
-    swapOption:"Intercambio de cuenta",
-    supportOption:"Atención al cliente",
-    otherOption:"Otro",
-    ratingLabel:"Tu valoración",
-    ratingHint:"Selecciona entre 1 y 5 estrellas.",
-    reviewLabel:"Tu reseña",
-    namePlaceholder:"Escribe tu nombre",
-    emailPlaceholder:"Escribe tu correo electrónico",
-    reviewPlaceholder:"Cuéntanos tu experiencia...",
-    submitButton:"Enviar reseña →",
-    formNote:"Tu aplicación de correo se abrirá con la reseña preparada. Debes enviarla desde allí.",
-    errorMessage:"Completa todos los campos, proporciona un correo válido y selecciona una valoración.",
-    successMessage:"Tu aplicación de correo debería abrirse con la reseña preparada. Comprueba los datos y pulsa Enviar.",
-    policyTitle:"Normas para las reseñas",
-    policyText1:"Envía comentarios auténticos basados en tu propia experiencia con Foster Gaming.",
-    policyText2:"Las reseñas con lenguaje ofensivo, información privada, spam o afirmaciones engañosas pueden no publicarse.",
-    policyText3:"Enviar una reseña no garantiza su publicación. Todas están sujetas a verificación y moderación.",
-    footerDescription:"Tu destino para cuentas premium de Pokémon GO, intercambios y servicios de videojuegos.",
-    quickLinks:"Enlaces rápidos",
-    connect:"Conéctate con nosotros",
-    rights:"Todos los derechos reservados."
-},
-fr: {
-    home:"Accueil",accounts:"Comptes",blog:"Blog",about:"À propos",
-    reviews:"Avis",contact:"Contact",cart:"Panier",
-    heroLabel:"VOTRE EXPÉRIENCE COMPTE",
-    heroTitle:"Avis des Clients",
-    heroText:"Vos commentaires aident Foster Gaming à s'améliorer. Partagez votre expérience avec nos comptes et services Pokémon GO.",
-    introTitle:"Votre Avis Nous Intéresse",
-    introText:"Chaque expérience client authentique compte. Si vous avez acheté ou échangé un compte avec nous, nous aimerions connaître votre avis.",
-    noticeTitle:"Aidez les Autres Joueurs à Faire Leur Choix",
-    noticeText:"Envoyez un avis honnête sur votre expérience. Les avis ne sont pas publiés automatiquement et doivent être examinés avant leur affichage.",
-    sideTitle:"Votre Opinion Compte",
-    sideText:"Que vous ayez acheté un compte, effectué un échange ou contacté notre équipe, vos commentaires nous aident à nous améliorer.",
-    point1:"Partagez une expérience honnête",
-    point2:"Dites-nous ce qui s'est bien passé",
-    point3:"Aidez-nous à améliorer notre service",
-    point4:"Aidez les autres clients à choisir",
-    formTitle:"Écrire un Avis",
-    formIntro:"Remplissez le formulaire ci-dessous pour préparer votre avis.",
-    nameLabel:"Votre nom",
-    emailLabel:"Adresse e-mail",
-    experienceLabel:"Votre expérience",
-    chooseExperience:"Sélectionnez votre expérience",
-    purchaseOption:"Achat de compte",
-    swapOption:"Échange de compte",
-    supportOption:"Service client",
-    otherOption:"Autre",
-    ratingLabel:"Votre note",
-    ratingHint:"Choisissez entre 1 et 5 étoiles.",
-    reviewLabel:"Votre avis",
-    namePlaceholder:"Entrez votre nom",
-    emailPlaceholder:"Entrez votre adresse e-mail",
-    reviewPlaceholder:"Parlez-nous de votre expérience...",
-    submitButton:"Envoyer l'avis →",
-    formNote:"Votre application de messagerie s'ouvrira avec votre avis préparé. Vous devez l'envoyer depuis celle-ci.",
-    errorMessage:"Veuillez remplir tous les champs, fournir une adresse e-mail valide et choisir une note.",
-    successMessage:"Votre application de messagerie devrait s'ouvrir avec votre avis préparé. Vérifiez les informations et appuyez sur Envoyer.",
-    policyTitle:"Règles des avis",
-    policyText1:"Veuillez envoyer des commentaires authentiques basés sur votre propre expérience avec Foster Gaming.",
-    policyText2:"Les avis contenant des propos abusifs, des informations privées, du spam ou des affirmations trompeuses peuvent ne pas être publiés.",
-    policyText3:"L'envoi d'un avis ne garantit pas sa publication. Les avis sont soumis à vérification et modération.",
-    footerDescription:"Votre destination pour les comptes Pokémon GO premium, les échanges et les services de jeu.",
-    quickLinks:"Liens rapides",
-    connect:"Contactez-nous",
-    rights:"Tous droits réservés."
-},
-de: {
-    home:"Startseite",accounts:"Konten",blog:"Blog",about:"Über uns",
-    reviews:"Bewertungen",contact:"Kontakt",cart:"Warenkorb",
-    heroLabel:"IHRE ERFAHRUNG ZÄHLT",
-    heroTitle:"Kundenbewertungen",
-    heroText:"Ihr Feedback hilft Foster Gaming, sich zu verbessern. Teilen Sie Ihre Erfahrungen mit unseren Pokémon-GO-Konten und Dienstleistungen.",
-    introTitle:"Wir Schätzen Ihr Feedback",
-    introText:"Jede echte Kundenerfahrung zählt. Wenn Sie ein Konto bei uns gekauft oder getauscht haben, würden wir gerne von Ihnen hören.",
-    noticeTitle:"Helfen Sie Anderen Spielern bei Ihrer Entscheidung",
-    noticeText:"Senden Sie eine ehrliche Bewertung Ihrer Erfahrung. Bewertungen werden nicht automatisch veröffentlicht und müssen vorher geprüft werden.",
-    sideTitle:"Ihre Meinung Zählt",
-    sideText:"Ob Sie ein Konto gekauft, einen Tausch abgeschlossen oder unser Team kontaktiert haben – Ihr Feedback hilft uns, uns zu verbessern.",
-    point1:"Teilen Sie eine ehrliche Erfahrung",
-    point2:"Erzählen Sie uns, was gut lief",
-    point3:"Helfen Sie uns, unseren Service zu verbessern",
-    point4:"Helfen Sie anderen Kunden bei ihrer Entscheidung",
-    formTitle:"Bewertung Schreiben",
-    formIntro:"Füllen Sie das Formular aus, um Ihre Bewertung vorzubereiten.",
-    nameLabel:"Ihr Name",
-    emailLabel:"E-Mail-Adresse",
-    experienceLabel:"Ihre Erfahrung",
-    chooseExperience:"Wählen Sie Ihre Erfahrung",
-    purchaseOption:"Kontokauf",
-    swapOption:"Kontotausch",
-    supportOption:"Kundendienst",
-    otherOption:"Sonstiges",
-    ratingLabel:"Ihre Bewertung",
-    ratingHint:"Wählen Sie zwischen 1 und 5 Sternen.",
-    reviewLabel:"Ihre Bewertung",
-    namePlaceholder:"Geben Sie Ihren Namen ein",
-    emailPlaceholder:"Geben Sie Ihre E-Mail-Adresse ein",
-    reviewPlaceholder:"Erzählen Sie uns von Ihrer Erfahrung...",
-    submitButton:"Bewertung senden →",
-    formNote:"Ihre E-Mail-Anwendung wird mit Ihrer vorbereiteten Bewertung geöffnet. Sie müssen diese dort senden.",
-    errorMessage:"Bitte füllen Sie alle Felder aus, geben Sie eine gültige E-Mail-Adresse ein und wählen Sie eine Sternebewertung.",
-    successMessage:"Ihre E-Mail-Anwendung sollte sich mit Ihrer vorbereiteten Bewertung öffnen. Überprüfen Sie die Angaben und klicken Sie auf Senden.",
-    policyTitle:"Bewertungsrichtlinien",
-    policyText1:"Bitte senden Sie ehrliches Feedback, das auf Ihrer eigenen Erfahrung mit Foster Gaming basiert.",
-    policyText2:"Bewertungen mit beleidigender Sprache, privaten Informationen, Spam oder irreführenden Behauptungen werden möglicherweise nicht veröffentlicht.",
-    policyText3:"Das Einreichen einer Bewertung garantiert keine Veröffentlichung. Alle Bewertungen werden geprüft und moderiert.",
-    footerDescription:"Ihre Anlaufstelle für Premium-Pokémon-GO-Konten, Kontotausch und Gaming-Dienste.",
-    quickLinks:"Schnellzugriff",
-    connect:"Kontaktieren Sie uns",
-    rights:"Alle Rechte vorbehalten."
-},
-pt: {
-    home:"Início",accounts:"Contas",blog:"Blog",about:"Sobre",
-    reviews:"Avaliações",contact:"Contato",cart:"Carrinho",
-    heroLabel:"SUA EXPERIÊNCIA É IMPORTANTE",
-    heroTitle:"Avaliações dos Clientes",
-    heroText:"Seu feedback ajuda a Foster Gaming a melhorar. Compartilhe sua experiência com nossas contas e serviços de Pokémon GO.",
-    introTitle:"Valorizamos Seu Feedback",
-    introText:"Cada experiência genuína importa. Se você comprou ou trocou uma conta conosco, gostaríamos de ouvir sua opinião.",
-    noticeTitle:"Ajude Outros Jogadores a Tomar Decisões",
-    noticeText:"Envie uma avaliação honesta sobre sua experiência. As avaliações não são publicadas automaticamente e precisam ser analisadas.",
-    sideTitle:"Sua Opinião Importa",
-    sideText:"Se você comprou uma conta, realizou uma troca ou entrou em contato com nossa equipe, seu feedback nos ajuda a melhorar.",
-    point1:"Compartilhe uma experiência honesta",
-    point2:"Conte-nos o que deu certo",
-    point3:"Ajude-nos a melhorar nosso serviço",
-    point4:"Ajude outros clientes a decidir",
-    formTitle:"Escreva uma Avaliação",
-    formIntro:"Preencha o formulário abaixo para preparar sua avaliação.",
-    nameLabel:"Seu nome",
-    emailLabel:"Endereço de e-mail",
-    experienceLabel:"Sua experiência",
-    chooseExperience:"Selecione sua experiência",
-    purchaseOption:"Compra de conta",
-    swapOption:"Troca de conta",
-    supportOption:"Atendimento ao cliente",
-    otherOption:"Outro",
-    ratingLabel:"Sua classificação",
-    ratingHint:"Selecione entre 1 e 5 estrelas.",
-    reviewLabel:"Sua avaliação",
-    namePlaceholder:"Digite seu nome",
-    emailPlaceholder:"Digite seu endereço de e-mail",
-    reviewPlaceholder:"Conte-nos sobre sua experiência...",
-    submitButton:"Enviar avaliação →",
-    formNote:"Seu aplicativo de e-mail será aberto com a avaliação preparada. Você deverá enviá-la por lá.",
-    errorMessage:"Preencha todos os campos, informe um e-mail válido e selecione uma classificação.",
-    successMessage:"Seu aplicativo de e-mail deverá abrir com a avaliação preparada. Confira os dados e pressione Enviar.",
-    policyTitle:"Diretrizes para avaliações",
-    policyText1:"Envie comentários genuínos baseados em sua própria experiência com a Foster Gaming.",
-    policyText2:"Avaliações com linguagem abusiva, informações privadas, spam ou alegações enganosas podem não ser publicadas.",
-    policyText3:"Enviar uma avaliação não garante sua publicação. Todas estão sujeitas a verificação e moderação.",
-    footerDescription:"Seu destino para contas premium de Pokémon GO, trocas e serviços de jogos.",
-    quickLinks:"Links rápidos",
-    connect:"Conecte-se conosco",
-    rights:"Todos os direitos reservados."
-},
-ar: {
-    home:"الرئيسية",accounts:"الحسابات",blog:"المدونة",about:"من نحن",
-    reviews:"التقييمات",contact:"اتصل بنا",cart:"السلة",
-    heroLabel:"تجربتك مهمة",
-    heroTitle:"تقييمات العملاء",
-    heroText:"تساعد ملاحظاتك Foster Gaming على التحسن. شارك تجربتك مع حسابات وخدمات Pokémon GO الخاصة بنا.",
-    introTitle:"نحن نقدر ملاحظاتك",
-    introText:"كل تجربة حقيقية للعميل مهمة. إذا اشتريت حسابًا أو أجريت مبادلة معنا، يسعدنا سماع رأيك.",
-    noticeTitle:"ساعد اللاعبين الآخرين على اتخاذ قرارات أفضل",
-    noticeText:"أرسل تقييمًا صادقًا عن تجربتك. لا تُنشر التقييمات تلقائيًا؛ بل يجب مراجعتها قبل عرضها على الموقع.",
-    sideTitle:"رأيك مهم",
-    sideText:"سواء اشتريت حسابًا أو أكملت مبادلة أو تواصلت مع فريقنا، فإن ملاحظاتك تساعدنا على التحسن.",
-    point1:"شارك تجربة صادقة",
-    point2:"أخبرنا بما سار بشكل جيد",
-    point3:"ساعدنا على تحسين خدماتنا",
-    point4:"ساعد العملاء الآخرين على اتخاذ القرار",
-    formTitle:"اكتب تقييمًا",
-    formIntro:"أكمل النموذج أدناه لإعداد تقييمك للإرسال.",
-    nameLabel:"اسمك",
-    emailLabel:"البريد الإلكتروني",
-    experienceLabel:"تجربتك",
-    chooseExperience:"اختر نوع تجربتك",
-    purchaseOption:"شراء حساب",
-    swapOption:"مبادلة حساب",
-    supportOption:"دعم العملاء",
-    otherOption:"أخرى",
-    ratingLabel:"تقييمك",
-    ratingHint:"اختر من نجمة إلى خمس نجوم.",
-    reviewLabel:"تقييمك المكتوب",
-    namePlaceholder:"أدخل اسمك",
-    emailPlaceholder:"أدخل بريدك الإلكتروني",
-    reviewPlaceholder:"أخبرنا عن تجربتك...",
-    submitButton:"إرسال التقييم ←",
-    formNote:"سيتم فتح تطبيق البريد الإلكتروني مع تجهيز تقييمك. يجب عليك إرساله من هناك.",
-    errorMessage:"يرجى ملء جميع الحقول وإدخال بريد إلكتروني صحيح واختيار تقييم بالنجوم.",
-    successMessage:"من المفترض أن يفتح تطبيق البريد الإلكتروني مع تقييمك جاهزًا. راجع التفاصيل واضغط على إرسال.",
-    policyTitle:"إرشادات التقييم",
-    policyText1:"يرجى إرسال ملاحظات حقيقية تستند إلى تجربتك الشخصية مع Foster Gaming.",
-    policyText2:"قد لا تُنشر التقييمات التي تحتوي على إساءة أو معلومات خاصة أو رسائل مزعجة أو ادعاءات مضللة.",
-    policyText3:"إرسال التقييم لا يضمن نشره. تخضع التقييمات للتحقق والمراجعة.",
-    footerDescription:"وجهتك لحسابات Pokémon GO المميزة وتبادل الحسابات وخدمات الألعاب.",
-    quickLinks:"روابط سريعة",
-    connect:"تواصل معنا",
-    rights:"جميع الحقوق محفوظة."
-},
-it: {
-    home:"Home",accounts:"Account",blog:"Blog",about:"Chi siamo",
-    reviews:"Recensioni",contact:"Contatti",cart:"Carrello",
-    heroLabel:"LA TUA ESPERIENZA CONTA",
-    heroTitle:"Recensioni dei Clienti",
-    heroText:"Il tuo feedback aiuta Foster Gaming a migliorare. Condividi la tua esperienza con i nostri account e servizi Pokémon GO.",
-    introTitle:"Apprezziamo il Tuo Feedback",
-    introText:"Ogni esperienza autentica è importante. Se hai acquistato o scambiato un account con noi, ci piacerebbe conoscere la tua opinione.",
-    noticeTitle:"Aiuta Altri Giocatori a Scegliere",
-    noticeText:"Invia una recensione onesta della tua esperienza. Le recensioni non vengono pubblicate automaticamente e devono essere controllate.",
-    sideTitle:"La Tua Opinione Conta",
-    sideText:"Che tu abbia acquistato un account, completato uno scambio o contattato il nostro team, il tuo feedback ci aiuta a migliorare.",
-    point1:"Condividi un'esperienza sincera",
-    point2:"Raccontaci cosa è andato bene",
-    point3:"Aiutaci a migliorare il nostro servizio",
-    point4:"Aiuta altri clienti a decidere",
-    formTitle:"Scrivi una Recensione",
-    formIntro:"Compila il modulo per preparare la tua recensione.",
-    nameLabel:"Il tuo nome",
-    emailLabel:"Indirizzo e-mail",
-    experienceLabel:"La tua esperienza",
-    chooseExperience:"Seleziona la tua esperienza",
-    purchaseOption:"Acquisto account",
-    swapOption:"Scambio account",
-    supportOption:"Assistenza clienti",
-    otherOption:"Altro",
-    ratingLabel:"La tua valutazione",
-    ratingHint:"Seleziona da 1 a 5 stelle.",
-    reviewLabel:"La tua recensione",
-    namePlaceholder:"Inserisci il tuo nome",
-    emailPlaceholder:"Inserisci il tuo indirizzo e-mail",
-    reviewPlaceholder:"Raccontaci la tua esperienza...",
-    submitButton:"Invia recensione →",
-    formNote:"La tua applicazione e-mail si aprirà con la recensione preparata. Dovrai inviarla da lì.",
-    errorMessage:"Compila tutti i campi, inserisci un indirizzo e-mail valido e seleziona una valutazione.",
-    successMessage:"La tua applicazione e-mail dovrebbe aprirsi con la recensione preparata. Controlla i dati e premi Invia.",
-    policyTitle:"Linee guida per le recensioni",
-    policyText1:"Invia commenti autentici basati sulla tua esperienza personale con Foster Gaming.",
-    policyText2:"Le recensioni contenenti linguaggio offensivo, informazioni private, spam o affermazioni fuorvianti potrebbero non essere pubblicate.",
-    policyText3:"L'invio di una recensione non ne garantisce la pubblicazione. Tutte le recensioni sono soggette a verifica e moderazione.",
-    footerDescription:"La tua destinazione per account Pokémon GO premium, scambi e servizi di gioco.",
-    quickLinks:"Link rapidi",
-    connect:"Contattaci",
-    rights:"Tutti i diritti riservati."
-},
-zh: {
-    home:"首页",accounts:"账号",blog:"博客",about:"关于我们",
-    reviews:"评价",contact:"联系我们",cart:"购物车",
-    heroLabel:"您的体验很重要",
-    heroTitle:"客户评价",
-    heroText:"您的反馈有助于 Foster Gaming 不断改进。分享您使用我们的 Pokémon GO 账号和服务的体验。",
-    introTitle:"我们重视您的反馈",
-    introText:"每一位客户的真实体验都很重要。如果您曾购买或交换我们的账号，我们期待听到您的意见。",
-    noticeTitle:"帮助其他玩家做出明智选择",
-    noticeText:"请提交真实的体验评价。评价不会自动发布，必须经过审核后才能显示在网站上。",
-    sideTitle:"您的意见很重要",
-    sideText:"无论您购买了账号、完成了交换，还是联系我们的团队，您的反馈都能帮助我们改进。",
-    point1:"分享真实体验",
-    point2:"告诉我们哪些方面做得好",
-    point3:"帮助我们改善服务",
-    point4:"帮助其他客户做出决定",
-    formTitle:"撰写评价",
-    formIntro:"填写下面的表格以准备提交您的评价。",
-    nameLabel:"您的姓名",
-    emailLabel:"电子邮件地址",
-    experienceLabel:"您的体验",
-    chooseExperience:"选择您的体验",
-    purchaseOption:"购买账号",
-    swapOption:"交换账号",
-    supportOption:"客户支持",
-    otherOption:"其他",
-    ratingLabel:"您的评分",
-    ratingHint:"请选择一到五颗星。",
-    reviewLabel:"您的评价",
-    namePlaceholder:"输入您的姓名",
-    emailPlaceholder:"输入您的电子邮件地址",
-    reviewPlaceholder:"告诉我们您的体验...",
-    submitButton:"提交评价 →",
-    formNote:"您的电子邮件应用将打开，并准备好评价内容。您需要在那里发送邮件。",
-    errorMessage:"请填写所有字段，提供有效的电子邮件地址并选择星级评分。",
-    successMessage:"您的电子邮件应用应该会打开，并准备好评价内容。请检查信息后点击发送。",
-    policyTitle:"评价指南",
-    policyText1:"请提交基于您本人 Foster Gaming 使用体验的真实反馈。",
-    policyText2:"包含辱骂、私人信息、垃圾信息或误导性声明的评价可能不会发布。",
-    policyText3:"提交评价并不保证一定发布。所有评价都需要经过审核和验证。",
-    footerDescription:"您获取优质 Pokémon GO 账号、账号交易和游戏服务的首选平台。",
-    quickLinks:"快速链接",
-    connect:"联系我们",
-    rights:"版权所有。"
-}
-};
-/* ================================
-   LOGO
-================================ */
-const brandLogo = document.getElementById("brandLogo");
-const logoFallback = document.getElementById("logoFallback");
-if (
-    BRAND_LOGO_URL &&
-    !BRAND_LOGO_URL.includes("REPLACE_WITH")
-) {
-    brandLogo.src = BRAND_LOGO_URL;
-    brandLogo.onload = () => {
-        brandLogo.style.display = "block";
-        logoFallback.style.display = "none";
-    };
-    brandLogo.onerror = () => {
-        brandLogo.style.display = "none";
-        logoFallback.style.display = "block";
-    };
-}
-/* ================================
-   LANGUAGE
-================================ */
-const languageSelect = document.getElementById("languageSelect");
-function setLanguage(language) {
-    const selected = translations[language]
-        ? language
-        : "en";
-    const dictionary = translations[selected];
-    document.documentElement.lang = selected;
-    document.documentElement.dir =
-        selected === "ar" ? "rtl" : "ltr";
-    document.body.classList.toggle(
-        "rtl",
-        selected === "ar"
-    );
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        if (dictionary[key]) {
-            element.textContent = dictionary[key];
-        }
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-        const key = element.dataset.i18nPlaceholder;
-        if (dictionary[key]) {
-            element.placeholder = dictionary[key];
-        }
-    });
-    languageSelect.value = selected;
-    localStorage.setItem("foster_language", selected);
-    updateFormStatusLanguage();
-}
-languageSelect.addEventListener("change", () => {
-    setLanguage(languageSelect.value);
-});
-/* ================================
-   THEME
-================================ */
-const themeToggle = document.getElementById("themeToggle");
-function setTheme(theme) {
-    const dark = theme === "dark";
-    document.body.classList.toggle("dark", dark);
-    themeToggle.textContent = dark ? "☀️" : "🌙";
-    localStorage.setItem(
-        "foster_theme",
-        dark ? "dark" : "light"
-    );
-}
-themeToggle.addEventListener("click", () => {
-    const currentlyDark =
-        document.body.classList.contains("dark");
-    setTheme(currentlyDark ? "light" : "dark");
-});
-/* ================================
-   MOBILE MENU
-================================ */
+
+/* MOBILE MENU */
+
 const menuToggle = document.getElementById("menuToggle");
-const mobileMenu = document.getElementById("mobileMenu");
+const mainNav = document.getElementById("mainNav");
+
 menuToggle.addEventListener("click", () => {
-    mobileMenu.classList.toggle("open");
+
+    mainNav.classList.toggle("open");
+
     menuToggle.textContent =
-        mobileMenu.classList.contains("open")
-        ? "✕"
-        : "☰";
+        mainNav.classList.contains("open") ? "✕" : "☰";
+
 });
-/* ================================
-   CART COUNT
-================================ */
+
+
+/* THEME */
+
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+
+    document.body.classList.toggle("dark", theme === "dark");
+
+    themeToggle.textContent =
+        theme === "dark" ? "☀️" : "🌙";
+
+    localStorage.setItem("foster_theme", theme);
+
+}
+
+applyTheme(localStorage.getItem("foster_theme") || "light");
+
+themeToggle.addEventListener("click", () => {
+
+    applyTheme(
+        document.body.classList.contains("dark") ? "light" : "dark"
+    );
+
+});
+
+
+/* CART COUNT */
+
 function updateCartCount() {
-    let count = 0;
+
+    let cart = [];
+
     try {
-        const cart = JSON.parse(
-            localStorage.getItem("foster_cart") || "[]"
-        );
-        if (Array.isArray(cart)) {
-            count = cart.reduce((total, item) => {
-                const quantity = Number(item.quantity);
-                return total +
-                    (Number.isFinite(quantity) && quantity > 0
-                    ? quantity
-                    : 1);
-            }, 0);
-        }
+        cart = JSON.parse(localStorage.getItem("foster_cart")) || [];
     } catch(error) {
-        count = 0;
+        cart = [];
     }
+
+    const count = Array.isArray(cart)
+        ? cart.reduce((total,item) => {
+            return total + (Number(item.quantity) || 1);
+        },0)
+        : 0;
+
     document.getElementById("cartCount").textContent = count;
+
 }
-/* ================================
-   REVIEW FORM
-================================ */
+
+updateCartCount();
+
+
+/* 13 REVIEW SLOTS */
+
+/*
+IMPORTANT:
+These are temporary demonstration entries only.
+Replace them with genuine customer reviews before publishing.
+
+All profile image URLs below are DEMO placeholders.
+Images must remain hosted in a separate public GitHub repository.
+Do not create an images folder in the Foster Gaming website repository.
+*/
+
+const reviews = [
+
+    {
+        name:"Customer Demo 01",
+        rating:5,
+        title:"Demo Review - Account Purchase",
+        text:"This is temporary demonstration content. Replace it with a genuine customer review after receiving permission to publish the feedback.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-01.jpg"
+    },
+
+    {
+        name:"Customer Demo 02",
+        rating:5,
+        title:"Demo Review - Account Experience",
+        text:"This placeholder is not a real testimonial. Add verified customer feedback here when it becomes available.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-02.jpg"
+    },
+
+    {
+        name:"Customer Demo 03",
+        rating:4,
+        title:"Demo Review - Customer Support",
+        text:"Temporary review text for layout demonstration. Replace this with an authentic customer experience.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-03.jpg"
+    },
+
+    {
+        name:"Customer Demo 04",
+        rating:5,
+        title:"Demo Review - Account Swap",
+        text:"This is sample content only. Do not present it as a real customer statement.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-04.jpg"
+    },
+
+    {
+        name:"Customer Demo 05",
+        rating:5,
+        title:"Demo Review - Ordering Process",
+        text:"A temporary placeholder for the fifth review. Replace it with genuine feedback before launch.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-05.jpg"
+    },
+
+    {
+        name:"Customer Demo 06",
+        rating:4,
+        title:"Demo Review - Overall Experience",
+        text:"This demonstration entry is reserved for a real customer review.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-06.jpg"
+    },
+
+    {
+        name:"Customer Demo 07",
+        rating:5,
+        title:"Demo Review - Account Delivery",
+        text:"Temporary sample text. Replace with the customer's actual feedback after receiving approval.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-07.jpg"
+    },
+
+    {
+        name:"Customer Demo 08",
+        rating:5,
+        title:"Demo Review - Communication",
+        text:"This is a layout placeholder and does not represent a verified customer experience.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-08.jpg"
+    },
+
+    {
+        name:"Customer Demo 09",
+        rating:4,
+        title:"Demo Review - Purchase Experience",
+        text:"Reserved for genuine feedback from a Foster Gaming customer.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-09.jpg"
+    },
+
+    {
+        name:"Customer Demo 10",
+        rating:5,
+        title:"Demo Review - Customer Service",
+        text:"Temporary demonstration content. Replace this entry with an authentic customer review.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-10.jpg"
+    },
+
+    {
+        name:"Customer Demo 11",
+        rating:5,
+        title:"Demo Review - Account Quality",
+        text:"This placeholder is intended to be replaced with real customer feedback.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-11.jpg"
+    },
+
+    {
+        name:"Customer Demo 12",
+        rating:4,
+        title:"Demo Review - Shopping Experience",
+        text:"Temporary sample content. Do not publish as a real testimonial.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-12.jpg"
+    },
+
+    {
+        name:"Customer Demo 13",
+        rating:5,
+        title:"Demo Review - General Feedback",
+        text:"The final demonstration slot is ready for a genuine customer review.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Review-Images/refs/heads/main/review-13.jpg"
+    }
+
+];
+
+
+/* DISPLAY REVIEWS */
+
+function renderReviews() {
+
+    const grid = document.getElementById("reviewsGrid");
+
+    grid.innerHTML = reviews.map(review => {
+
+        const stars = "★".repeat(review.rating) +
+                      "☆".repeat(5-review.rating);
+
+        return `
+
+            <article class="review-card">
+
+                <div class="review-top">
+
+                    <img
+                        class="review-avatar"
+                        src="${review.image}"
+                        alt="Demo profile image"
+                        loading="lazy"
+                        onerror="this.style.visibility='hidden'"
+                    >
+
+                    <div>
+
+                        <div class="review-name">
+                            ${review.name}
+                        </div>
+
+                        <span class="demo-tag">
+                            DEMO REVIEW
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="review-stars">
+                    ${stars}
+                </div>
+
+                <h3 class="review-title">
+                    ${review.title}
+                </h3>
+
+                <p class="review-text">
+                    ${review.text}
+                </p>
+
+                <div class="review-date">
+                    Temporary demonstration content
+                </div>
+
+            </article>
+
+        `;
+
+    }).join("");
+
+}
+
+renderReviews();
+
+
+/* REVIEW SUBMISSION */
+
 const reviewForm = document.getElementById("reviewForm");
-const formStatus = document.getElementById("formStatus");
-let lastStatusType = "";
-function showStatus(type, message) {
-    formStatus.className =
-        "status-message show " + type;
-    formStatus.textContent = message;
-    lastStatusType = type;
-}
-function updateFormStatusLanguage() {
-    if (!lastStatusType) return;
-    const dictionary =
-        translations[languageSelect.value] || translations.en;
-    formStatus.textContent =
-        lastStatusType === "success"
-        ? dictionary.successMessage
-        : dictionary.errorMessage;
-}
+
 reviewForm.addEventListener("submit", function(event) {
+
     event.preventDefault();
-    const dictionary =
-        translations[languageSelect.value] || translations.en;
+
     const name =
         document.getElementById("reviewName").value.trim();
+
     const email =
         document.getElementById("reviewEmail").value.trim();
-    const experience =
-        document.getElementById("accountType").value;
+
     const rating =
         document.querySelector('input[name="rating"]:checked');
-    const review =
+
+    const title =
+        document.getElementById("reviewTitle").value.trim();
+
+    const message =
         document.getElementById("reviewMessage").value.trim();
-    const emailPattern =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (
-        !name ||
-        !emailPattern.test(email) ||
-        !experience ||
-        !rating ||
-        !review
-    ) {
-        showStatus(
-            "error",
-            dictionary.errorMessage
-        );
+
+    if (!name || !email || !rating || !title || !message) {
+
+        alert("Please complete all required fields and select a rating.");
+
         return;
+
     }
-    const subject = encodeURIComponent(
-        "Foster Gaming Customer Review - " + rating.value + "/5 Stars"
+
+    const emailSubject = encodeURIComponent(
+        "Foster Gaming Customer Review Submission"
     );
-    const body = encodeURIComponent(
-        "CUSTOMER REVIEW\n\n" +
-        "Name: " + name + "\n" +
-        "Email: " + email + "\n" +
-        "Experience: " + experience + "\n" +
-        "Rating: " + rating.value + "/5 stars\n\n" +
-        "Review:\n" + review
+
+    const emailBody = encodeURIComponent(
+
+`CUSTOMER REVIEW SUBMISSION
+
+Customer Name: ${name}
+
+Customer Email: ${email}
+
+Rating: ${rating.value}/5 stars
+
+Review Title:
+${title}
+
+Customer Review:
+${message}
+
+--------------------------------
+
+Submitted through the Foster Gaming website.
+
+Please review this submission before publishing it.`
+
     );
+
     const mailto =
-        "mailto:" + BUSINESS_EMAIL +
-        "?subject=" + subject +
-        "&body=" + body;
-    showStatus(
-        "success",
-        dictionary.successMessage
-    );
+        `mailto:harishwilliams010@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+
+    document.getElementById("formStatus").style.display = "block";
+
     window.location.href = mailto;
+
 });
-/* ================================
-   INITIALIZE
-================================ */
+
+
+/* TRANSLATIONS */
+
+const translations = {
+
+en: {
+    home:"Home",
+    accounts:"Available Accounts",
+    blog:"Blog",
+    about:"About",
+    contact:"Contact",
+    reviews:"Reviews",
+    heroLabel:"Customer Experiences",
+    heroTitle:'Customer <span>Reviews</span>',
+    heroDescription:"Your feedback matters. Read customer experiences and share your own experience with Foster Gaming.",
+    ratingCaption:"Example rating display",
+    demoNoticeTitle:"Temporary Demo Content",
+    demoNoticeText:"The review cards currently contain demonstration content and are not verified customer testimonials. Replace them with genuine customer feedback before publishing them as real reviews.",
+    reviewsLabel:"What Customers Say",
+    reviewsHeading:"Customer Feedback",
+    reviewsDescription:"These 13 spaces are prepared for genuine customer reviews.",
+    shareLabel:"Share Your Experience",
+    shareHeading:"Leave a Review",
+    shareDescription:"Have purchased or swapped an account with Foster Gaming? Tell us about your experience.",
+    reviewInfoHeading:"Your Feedback Helps Us Improve",
+    reviewInfoText:"We appreciate customers who take the time to share honest feedback about their experience.",
+    benefit1:"Share your honest experience.",
+    benefit2:"Help other buyers make informed decisions.",
+    benefit3:"Help Foster Gaming improve its service.",
+    formHeading:"Submit Your Review",
+    formIntro:"Complete the form below. Your email application will open with your review prepared.",
+    nameLabel:"Your Name *",
+    emailLabel:"Email Address *",
+    ratingLabel:"Your Rating *",
+    titleLabel:"Review Title *",
+    messageLabel:"Your Review *",
+    submitButton:"Prepare Review Email",
+    formStatus:"Your email application should open with your review prepared. Please review and send it.",
+    formNote:"Reviews are not published automatically. Foster Gaming must receive and review your submission before it is displayed publicly.",
+    ctaHeading:"Ready to Find Your Next Account?",
+    ctaText:"Explore the available Pokémon GO accounts at Foster Gaming.",
+    ctaButton:"Browse Accounts",
+    footerDescription:"Your destination for premium Pokémon GO accounts, account swaps and gaming support.",
+    quickLinks:"Quick Links",
+    support:"Support",
+    connect:"Connect With Us",
+    cart:"Shopping Cart",
+    checkout:"Checkout"
+},
+
+es: {
+    home:"Inicio",
+    accounts:"Cuentas disponibles",
+    blog:"Blog",
+    about:"Nosotros",
+    contact:"Contacto",
+    reviews:"Reseñas",
+    heroLabel:"Experiencias de clientes",
+    heroTitle:'Opiniones de <span>Clientes</span>',
+    heroDescription:"Tu opinión importa. Comparte tu experiencia con Foster Gaming.",
+    ratingCaption:"Ejemplo de puntuación",
+    demoNoticeTitle:"Contenido de demostración",
+    demoNoticeText:"Las reseñas actuales son ejemplos y no testimonios verificados. Sustitúyelas por comentarios reales antes de publicarlas como reseñas auténticas.",
+    reviewsLabel:"Opiniones de clientes",
+    reviewsHeading:"Comentarios",
+    reviewsDescription:"Estos 13 espacios están preparados para reseñas reales.",
+    shareLabel:"Comparte tu experiencia",
+    shareHeading:"Deja una reseña",
+    shareDescription:"¿Has comprado o intercambiado una cuenta con Foster Gaming? Cuéntanos tu experiencia.",
+    reviewInfoHeading:"Tu opinión nos ayuda a mejorar",
+    reviewInfoText:"Agradecemos a los clientes que comparten comentarios sinceros.",
+    benefit1:"Comparte tu experiencia.",
+    benefit2:"Ayuda a otros compradores.",
+    benefit3:"Ayúdanos a mejorar el servicio.",
+    formHeading:"Enviar una reseña",
+    formIntro:"Completa el formulario. Se abrirá tu aplicación de correo con la reseña preparada.",
+    nameLabel:"Tu nombre *",
+    emailLabel:"Correo electrónico *",
+    ratingLabel:"Tu valoración *",
+    titleLabel:"Título de la reseña *",
+    messageLabel:"Tu reseña *",
+    submitButton:"Preparar correo",
+    formStatus:"Tu aplicación de correo debería abrirse con la reseña preparada. Revísala y envíala.",
+    formNote:"Las reseñas no se publican automáticamente. Foster Gaming debe revisar tu envío antes de mostrarlo públicamente.",
+    ctaHeading:"¿Listo para encontrar tu próxima cuenta?",
+    ctaText:"Explora las cuentas de Pokémon GO disponibles.",
+    ctaButton:"Ver cuentas",
+    footerDescription:"Tu destino para cuentas prémium de Pokémon GO, intercambios y asistencia.",
+    quickLinks:"Enlaces rápidos",
+    support:"Ayuda",
+    connect:"Conéctate",
+    cart:"Carrito",
+    checkout:"Pago"
+},
+
+fr: {
+    home:"Accueil",
+    accounts:"Comptes disponibles",
+    blog:"Blog",
+    about:"À propos",
+    contact:"Contact",
+    reviews:"Avis",
+    heroLabel:"Expériences clients",
+    heroTitle:'Avis des <span>Clients</span>',
+    heroDescription:"Votre avis compte. Partagez votre expérience avec Foster Gaming.",
+    ratingCaption:"Exemple de note",
+    demoNoticeTitle:"Contenu de démonstration",
+    demoNoticeText:"Les avis actuels sont des exemples et ne sont pas des témoignages vérifiés. Remplacez-les par de vrais avis avant publication.",
+    reviewsLabel:"Avis des clients",
+    reviewsHeading:"Commentaires",
+    reviewsDescription:"Ces 13 espaces sont prêts à accueillir de vrais avis.",
+    shareLabel:"Partagez votre expérience",
+    shareHeading:"Laisser un avis",
+    shareDescription:"Vous avez acheté ou échangé un compte avec Foster Gaming ? Racontez-nous votre expérience.",
+    reviewInfoHeading:"Vos commentaires nous aident à progresser",
+    reviewInfoText:"Nous apprécions les clients qui partagent honnêtement leur expérience.",
+    benefit1:"Partagez votre expérience.",
+    benefit2:"Aidez les autres acheteurs.",
+    benefit3:"Aidez-nous à améliorer notre service.",
+    formHeading:"Envoyer votre avis",
+    formIntro:"Remplissez le formulaire. Votre application de messagerie s'ouvrira avec votre avis préparé.",
+    nameLabel:"Votre nom *",
+    emailLabel:"Adresse e-mail *",
+    ratingLabel:"Votre note *",
+    titleLabel:"Titre de l'avis *",
+    messageLabel:"Votre avis *",
+    submitButton:"Préparer l'e-mail",
+    formStatus:"Votre application de messagerie devrait s'ouvrir avec votre avis préparé. Vérifiez-le et envoyez-le.",
+    formNote:"Les avis ne sont pas publiés automatiquement. Foster Gaming doit examiner votre envoi avant sa publication.",
+    ctaHeading:"Prêt à trouver votre prochain compte ?",
+    ctaText:"Découvrez les comptes Pokémon GO disponibles.",
+    ctaButton:"Voir les comptes",
+    footerDescription:"Votre destination pour les comptes Pokémon GO premium et l'assistance.",
+    quickLinks:"Liens rapides",
+    support:"Assistance",
+    connect:"Nous suivre",
+    cart:"Panier",
+    checkout:"Paiement"
+},
+
+de: {
+    home:"Startseite",
+    accounts:"Verfügbare Konten",
+    blog:"Blog",
+    about:"Über uns",
+    contact:"Kontakt",
+    reviews:"Bewertungen",
+    heroLabel:"Kundenerfahrungen",
+    heroTitle:'Kunden<span>bewertungen</span>',
+    heroDescription:"Deine Meinung zählt. Teile deine Erfahrungen mit Foster Gaming.",
+    ratingCaption:"Beispielbewertung",
+    demoNoticeTitle:"Vorläufige Demo-Inhalte",
+    demoNoticeText:"Die aktuellen Bewertungen sind Beispiele und keine bestätigten Kundenmeinungen. Ersetze sie vor der Veröffentlichung durch echte Rückmeldungen.",
+    reviewsLabel:"Kundenmeinungen",
+    reviewsHeading:"Kundenfeedback",
+    reviewsDescription:"Diese 13 Plätze sind für echte Kundenbewertungen vorbereitet.",
+    shareLabel:"Teile deine Erfahrung",
+    shareHeading:"Bewertung abgeben",
+    shareDescription:"Hast du ein Konto bei Foster Gaming gekauft oder getauscht? Erzähle uns davon.",
+    reviewInfoHeading:"Dein Feedback hilft uns",
+    reviewInfoText:"Wir schätzen ehrliche Rückmeldungen unserer Kunden.",
+    benefit1:"Teile deine ehrliche Erfahrung.",
+    benefit2:"Hilf anderen Käufern bei ihrer Entscheidung.",
+    benefit3:"Hilf uns, unseren Service zu verbessern.",
+    formHeading:"Bewertung einreichen",
+    formIntro:"Fülle das Formular aus. Deine E-Mail-Anwendung öffnet sich mit deiner Bewertung.",
+    nameLabel:"Dein Name *",
+    emailLabel:"E-Mail-Adresse *",
+    ratingLabel:"Deine Bewertung *",
+    titleLabel:"Bewertungstitel *",
+    messageLabel:"Deine Bewertung *",
+    submitButton:"E-Mail vorbereiten",
+    formStatus:"Deine E-Mail-Anwendung sollte sich mit deiner Bewertung öffnen. Bitte prüfe und sende sie.",
+    formNote:"Bewertungen werden nicht automatisch veröffentlicht. Foster Gaming muss deine Einsendung vor der Veröffentlichung prüfen.",
+    ctaHeading:"Bereit für dein nächstes Konto?",
+    ctaText:"Entdecke verfügbare Pokémon-GO-Konten.",
+    ctaButton:"Konten ansehen",
+    footerDescription:"Deine Anlaufstelle für Premium-Pokémon-GO-Konten und Unterstützung.",
+    quickLinks:"Direktlinks",
+    support:"Support",
+    connect:"Verbinde dich",
+    cart:"Warenkorb",
+    checkout:"Kasse"
+},
+
+pt: {
+    home:"Início",
+    accounts:"Contas disponíveis",
+    blog:"Blog",
+    about:"Sobre",
+    contact:"Contato",
+    reviews:"Avaliações",
+    heroLabel:"Experiências dos clientes",
+    heroTitle:'Avaliações de <span>Clientes</span>',
+    heroDescription:"Sua opinião importa. Compartilhe sua experiência com Foster Gaming.",
+    ratingCaption:"Exemplo de classificação",
+    demoNoticeTitle:"Conteúdo de demonstração",
+    demoNoticeText:"As avaliações atuais são exemplos e não depoimentos verificados. Substitua-as por comentários reais antes de publicá-las.",
+    reviewsLabel:"O que os clientes dizem",
+    reviewsHeading:"Comentários dos clientes",
+    reviewsDescription:"Estes 13 espaços estão preparados para avaliações reais.",
+    shareLabel:"Compartilhe sua experiência",
+    shareHeading:"Deixe uma avaliação",
+    shareDescription:"Você comprou ou trocou uma conta com Foster Gaming? Conte-nos sua experiência.",
+    reviewInfoHeading:"Seu feedback nos ajuda a melhorar",
+    reviewInfoText:"Agradecemos aos clientes que compartilham opiniões sinceras.",
+    benefit1:"Compartilhe sua experiência.",
+    benefit2:"Ajude outros compradores.",
+    benefit3:"Ajude-nos a melhorar nosso serviço.",
+    formHeading:"Enviar avaliação",
+    formIntro:"Preencha o formulário. Seu aplicativo de e-mail será aberto com a avaliação preparada.",
+    nameLabel:"Seu nome *",
+    emailLabel:"E-mail *",
+    ratingLabel:"Sua classificação *",
+    titleLabel:"Título da avaliação *",
+    messageLabel:"Sua avaliação *",
+    submitButton:"Preparar e-mail",
+    formStatus:"Seu aplicativo de e-mail deverá abrir com sua avaliação preparada. Revise e envie.",
+    formNote:"As avaliações não são publicadas automaticamente. Foster Gaming precisa revisar seu envio antes da publicação.",
+    ctaHeading:"Pronto para encontrar sua próxima conta?",
+    ctaText:"Explore as contas Pokémon GO disponíveis.",
+    ctaButton:"Ver contas",
+    footerDescription:"Seu destino para contas premium de Pokémon GO e suporte.",
+    quickLinks:"Links rápidos",
+    support:"Suporte",
+    connect:"Conecte-se",
+    cart:"Carrinho",
+    checkout:"Finalizar compra"
+},
+
+ar: {
+    home:"الرئيسية",
+    accounts:"الحسابات المتاحة",
+    blog:"المدونة",
+    about:"من نحن",
+    contact:"اتصل بنا",
+    reviews:"التقييمات",
+    heroLabel:"تجارب العملاء",
+    heroTitle:'تقييمات <span>العملاء</span>',
+    heroDescription:"رأيك مهم. شارك تجربتك مع Foster Gaming.",
+    ratingCaption:"مثال على التقييم",
+    demoNoticeTitle:"محتوى تجريبي مؤقت",
+    demoNoticeText:"التقييمات الحالية أمثلة وليست شهادات عملاء مؤكدة. استبدلها بآراء حقيقية قبل نشرها.",
+    reviewsLabel:"آراء العملاء",
+    reviewsHeading:"ملاحظات العملاء",
+    reviewsDescription:"هذه المساحات الثلاث عشرة جاهزة لتقييمات العملاء الحقيقية.",
+    shareLabel:"شارك تجربتك",
+    shareHeading:"اترك تقييماً",
+    shareDescription:"هل اشتريت حساباً أو تبادلته مع Foster Gaming؟ أخبرنا عن تجربتك.",
+    reviewInfoHeading:"ملاحظاتك تساعدنا على التحسين",
+    reviewInfoText:"نقدر العملاء الذين يشاركون تجاربهم بصدق.",
+    benefit1:"شارك تجربتك بصدق.",
+    benefit2:"ساعد المشترين الآخرين.",
+    benefit3:"ساعدنا على تحسين خدماتنا.",
+    formHeading:"إرسال تقييمك",
+    formIntro:"أكمل النموذج وسيفتح تطبيق البريد الإلكتروني مع التقييم جاهزاً.",
+    nameLabel:"اسمك *",
+    emailLabel:"البريد الإلكتروني *",
+    ratingLabel:"تقييمك *",
+    titleLabel:"عنوان التقييم *",
+    messageLabel:"تقييمك *",
+    submitButton:"تجهيز البريد الإلكتروني",
+    formStatus:"من المفترض أن يفتح تطبيق البريد الإلكتروني مع تقييمك جاهزاً. راجعه وأرسله.",
+    formNote:"لا تُنشر التقييمات تلقائياً. يجب على Foster Gaming مراجعة مشاركتك قبل عرضها للعامة.",
+    ctaHeading:"هل أنت مستعد للعثور على حسابك التالي؟",
+    ctaText:"استكشف حسابات Pokémon GO المتاحة.",
+    ctaButton:"تصفح الحسابات",
+    footerDescription:"وجهتك لحسابات Pokémon GO المميزة والدعم.",
+    quickLinks:"روابط سريعة",
+    support:"الدعم",
+    connect:"تواصل معنا",
+    cart:"سلة التسوق",
+    checkout:"الدفع"
+},
+
+it: {
+    home:"Home",
+    accounts:"Account disponibili",
+    blog:"Blog",
+    about:"Chi siamo",
+    contact:"Contatti",
+    reviews:"Recensioni",
+    heroLabel:"Esperienze dei clienti",
+    heroTitle:'Recensioni dei <span>Clienti</span>',
+    heroDescription:"La tua opinione conta. Condividi la tua esperienza con Foster Gaming.",
+    ratingCaption:"Esempio di valutazione",
+    demoNoticeTitle:"Contenuto dimostrativo",
+    demoNoticeText:"Le recensioni attuali sono esempi e non testimonianze verificate. Sostituiscile con feedback autentici prima della pubblicazione.",
+    reviewsLabel:"Cosa dicono i clienti",
+    reviewsHeading:"Feedback dei clienti",
+    reviewsDescription:"Questi 13 spazi sono pronti per recensioni autentiche.",
+    shareLabel:"Condividi la tua esperienza",
+    shareHeading:"Lascia una recensione",
+    shareDescription:"Hai acquistato o scambiato un account con Foster Gaming? Raccontaci la tua esperienza.",
+    reviewInfoHeading:"Il tuo feedback ci aiuta a migliorare",
+    reviewInfoText:"Apprezziamo i clienti che condividono opinioni sincere.",
+    benefit1:"Condividi la tua esperienza.",
+    benefit2:"Aiuta gli altri acquirenti.",
+    benefit3:"Aiutaci a migliorare il servizio.",
+    formHeading:"Invia la tua recensione",
+    formIntro:"Compila il modulo. La tua applicazione e-mail si aprirà con la recensione preparata.",
+    nameLabel:"Il tuo nome *",
+    emailLabel:"Indirizzo e-mail *",
+    ratingLabel:"La tua valutazione *",
+    titleLabel:"Titolo della recensione *",
+    messageLabel:"La tua recensione *",
+    submitButton:"Prepara e-mail",
+    formStatus:"La tua applicazione e-mail dovrebbe aprirsi con la recensione preparata. Controllala e inviala.",
+    formNote:"Le recensioni non vengono pubblicate automaticamente. Foster Gaming deve esaminare la tua richiesta prima della pubblicazione.",
+    ctaHeading:"Pronto a trovare il tuo prossimo account?",
+    ctaText:"Esplora gli account Pokémon GO disponibili.",
+    ctaButton:"Esplora gli account",
+    footerDescription:"La tua destinazione per account Pokémon GO premium e assistenza.",
+    quickLinks:"Link rapidi",
+    support:"Assistenza",
+    connect:"Seguici",
+    cart:"Carrello",
+    checkout:"Pagamento"
+},
+
+zh: {
+    home:"首页",
+    accounts:"可用账号",
+    blog:"博客",
+    about:"关于我们",
+    contact:"联系我们",
+    reviews:"评价",
+    heroLabel:"客户体验",
+    heroTitle:'客户<span>评价</span>',
+    heroDescription:"您的意见很重要。分享您与 Foster Gaming 的体验。",
+    ratingCaption:"示例评分",
+    demoNoticeTitle:"临时演示内容",
+    demoNoticeText:"当前评价仅为演示内容，并非经过验证的客户评价。发布真实评价前，请替换为真实客户反馈。",
+    reviewsLabel:"客户怎么说",
+    reviewsHeading:"客户反馈",
+    reviewsDescription:"这 13 个位置已准备好展示真实客户评价。",
+    shareLabel:"分享您的体验",
+    shareHeading:"留下评价",
+    shareDescription:"您是否在 Foster Gaming 购买或交换过账号？欢迎分享您的体验。",
+    reviewInfoHeading:"您的反馈帮助我们改进",
+    reviewInfoText:"我们感谢愿意分享真实体验的客户。",
+    benefit1:"分享您的真实体验。",
+    benefit2:"帮助其他买家做出决定。",
+    benefit3:"帮助 Foster Gaming 改进服务。",
+    formHeading:"提交您的评价",
+    formIntro:"填写下面的表格，您的邮件应用将打开并准备好评价内容。",
+    nameLabel:"您的姓名 *",
+    emailLabel:"电子邮件地址 *",
+    ratingLabel:"您的评分 *",
+    titleLabel:"评价标题 *",
+    messageLabel:"您的评价 *",
+    submitButton:"准备评价邮件",
+    formStatus:"您的邮件应用应该会打开并显示已准备好的评价。请检查并发送。",
+    formNote:"评价不会自动发布。Foster Gaming 必须先审核您的提交内容，然后才能公开展示。",
+    ctaHeading:"准备寻找您的下一个账号了吗？",
+    ctaText:"浏览 Foster Gaming 提供的 Pokémon GO 账号。",
+    ctaButton:"浏览账号",
+    footerDescription:"优质 Pokémon GO 账号、交换和游戏支持服务。",
+    quickLinks:"快速链接",
+    support:"支持",
+    connect:"关注我们",
+    cart:"购物车",
+    checkout:"结账"
+}
+
+};
+
+
+/* APPLY LANGUAGE */
+
+function applyLanguage(language) {
+
+    const dictionary = translations[language] || translations.en;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.dataset.i18n;
+
+        if (dictionary[key]) {
+            element.innerHTML = dictionary[key];
+        }
+
+    });
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("languageSelect").value = language;
+
+    localStorage.setItem("foster_language", language);
+
+}
+
+
+const languageSelect = document.getElementById("languageSelect");
+
+languageSelect.addEventListener("change", () => {
+    applyLanguage(languageSelect.value);
+});
+
+applyLanguage(localStorage.getItem("foster_language") || "en");
+
+
+/* FOOTER YEAR */
+
 document.getElementById("year").textContent =
     new Date().getFullYear();
-setLanguage(
-    localStorage.getItem("foster_language") || "en"
-);
-setTheme(
-    localStorage.getItem("foster_theme") || "light"
-);
-updateCartCount();
-window.addEventListener("storage", updateCartCount);
+
 </script>
+
 </body>
 </html>
