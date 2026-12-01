@@ -3,726 +3,714 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Read Pokémon GO account guides, tips, news and updates from Foster Gaming.">
+<meta name="description" content="Explore Pokémon GO guides, account collections, tips and gaming news from Foster Gaming.">
 <title>Blog | Foster Gaming</title>
 
 <style>
 :root {
-    --red: #e32636;
-    --red-dark: #bd1726;
-    --green: #159447;
-    --black: #111111;
-    --white: #ffffff;
-    --bg: #f5f6f8;
-    --card: #ffffff;
-    --text: #202124;
-    --muted: #6b7280;
-    --border: #e5e7eb;
-    --shadow: 0 8px 25px rgba(0,0,0,.07);
+    --red:#e63946;
+    --red-dark:#c92332;
+    --green:#20a464;
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --text:#171717;
+    --muted:#777;
+    --border:#e8e8e8;
+    --header:#ffffff;
+    --shadow:0 8px 30px rgba(0,0,0,.06);
 }
 
 body.dark {
-    --bg: #111318;
-    --card: #1b1e25;
-    --text: #f5f5f5;
-    --muted: #a5aab5;
-    --border: #30343d;
-    --shadow: 0 8px 25px rgba(0,0,0,.25);
+    --bg:#111315;
+    --card:#1c2024;
+    --text:#f5f5f5;
+    --muted:#aaa;
+    --border:#303438;
+    --header:#191d21;
+    --shadow:0 8px 30px rgba(0,0,0,.2);
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    transition: background .25s, color .25s;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    transition:.25s;
 }
 
 a {
-    color: inherit;
-    text-decoration: none;
+    text-decoration:none;
+    color:inherit;
 }
 
-button, input, select {
-    font: inherit;
+button,input,select {
+    font:inherit;
 }
 
 button {
-    cursor: pointer;
+    cursor:pointer;
 }
 
 .container {
-    width: min(1160px, 92%);
-    margin: auto;
+    width:min(1180px,92%);
+    margin:auto;
 }
 
 /* HEADER */
 
 header {
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+    background:var(--header);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:1000;
 }
 
 .header-inner {
-    min-height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
 }
 
 .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:21px;
+    font-weight:800;
 }
 
 .brand img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
+    width:45px;
+    height:45px;
+    object-fit:contain;
+    border-radius:9px;
 }
 
-.brand-name {
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: -.6px;
+.brand span {
+    color:var(--red);
 }
 
-.brand-name span {
-    color: var(--red);
+.desktop-nav {
+    display:flex;
+    align-items:center;
+    gap:23px;
 }
 
-nav {
-    display: flex;
-    align-items: center;
-    gap: 22px;
+.desktop-nav a {
+    font-size:13px;
+    font-weight:700;
+    transition:.2s;
 }
 
-nav a {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--muted);
-    transition: .2s;
-}
-
-nav a:hover,
-nav a.active {
-    color: var(--red);
+.desktop-nav a:hover,
+.desktop-nav a.active {
+    color:var(--red);
 }
 
 .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    display:flex;
+    align-items:center;
+    gap:13px;
 }
 
-.header-select,
-.icon-button {
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    border-radius: 9px;
-    padding: 9px 10px;
-}
-
-.icon-button {
-    min-width: 39px;
-    position: relative;
-    font-size: 17px;
+.icon-btn {
+    border:0;
+    background:transparent;
+    color:var(--text);
+    font-size:21px;
+    position:relative;
 }
 
 .cart-count {
-    position: absolute;
-    top: -7px;
-    right: -7px;
-    background: var(--red);
-    color: white;
-    font-size: 10px;
-    font-weight: 800;
-    min-width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
+    position:absolute;
+    top:-9px;
+    right:-10px;
+    background:var(--red);
+    color:white;
+    font-size:10px;
+    border-radius:20px;
+    min-width:17px;
+    height:17px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
-.menu-toggle {
-    display: none;
-    border: 0;
-    background: transparent;
-    color: var(--text);
-    font-size: 25px;
+.menu-btn {
+    display:none;
+    border:0;
+    background:transparent;
+    color:var(--text);
+    font-size:26px;
 }
 
-/* HERO */
-
-.blog-hero {
-    background: linear-gradient(120deg, #111111, #292929 65%, #641b23);
-    color: white;
-    padding: 85px 0;
-    text-align: center;
+.mobile-drawer {
+    display:none;
+    padding:15px 5%;
+    background:var(--header);
+    border-top:1px solid var(--border);
 }
 
-.hero-content {
-    max-width: 760px;
-    margin: auto;
+.mobile-drawer.open {
+    display:block;
 }
 
-.eyebrow {
-    color: #ff9aa3;
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
+.mobile-drawer a {
+    display:block;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+    font-weight:600;
+    font-size:14px;
 }
 
-.blog-hero h1 {
-    font-size: clamp(34px, 6vw, 57px);
-    line-height: 1.12;
-    margin-bottom: 18px;
+.drawer-controls {
+    display:flex;
+    gap:10px;
+    margin-top:15px;
 }
 
-.blog-hero h1 span {
-    color: #ff4656;
+.drawer-controls select {
+    flex:1;
+    padding:10px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--card);
+    color:var(--text);
 }
 
-.blog-hero p {
-    color: #dedede;
-    font-size: 16px;
-    max-width: 620px;
-    margin: auto;
+/* PAGE HERO */
+
+.page-hero {
+    padding:75px 0 65px;
+    text-align:center;
+    background:linear-gradient(130deg,#17191e,#30343c);
+    color:white;
+    position:relative;
+    overflow:hidden;
 }
 
-.hero-search {
-    display: flex;
-    max-width: 540px;
-    margin: 30px auto 0;
-    background: white;
-    padding: 6px;
-    border-radius: 12px;
-    gap: 8px;
+.page-hero:before {
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:var(--red);
+    opacity:.13;
+    border-radius:50%;
+    top:-180px;
+    right:5%;
 }
 
-.hero-search input {
-    flex: 1;
-    min-width: 0;
-    border: 0;
-    outline: 0;
-    padding: 12px;
-    color: #222;
-    background: transparent;
+.hero-label {
+    display:inline-block;
+    background:rgba(230,57,70,.18);
+    color:#ff747d;
+    border:1px solid rgba(230,57,70,.35);
+    padding:6px 15px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:17px;
 }
 
-.hero-search button {
-    border: 0;
-    border-radius: 8px;
-    padding: 11px 20px;
-    background: var(--red);
-    color: white;
-    font-weight: 800;
+.page-hero h1 {
+    font-size:clamp(32px,5vw,52px);
+    line-height:1.2;
+    margin-bottom:15px;
 }
 
-/* GENERAL SECTIONS */
+.page-hero h1 span {
+    color:#ff5965;
+}
 
-.section {
-    padding: 65px 0;
+.page-hero p {
+    max-width:650px;
+    margin:auto;
+    color:#d0d0d0;
+    font-size:15px;
+}
+
+/* FEATURED POST */
+
+.featured-section {
+    padding:65px 0 30px;
 }
 
 .section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 20px;
-    margin-bottom: 27px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:25px;
 }
 
 .section-heading h2 {
-    font-size: 28px;
-    line-height: 1.2;
+    font-size:25px;
 }
 
-.section-heading p {
-    color: var(--muted);
-    margin-top: 7px;
-    font-size: 14px;
+.section-heading span {
+    color:var(--red);
 }
-
-.section-label {
-    color: var(--red);
-    font-size: 11px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 8px;
-}
-
-/* FEATURED ARTICLE */
 
 .featured-card {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:17px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
 }
 
 .featured-image {
-    min-height: 340px;
-    background: #242424;
+    min-height:350px;
+    background:#222;
+    overflow:hidden;
 }
 
 .featured-image img {
-    width: 100%;
-    height: 100%;
-    min-height: 340px;
-    object-fit: cover;
-    display: block;
+    width:100%;
+    height:100%;
+    min-height:350px;
+    object-fit:cover;
+    display:block;
 }
 
 .featured-content {
-    padding: 38px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
 }
 
-.category {
-    display: inline-block;
-    padding: 6px 11px;
-    border-radius: 30px;
-    background: rgba(227,38,54,.1);
-    color: var(--red);
-    font-size: 11px;
-    font-weight: 900;
-    text-transform: uppercase;
-    margin-bottom: 15px;
+.category-label {
+    display:inline-block;
+    background:rgba(230,57,70,.12);
+    color:var(--red);
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:800;
+    width:max-content;
+    margin-bottom:15px;
 }
 
 .featured-content h3 {
-    font-size: clamp(23px, 3vw, 33px);
-    line-height: 1.2;
-    margin-bottom: 14px;
+    font-size:27px;
+    line-height:1.3;
+    margin-bottom:15px;
+}
+
+.post-meta {
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:15px;
 }
 
 .featured-content p {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 20px;
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:24px;
 }
 
-.article-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 20px;
+.primary-btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:max-content;
+    background:var(--red);
+    color:white;
+    padding:12px 21px;
+    border-radius:8px;
+    font-weight:700;
+    font-size:13px;
+    border:0;
+    transition:.2s;
 }
 
-.read-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--red);
-    color: white;
-    border: 0;
-    padding: 12px 19px;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 800;
-    transition: .2s;
+.primary-btn:hover {
+    background:var(--red-dark);
+    transform:translateY(-2px);
 }
 
-.read-button:hover {
-    background: var(--red-dark);
-    transform: translateY(-2px);
+/* BLOG SECTION */
+
+.blog-section {
+    padding:40px 0 80px;
 }
 
-/* CATEGORIES */
-
-.categories {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
+.blog-layout {
+    display:grid;
+    grid-template-columns:1fr 280px;
+    gap:35px;
 }
 
-.category-button {
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--muted);
-    padding: 9px 16px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 800;
-    transition: .2s;
+.blog-toolbar {
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:25px;
+    flex-wrap:wrap;
 }
 
-.category-button:hover,
-.category-button.active {
-    background: var(--red);
-    color: white;
-    border-color: var(--red);
+.search-box {
+    flex:1;
+    min-width:200px;
+    position:relative;
 }
 
-/* ARTICLE GRID */
+.search-box input {
+    width:100%;
+    padding:13px 15px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--card);
+    color:var(--text);
+    outline:none;
+}
+
+.search-box input:focus {
+    border-color:var(--red);
+}
+
+.sort-select {
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--card);
+    color:var(--text);
+}
 
 .blog-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 23px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:22px;
 }
 
 .blog-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: transform .2s;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+    transition:.25s;
 }
 
 .blog-card:hover {
-    transform: translateY(-5px);
+    transform:translateY(-5px);
+    box-shadow:var(--shadow);
 }
 
 .blog-card-image {
-    height: 205px;
-    background: #292929;
-    overflow: hidden;
+    height:210px;
+    background:#252525;
+    overflow:hidden;
 }
 
 .blog-card-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .35s;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:.35s;
 }
 
 .blog-card:hover .blog-card-image img {
-    transform: scale(1.04);
+    transform:scale(1.04);
 }
 
 .blog-card-content {
-    padding: 21px;
+    padding:21px;
 }
 
-.blog-card-content .category {
-    margin-bottom: 11px;
+.blog-card-content h3 {
+    font-size:18px;
+    line-height:1.4;
+    margin-bottom:10px;
 }
 
-.blog-card h3 {
-    font-size: 18px;
-    line-height: 1.35;
-    margin-bottom: 10px;
+.blog-card-content p {
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:17px;
 }
 
-.blog-card p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 16px;
-}
-
-.blog-card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid var(--border);
-    padding-top: 14px;
-    gap: 10px;
-}
-
-.blog-card-footer span {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.blog-card-footer a {
-    color: var(--red);
-    font-size: 12px;
-    font-weight: 900;
+.read-more {
+    color:var(--red);
+    font-size:13px;
+    font-weight:800;
 }
 
 .no-results {
-    display: none;
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 35px;
-    border-radius: 12px;
-    text-align: center;
-    color: var(--muted);
-    grid-column: 1 / -1;
+    display:none;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:35px;
+    text-align:center;
+    color:var(--muted);
+}
+
+/* SIDEBAR */
+
+.sidebar-box {
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:23px;
+    border-radius:13px;
+    margin-bottom:22px;
+}
+
+.sidebar-box h3 {
+    font-size:17px;
+    margin-bottom:18px;
+}
+
+.category-list {
+    list-style:none;
+}
+
+.category-list li {
+    padding:11px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.category-list button {
+    display:flex;
+    justify-content:space-between;
+    width:100%;
+    border:0;
+    background:transparent;
+    color:var(--text);
+    text-align:left;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.category-list button:hover,
+.category-list button.selected {
+    color:var(--red);
+    font-weight:700;
+}
+
+.sidebar-cta {
+    background:linear-gradient(140deg,#d92939,#f0525d);
+    color:white;
+    padding:23px;
+    border-radius:13px;
+}
+
+.sidebar-cta h3 {
+    font-size:19px;
+    margin-bottom:10px;
+}
+
+.sidebar-cta p {
+    font-size:13px;
+    margin-bottom:18px;
+    color:#fff;
+}
+
+.sidebar-cta a {
+    display:inline-block;
+    background:white;
+    color:#d92939;
+    padding:10px 15px;
+    border-radius:7px;
+    font-size:12px;
+    font-weight:800;
 }
 
 /* NEWSLETTER */
 
 .newsletter {
-    background: linear-gradient(120deg, #151515, #292929);
-    border-radius: 18px;
-    padding: 45px 25px;
-    text-align: center;
-    color: white;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:40px 20px;
+    text-align:center;
+    margin-bottom:75px;
 }
 
 .newsletter h2 {
-    font-size: 27px;
-    margin-bottom: 10px;
+    font-size:25px;
+    margin-bottom:10px;
 }
 
 .newsletter p {
-    color: #c9c9c9;
-    font-size: 14px;
-    max-width: 560px;
-    margin: 0 auto 22px;
-}
-
-.newsletter a {
-    display: inline-block;
-    background: var(--red);
-    color: white;
-    border-radius: 9px;
-    padding: 12px 22px;
-    font-size: 13px;
-    font-weight: 900;
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:20px;
 }
 
 /* FOOTER */
 
 footer {
-    background: #101010;
-    color: white;
-    padding: 55px 0 20px;
+    background:#151719;
+    color:#ddd;
+    padding:55px 0 20px;
 }
 
 .footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 35px;
-    margin-bottom: 40px;
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
+    gap:35px;
+    margin-bottom:40px;
 }
 
 .footer-brand {
-    font-size: 22px;
-    font-weight: 900;
-    margin-bottom: 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:21px;
+    font-weight:800;
+    color:white;
+    margin-bottom:15px;
 }
 
-.footer-brand span {
-    color: var(--red);
+.footer-brand img {
+    width:42px;
+    height:42px;
+    object-fit:contain;
 }
 
-.footer-about {
-    color: #aaa;
-    font-size: 13px;
-    max-width: 290px;
+.footer-grid h3 {
+    color:white;
+    font-size:15px;
+    margin-bottom:17px;
 }
 
-footer h4 {
-    font-size: 14px;
-    margin-bottom: 15px;
+.footer-grid p {
+    color:#aaa;
+    font-size:13px;
+    line-height:1.9;
 }
 
-.footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.footer-grid a {
+    display:block;
+    color:#aaa;
+    font-size:13px;
+    margin-bottom:10px;
 }
 
-.footer-links a {
-    color: #aaa;
-    font-size: 13px;
-}
-
-.footer-links a:hover {
-    color: white;
+.footer-grid a:hover {
+    color:#ff5965;
 }
 
 .footer-bottom {
-    border-top: 1px solid #303030;
-    padding-top: 20px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    color: #999;
-    font-size: 11px;
+    border-top:1px solid #303030;
+    padding-top:20px;
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    font-size:12px;
+    color:#999;
 }
 
-.developer-credit {
-    color: #ddd;
-    font-weight: 800;
-    letter-spacing: .5px;
+.footer-bottom strong {
+    color:#ff5965;
 }
 
 /* RESPONSIVE */
 
-@media(max-width: 1000px) {
-    nav {
-        gap: 13px;
+@media(max-width:1000px) {
+    .desktop-nav {
+        display:none;
     }
 
-    nav a {
-        font-size: 12px;
+    .menu-btn {
+        display:block;
     }
 
-    .header-actions {
-        gap: 6px;
+    .blog-layout {
+        grid-template-columns:1fr;
     }
 
-    .header-select {
-        max-width: 90px;
-        font-size: 11px;
+    .sidebar {
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:15px;
+    }
+
+    .footer-grid {
+        grid-template-columns:repeat(2,1fr);
     }
 }
 
-@media(max-width: 800px) {
-    .menu-toggle {
-        display: block;
-    }
-
-    nav {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        right: 0;
-        background: var(--card);
-        border-bottom: 1px solid var(--border);
-        padding: 20px 4%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 17px;
-    }
-
-    nav.open {
-        display: flex;
-    }
-
+@media(max-width:650px) {
     .header-inner {
-        gap: 10px;
+        height:65px;
     }
 
-    .brand-name {
-        font-size: 17px;
+    .brand {
+        font-size:18px;
     }
 
     .brand img {
-        width: 40px;
-        height: 40px;
+        width:37px;
+        height:37px;
     }
 
     .header-actions {
-        margin-left: auto;
+        gap:12px;
+    }
+
+    .page-hero {
+        padding:55px 0;
     }
 
     .featured-card {
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
     }
 
     .featured-image,
     .featured-image img {
-        min-height: 250px;
-        height: 250px;
+        min-height:230px;
+        height:230px;
     }
 
     .featured-content {
-        padding: 27px;
+        padding:25px;
+    }
+
+    .featured-content h3 {
+        font-size:22px;
     }
 
     .blog-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 540px) {
-    .header-select {
-        padding: 7px 5px;
-        max-width: 76px;
-    }
-
-    .header-actions {
-        gap: 5px;
-    }
-
-    .blog-hero {
-        padding: 65px 0;
-    }
-
-    .blog-hero p {
-        font-size: 14px;
-    }
-
-    .hero-search button {
-        padding: 10px 13px;
-    }
-
-    .section {
-        padding: 45px 0;
-    }
-
-    .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .blog-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
     }
 
     .blog-card-image {
-        height: 220px;
+        height:220px;
+    }
+
+    .sidebar {
+        grid-template-columns:1fr;
     }
 
     .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 25px 15px;
+        grid-template-columns:1fr 1fr;
+        gap:25px 15px;
     }
 
-    .footer-about {
-        max-width: 100%;
+    .footer-grid > div:first-child {
+        grid-column:1/-1;
     }
 
     .footer-bottom {
-        flex-direction: column;
+        flex-direction:column;
+        text-align:center;
     }
-}
-
-[dir="rtl"] {
-    direction: rtl;
-    text-align: right;
-}
-
-[dir="rtl"] .article-meta,
-[dir="rtl"] .blog-card-footer {
-    flex-direction: row-reverse;
-}
-
-[dir="rtl"] .featured-content {
-    align-items: flex-start;
 }
 </style>
 </head>
@@ -734,1065 +722,910 @@ footer h4 {
 
         <a href="index.html" class="brand">
             <img src="D5F4AEFF-E655-4BDB-A114-BF5AAE8E7A1D.png" alt="Foster Gaming Logo">
-            <div class="brand-name">FOSTER <span>GAMING</span></div>
+            Foster <span>Gaming</span>
         </a>
 
-        <nav id="mainNav">
-            <a href="index.html" data-i18n="home">Home</a>
-            <a href="accounts.html" data-i18n="accounts">Available Accounts</a>
-            <a href="blog.html" class="active" data-i18n="blog">Blog</a>
-            <a href="about.html" data-i18n="about">About</a>
-            <a href="contact.html" data-i18n="contact">Contact</a>
-            <a href="reviews.html" data-i18n="reviews">Reviews</a>
+        <nav class="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="accounts.html">Accounts</a>
+            <a href="blog.html" class="active">Blog</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="reviews.html">Reviews</a>
         </nav>
 
         <div class="header-actions">
 
-            <select class="header-select" id="languageSelect" aria-label="Select language">
-                <option value="en">EN</option>
-                <option value="es">ES</option>
-                <option value="fr">FR</option>
-                <option value="de">DE</option>
-                <option value="pt">PT</option>
-                <option value="ar">AR</option>
-                <option value="it">IT</option>
-                <option value="zh">中文</option>
-            </select>
-
-            <button class="icon-button" id="themeToggle" aria-label="Toggle theme">🌙</button>
-
-            <a href="cart.html" class="icon-button" aria-label="Shopping cart">
+            <a href="cart.html" class="icon-btn" aria-label="Shopping cart">
                 🛒
                 <span class="cart-count" id="cartCount">0</span>
             </a>
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-        </div>
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+                🌙
+            </button>
 
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+                ☰
+            </button>
+
+        </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+
+        <a href="index.html">Home</a>
+        <a href="accounts.html">Available Accounts</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="reviews.html">Customer Reviews</a>
+        <a href="cart.html">Shopping Cart</a>
+
+        <div class="drawer-controls">
+
+            <select id="languageSelector" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="pt">Português</option>
+                <option value="ar">العربية</option>
+                <option value="it">Italiano</option>
+                <option value="zh">中文</option>
+            </select>
+
+        </div>
     </div>
 </header>
 
 
-<!-- BLOG HERO -->
+<!-- PAGE HERO -->
 
-<section class="blog-hero">
-    <div class="container hero-content">
+<section class="page-hero">
 
-        <div class="eyebrow" data-i18n="heroEyebrow">Foster Gaming Journal</div>
+    <div class="container">
 
-        <h1 data-i18n="heroTitle">
-            Explore the World of <span>Pokémon GO</span>
-        </h1>
+        <span class="hero-label">FOSTER GAMING JOURNAL</span>
 
-        <p data-i18n="heroDescription">
-            Discover helpful guides, account tips, Pokémon GO updates and useful information for your gaming journey.
+        <h1>Explore Our <span>Gaming Blog</span></h1>
+
+        <p>
+            Discover Pokémon GO guides, account insights, gaming tips,
+            useful information and updates from Foster Gaming.
         </p>
 
-        <div class="hero-search">
-            <input
-                type="search"
-                id="blogSearch"
-                placeholder="Search articles..."
-                data-i18n-placeholder="searchPlaceholder"
-            >
-            <button type="button" id="searchButton" data-i18n="searchButton">Search</button>
-        </div>
-
     </div>
+
 </section>
 
 
 <!-- FEATURED ARTICLE -->
 
-<section class="section">
+<section class="featured-section">
+
     <div class="container">
 
         <div class="section-heading">
-            <div>
-                <div class="section-label" data-i18n="featuredLabel">Editor's Pick</div>
-                <h2 data-i18n="featuredHeading">Featured Article</h2>
-                <p data-i18n="featuredDescription">A useful read selected from the Foster Gaming journal.</p>
-            </div>
+            <h2>Featured <span>Article</span></h2>
         </div>
 
-        <article class="featured-card">
+        <div class="featured-card">
 
             <div class="featured-image">
-                <!-- DEMO IMAGE: Replace with your own public GitHub RAW image URL. -->
+
+                <!-- DEMO IMAGE URL: REPLACE WITH YOUR ACTUAL GITHUB RAW IMAGE -->
+
                 <img
-                    src="https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/featured-pokemon-go.jpg"
-                    alt="Pokémon GO featured article image"
-                    onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#292929,#8d202b)'"
+                    src="https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/featured-pokemon-go.jpeg"
+                    alt="Featured Pokémon GO article"
+                    onerror="this.style.opacity='.15'"
                 >
+
             </div>
 
             <div class="featured-content">
 
-                <span class="category" data-i18n="guidesCategory">Guides</span>
+                <span class="category-label">POKÉMON GO GUIDES</span>
 
-                <h3 data-i18n="featuredTitle">
-                    A Beginner's Guide to Getting More from Pokémon GO
+                <h3>
+                    Everything You Should Know Before Buying a Pokémon GO Account
                 </h3>
 
-                <p data-i18n="featuredText">
-                    Learn about important gameplay features, account progression and ways to make your Pokémon GO experience more enjoyable.
-                </p>
-
-                <div class="article-meta">
-                    <span>📅 <span data-i18n="featuredDate">November 29, 2026</span></span>
-                    <span>⏱ <span data-i18n="readingTime">5 min read</span></span>
+                <div class="post-meta">
+                    December 2026 &nbsp; • &nbsp; 6 min read
                 </div>
 
-                <a href="blog-post.html?id=FG-BLOG-001" class="read-button" data-i18n="readFeatured">
-                    Read Featured Article →
+                <p>
+                    Thinking about getting a Pokémon GO account?
+                    Learn what to check, how to compare different account
+                    levels and what information to consider before making
+                    your purchase.
+                </p>
+
+                <a href="blog-post.html?id=buying-pokemon-go-account" class="primary-btn">
+                    Read Full Article →
                 </a>
 
             </div>
 
-        </article>
+        </div>
 
     </div>
+
 </section>
 
 
-<!-- LATEST ARTICLES -->
+<!-- BLOG POSTS -->
 
-<section class="section" style="padding-top:10px;">
+<section class="blog-section">
+
     <div class="container">
 
         <div class="section-heading">
-            <div>
-                <div class="section-label" data-i18n="latestLabel">Stay Informed</div>
-                <h2 data-i18n="latestHeading">Latest Articles</h2>
-                <p data-i18n="latestDescription">Explore our latest guides, tips and gaming updates.</p>
-            </div>
+            <h2>Latest <span>Articles</span></h2>
         </div>
 
-        <div class="categories" id="categoryFilters">
+        <div class="blog-layout">
 
-            <button class="category-button active" data-category="all" data-i18n="allCategory">
-                All Articles
-            </button>
+            <main>
 
-            <button class="category-button" data-category="guides" data-i18n="guidesCategory">
-                Guides
-            </button>
+                <div class="blog-toolbar">
 
-            <button class="category-button" data-category="tips" data-i18n="tipsCategory">
-                Tips & Tricks
-            </button>
+                    <div class="search-box">
 
-            <button class="category-button" data-category="accounts" data-i18n="accountsCategory">
-                Account Information
-            </button>
+                        <input
+                            type="search"
+                            id="blogSearch"
+                            placeholder="Search articles..."
+                            aria-label="Search blog articles"
+                        >
 
-            <button class="category-button" data-category="news" data-i18n="newsCategory">
-                News & Updates
-            </button>
+                    </div>
 
-        </div>
+                    <select class="sort-select" id="sortPosts">
+                        <option value="latest">Latest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="az">A - Z</option>
+                    </select>
 
-
-        <div class="blog-grid" id="blogGrid">
-
-            <!-- ARTICLE 1 -->
-
-            <article
-                class="blog-card"
-                data-category="guides"
-                data-search="pokemon go beginner guide gameplay getting started"
-            >
-                <div class="blog-card-image">
-                    <!-- DEMO IMAGE: Replace with your own public GitHub RAW image URL. -->
-                    <img
-                        src="https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/beginner-guide.jpg"
-                        alt="Pokémon GO beginner guide"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#272727,#a52b36)'"
-                    >
                 </div>
 
-                <div class="blog-card-content">
-                    <span class="category" data-i18n="guidesCategory">Guides</span>
 
-                    <h3 data-i18n="article1Title">Getting Started with Pokémon GO</h3>
+                <div class="blog-grid" id="blogGrid"></div>
 
-                    <p data-i18n="article1Description">
-                        Understand the basics of Pokémon GO and learn about the features every player should know.
+                <div class="no-results" id="noResults">
+                    <h3>No articles found</h3>
+                    <p>Try searching with another keyword or category.</p>
+                </div>
+
+            </main>
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="sidebar">
+
+                <div class="sidebar-box">
+
+                    <h3>Blog Categories</h3>
+
+                    <ul class="category-list">
+
+                        <li>
+                            <button class="category-filter selected" data-category="all">
+                                All Articles
+                                <span>10</span>
+                            </button>
+                        </li>
+
+                        <li>
+                            <button class="category-filter" data-category="guides">
+                                Pokémon GO Guides
+                            </button>
+                        </li>
+
+                        <li>
+                            <button class="category-filter" data-category="accounts">
+                                Account Information
+                            </button>
+                        </li>
+
+                        <li>
+                            <button class="category-filter" data-category="tips">
+                                Gaming Tips
+                            </button>
+                        </li>
+
+                        <li>
+                            <button class="category-filter" data-category="news">
+                                Gaming News
+                            </button>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="sidebar-cta">
+
+                    <h3>Looking for a Pokémon GO Account?</h3>
+
+                    <p>
+                        Explore our available account collection
+                        and find an account that matches your preferences.
                     </p>
 
-                    <div class="blog-card-footer">
-                        <span>November 29, 2026</span>
-                        <a href="blog-post.html?id=FG-BLOG-001" data-i18n="readMore">Read More →</a>
-                    </div>
-                </div>
-            </article>
+                    <a href="accounts.html">
+                        Explore Accounts →
+                    </a>
 
-
-            <!-- ARTICLE 2 -->
-
-            <article
-                class="blog-card"
-                data-category="tips"
-                data-search="pokemon go tips tricks improve gameplay"
-            >
-                <div class="blog-card-image">
-                    <!-- DEMO IMAGE: Replace with your own public GitHub RAW image URL. -->
-                    <img
-                        src="https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/gameplay-tips.jpg"
-                        alt="Pokémon GO gameplay tips"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#183b31,#159447)'"
-                    >
                 </div>
 
-                <div class="blog-card-content">
-                    <span class="category" data-i18n="tipsCategory">Tips & Tricks</span>
-
-                    <h3 data-i18n="article2Title">Useful Tips for Pokémon GO Players</h3>
-
-                    <p data-i18n="article2Description">
-                        Explore practical gameplay tips that can help you enjoy your Pokémon GO experience.
-                    </p>
-
-                    <div class="blog-card-footer">
-                        <span>November 29, 2026</span>
-                        <a href="blog-post.html?id=FG-BLOG-002" data-i18n="readMore">Read More →</a>
-                    </div>
-                </div>
-            </article>
-
-
-            <!-- ARTICLE 3 -->
-
-            <article
-                class="blog-card"
-                data-category="accounts"
-                data-search="pokemon go account levels account progression"
-            >
-                <div class="blog-card-image">
-                    <!-- DEMO IMAGE: Replace with your own public GitHub RAW image URL. -->
-                    <img
-                        src="https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/account-levels.jpg"
-                        alt="Pokémon GO account progression"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#272727,#565656)'"
-                    >
-                </div>
-
-                <div class="blog-card-content">
-                    <span class="category" data-i18n="accountsCategory">Account Information</span>
-
-                    <h3 data-i18n="article3Title">Understanding Pokémon GO Account Levels</h3>
-
-                    <p data-i18n="article3Description">
-                        Learn what account levels represent and why progression matters to many Pokémon GO players.
-                    </p>
-
-                    <div class="blog-card-footer">
-                        <span>November 29, 2026</span>
-                        <a href="blog-post.html?id=FG-BLOG-003" data-i18n="readMore">Read More →</a>
-                    </div>
-                </div>
-            </article>
-
-
-            <!-- ARTICLE 4 -->
-
-            <article
-                class="blog-card"
-                data-category="guides"
-                data-search="pokemon go buying account safety checklist"
-            >
-                <div class="blog-card-image">
-                    <!-- DEMO IMAGE: Replace with your own public GitHub RAW image URL. -->
-                    <img
-                        src="https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/buying-guide.jpg"
-                        alt="Pokémon GO account buying guide"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#303030,#a52b36)'"
-                    >
-                </div>
-
-                <div class="blog-card-content">
-                    <span class="category" data-i18n="guidesCategory">Guides</span>
-
-                    <h3 data-i18n="article4Title">What to Consider Before Buying a Pokémon GO Account</h3>
-
-                    <p data-i18n="article4Description">
-                        Discover important things to check before choosing a Pokémon GO account from a seller.
-                    </p>
-
-                    <div class="blog-card-footer">
-                        <span>November 29, 2026</span>
-                        <a href="blog-post.html?id=FG-BLOG-004" data-i18n="readMore">Read More →</a>
-                    </div>
-                </div>
-            </article>
-
-
-            <!-- ARTICLE 5 -->
-
-            <article
-                class="blog-card"
-                data-category="news"
-                data-search="pokemon go news events updates announcements"
-            >
-                <div class="blog-card-image">
-                    <!-- DEMO IMAGE: Replace with your own public GitHub RAW image URL. -->
-                    <img
-                        src="https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/pokemon-go-updates.jpg"
-                        alt="Pokémon GO news and updates"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#28354c,#555)'"
-                    >
-                </div>
-
-                <div class="blog-card-content">
-                    <span class="category" data-i18n="newsCategory">News & Updates</span>
-
-                    <h3 data-i18n="article5Title">Keeping Up with Pokémon GO Updates</h3>
-
-                    <p data-i18n="article5Description">
-                        Find out why staying informed about game updates and announcements can be useful.
-                    </p>
-
-                    <div class="blog-card-footer">
-                        <span>November 29, 2026</span>
-                        <a href="blog-post.html?id=FG-BLOG-005" data-i18n="readMore">Read More →</a>
-                    </div>
-                </div>
-            </article>
-
-
-            <!-- ARTICLE 6 -->
-
-            <article
-                class="blog-card"
-                data-category="tips"
-                data-search="pokemon go account security protect account safety"
-            >
-                <div class="blog-card-image">
-                    <!-- DEMO IMAGE: Replace with your own public GitHub RAW image URL. -->
-                    <img
-                        src="https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/account-security.jpg"
-                        alt="Account security tips"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#183b31,#303030)'"
-                    >
-                </div>
-
-                <div class="blog-card-content">
-                    <span class="category" data-i18n="tipsCategory">Tips & Tricks</span>
-
-                    <h3 data-i18n="article6Title">Keeping Your Gaming Account Secure</h3>
-
-                    <p data-i18n="article6Description">
-                        Learn some general account security practices and ways to protect your login information.
-                    </p>
-
-                    <div class="blog-card-footer">
-                        <span>November 29, 2026</span>
-                        <a href="blog-post.html?id=FG-BLOG-006" data-i18n="readMore">Read More →</a>
-                    </div>
-                </div>
-            </article>
-
-
-            <div class="no-results" id="noResults" data-i18n="noResults">
-                No articles found. Try another search.
-            </div>
+            </aside>
 
         </div>
 
     </div>
+
 </section>
 
 
-<!-- NEWSLETTER / CONTACT CTA -->
+<!-- NEWSLETTER / CTA -->
 
-<section class="section" style="padding-top:0;">
-    <div class="container">
+<section class="container">
 
-        <div class="newsletter">
+    <div class="newsletter">
 
-            <h2 data-i18n="newsletterTitle">Stay Connected with Foster Gaming</h2>
+        <h2>Ready to Explore More?</h2>
 
-            <p data-i18n="newsletterDescription">
-                Have a question about our accounts or want to learn more about our services? Get in touch with our team.
-            </p>
+        <p>
+            Browse our Pokémon GO accounts and discover what
+            Foster Gaming has to offer.
+        </p>
 
-            <a href="contact.html" data-i18n="contactButton">Contact Foster Gaming</a>
-
-        </div>
+        <a href="accounts.html" class="primary-btn">
+            View Available Accounts →
+        </a>
 
     </div>
+
 </section>
 
 
 <!-- FOOTER -->
 
 <footer>
+
     <div class="container">
 
         <div class="footer-grid">
 
             <div>
-                <div class="footer-brand">FOSTER <span>GAMING</span></div>
 
-                <p class="footer-about" data-i18n="footerDescription">
-                    Your destination for premium Pokémon GO accounts, account swaps and gaming support.
+                <div class="footer-brand">
+                    <img src="D5F4AEFF-E655-4BDB-A114-BF5AAE8E7A1D.png" alt="Foster Gaming">
+                    Foster Gaming
+                </div>
+
+                <p>
+                    Foster Gaming provides premium Pokémon GO account
+                    buying and swapping services. Explore our account
+                    collection and enjoy a straightforward ordering process.
                 </p>
+
             </div>
 
-            <div>
-                <h4 data-i18n="quickLinks">Quick Links</h4>
 
-                <div class="footer-links">
-                    <a href="index.html" data-i18n="home">Home</a>
-                    <a href="accounts.html" data-i18n="accounts">Available Accounts</a>
-                    <a href="blog.html" data-i18n="blog">Blog</a>
-                    <a href="about.html" data-i18n="about">About Us</a>
-                </div>
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="accounts.html">Available Accounts</a>
+                <a href="blog.html">Our Blog</a>
+                <a href="about.html">About Us</a>
+                <a href="reviews.html">Customer Reviews</a>
+
             </div>
 
-            <div>
-                <h4 data-i18n="support">Support</h4>
 
-                <div class="footer-links">
-                    <a href="contact.html" data-i18n="contact">Contact</a>
-                    <a href="reviews.html" data-i18n="reviews">Customer Reviews</a>
-                    <a href="cart.html" data-i18n="cart">Shopping Cart</a>
-                    <a href="checkout.html" data-i18n="checkout">Checkout</a>
-                </div>
+            <div>
+
+                <h3>Account Levels</h3>
+
+                <a href="accounts.html?level=65">Level 65</a>
+                <a href="accounts.html?level=70">Level 70</a>
+                <a href="accounts.html?level=75">Level 75</a>
+                <a href="accounts.html?level=80">Level 80</a>
+
             </div>
 
-            <div>
-                <h4 data-i18n="connect">Connect With Us</h4>
 
-                <div class="footer-links">
-                    <a href="https://www.tiktok.com/@williamfoster83?_r=1&_t=ZS-9Bfmz8P26ce" target="_blank" rel="noopener noreferrer">TikTok 1</a>
-                    <a href="https://www.tiktok.com/@fostergames5?_r=1&_t=ZS-9Bfn20iFRp6" target="_blank" rel="noopener noreferrer">TikTok 2</a>
-                    <a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener noreferrer">Snapchat</a>
-                    <a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener noreferrer">Discord</a>
-                    <a href="mailto:harishwilliams010@gmail.com">Email Us</a>
-                </div>
+            <div>
+
+                <h3>Contact Us</h3>
+
+                <a href="mailto:harishwilliams010@gmail.com">
+                    Business Email
+                </a>
+
+                <a href="https://www.tiktok.com/@williamfoster83" target="_blank" rel="noopener">
+                    TikTok 1
+                </a>
+
+                <a href="https://www.tiktok.com/@fostergames5" target="_blank" rel="noopener">
+                    TikTok 2
+                </a>
+
+                <a href="https://snapchat.com/t/Ua0aZSS4" target="_blank" rel="noopener">
+                    Snapchat
+                </a>
+
+                <a href="https://discord.gg/VqVBngcg" target="_blank" rel="noopener">
+                    Discord
+                </a>
+
             </div>
 
         </div>
 
+
         <div class="footer-bottom">
-            <span>© <span id="year"></span> Foster Gaming. All rights reserved.</span>
-            <span class="developer-credit">Developed by BITBRIDGE TECHNOLOGIES INC</span>
+
+            <p>
+                © <span id="year"></span> Foster Gaming. All rights reserved.
+            </p>
+
+            <p>
+                Developed by <strong>BITBRIDGE TECHNOLOGIES INC</strong>
+            </p>
+
         </div>
 
     </div>
+
 </footer>
 
 
 <script>
 
-/* ==========================================
-   FOSTER GAMING BLOG
-   ========================================== */
+/* =========================================
+   WEBSITE SETTINGS
+========================================= */
 
-/* MOBILE MENU */
-
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
-
-menuToggle.addEventListener("click", () => {
-    mainNav.classList.toggle("open");
-    menuToggle.textContent = mainNav.classList.contains("open") ? "✕" : "☰";
-});
+const LANGUAGE_KEY = "foster_language";
+const THEME_KEY = "foster_theme";
+const CART_KEY = "foster_cart";
 
 
-/* THEME SWITCHER */
+/* =========================================
+   BLOG DATABASE
 
-const themeToggle = document.getElementById("themeToggle");
+   IMPORTANT:
+   Replace demo image URLs with actual
+   GitHub RAW image links when available.
+========================================= */
 
-function applyTheme(theme) {
-    document.body.classList.toggle("dark", theme === "dark");
-    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
-    localStorage.setItem("foster_theme", theme);
-}
+const BLOG_POSTS = [
 
-applyTheme(localStorage.getItem("foster_theme") || "light");
+    {
+        id:"buying-pokemon-go-account",
+        title:"Everything You Should Know Before Buying a Pokémon GO Account",
+        category:"guides",
+        categoryName:"Pokémon GO Guides",
+        date:"2026-12-01",
+        readTime:"6 min read",
+        description:"Learn what to check before purchasing a Pokémon GO account, including account level, available information and important considerations.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/buying-pokemon-go-account.jpeg"
+    },
 
-themeToggle.addEventListener("click", () => {
-    const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
-    applyTheme(newTheme);
-});
+    {
+        id:"understanding-account-levels",
+        title:"Understanding Pokémon GO Account Levels",
+        category:"accounts",
+        categoryName:"Account Information",
+        date:"2026-11-28",
+        readTime:"5 min read",
+        description:"Discover what account levels represent and how to compare different Pokémon GO account listings.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/account-levels.jpeg"
+    },
 
+    {
+        id:"pokemon-go-beginner-guide",
+        title:"A Beginner's Guide to Pokémon GO",
+        category:"guides",
+        categoryName:"Pokémon GO Guides",
+        date:"2026-11-25",
+        readTime:"7 min read",
+        description:"A simple introduction to Pokémon GO, its gameplay mechanics, exploration features and basic activities.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/beginner-guide.jpeg"
+    },
 
-/* CART COUNT */
+    {
+        id:"how-to-compare-accounts",
+        title:"How to Compare Pokémon GO Accounts Before Ordering",
+        category:"accounts",
+        categoryName:"Account Information",
+        date:"2026-11-22",
+        readTime:"5 min read",
+        description:"Understand the importance of comparing account previews, descriptions, levels and available information.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/compare-accounts.jpeg"
+    },
 
-function updateCartCount() {
-    let cart = [];
+    {
+        id:"pokemon-go-gameplay-tips",
+        title:"Useful Pokémon GO Gameplay Tips",
+        category:"tips",
+        categoryName:"Gaming Tips",
+        date:"2026-11-19",
+        readTime:"4 min read",
+        description:"Explore practical gameplay tips that can help players understand and enjoy different aspects of Pokémon GO.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/gameplay-tips.jpeg"
+    },
 
-    try {
-        cart = JSON.parse(localStorage.getItem("foster_cart")) || [];
-    } catch (error) {
-        cart = [];
+    {
+        id:"account-security",
+        title:"Important Account Security Considerations",
+        category:"tips",
+        categoryName:"Gaming Tips",
+        date:"2026-11-16",
+        readTime:"5 min read",
+        description:"Learn about account security, protecting login information and maintaining responsible account access.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/account-security.jpeg"
+    },
+
+    {
+        id:"pokemon-go-features",
+        title:"Exploring Different Pokémon GO Features",
+        category:"guides",
+        categoryName:"Pokémon GO Guides",
+        date:"2026-11-13",
+        readTime:"6 min read",
+        description:"An overview of interesting Pokémon GO features and activities that players can explore.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/game-features.jpeg"
+    },
+
+    {
+        id:"account-buying-checklist",
+        title:"Your Pokémon GO Account Buying Checklist",
+        category:"accounts",
+        categoryName:"Account Information",
+        date:"2026-11-10",
+        readTime:"4 min read",
+        description:"A useful checklist covering account descriptions, screenshots, communication and purchase considerations.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/buying-checklist.jpeg"
+    },
+
+    {
+        id:"pokemon-go-community",
+        title:"Why the Pokémon GO Community Matters",
+        category:"news",
+        categoryName:"Gaming News",
+        date:"2026-11-07",
+        readTime:"5 min read",
+        description:"Discover how the Pokémon GO community contributes to sharing information, experiences and gameplay knowledge.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/pokemon-community.jpeg"
+    },
+
+    {
+        id:"gaming-experience",
+        title:"Making the Most of Your Pokémon GO Experience",
+        category:"tips",
+        categoryName:"Gaming Tips",
+        date:"2026-11-04",
+        readTime:"5 min read",
+        description:"Explore ways to make your Pokémon GO experience more enjoyable through preparation, exploration and learning.",
+        image:"https://raw.githubusercontent.com/BitbridgeHQ/Foster-Gaming-Blog-Images/refs/heads/main/gaming-experience.jpeg"
     }
 
-    let count = 0;
-
-    if (Array.isArray(cart)) {
-        count = cart.reduce((total, item) => {
-            return total + (Number(item.quantity) || 1);
-        }, 0);
-    }
-
-    document.getElementById("cartCount").textContent = count;
-}
-
-updateCartCount();
+];
 
 
-/* BLOG SEARCH AND FILTER */
-
-const searchInput = document.getElementById("blogSearch");
-const searchButton = document.getElementById("searchButton");
-const categoryButtons = document.querySelectorAll(".category-button");
-const blogCards = document.querySelectorAll(".blog-card");
-const noResults = document.getElementById("noResults");
-
-let activeCategory = "all";
-
-function filterArticles() {
-
-    const searchTerm = searchInput.value.toLowerCase().trim();
-    let visibleCount = 0;
-
-    blogCards.forEach(card => {
-
-        const category = card.dataset.category;
-        const searchData = card.dataset.search.toLowerCase();
-        const title = card.querySelector("h3").textContent.toLowerCase();
-        const description = card.querySelector("p").textContent.toLowerCase();
-
-        const matchesCategory =
-            activeCategory === "all" || category === activeCategory;
-
-        const matchesSearch =
-            !searchTerm ||
-            searchData.includes(searchTerm) ||
-            title.includes(searchTerm) ||
-            description.includes(searchTerm);
-
-        if (matchesCategory && matchesSearch) {
-            card.style.display = "";
-            visibleCount++;
-        } else {
-            card.style.display = "none";
-        }
-
-    });
-
-    noResults.style.display = visibleCount === 0 ? "block" : "none";
-}
-
-categoryButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        categoryButtons.forEach(item => item.classList.remove("active"));
-
-        button.classList.add("active");
-
-        activeCategory = button.dataset.category;
-
-        filterArticles();
-
-    });
-
-});
-
-searchInput.addEventListener("input", filterArticles);
-searchButton.addEventListener("click", filterArticles);
-
-
-/* LANGUAGE SELECTOR */
+/* =========================================
+   LANGUAGE TRANSLATIONS
+========================================= */
 
 const translations = {
 
-    en: {
-        home: "Home",
-        accounts: "Available Accounts",
-        blog: "Blog",
-        about: "About",
-        contact: "Contact",
-        reviews: "Reviews",
-        heroEyebrow: "Foster Gaming Journal",
-        heroTitle: 'Explore the World of <span>Pokémon GO</span>',
-        heroDescription: "Discover helpful guides, account tips, Pokémon GO updates and useful information for your gaming journey.",
-        searchPlaceholder: "Search articles...",
-        searchButton: "Search",
-        featuredLabel: "Editor's Pick",
-        featuredHeading: "Featured Article",
-        featuredDescription: "A useful read selected from the Foster Gaming journal.",
-        guidesCategory: "Guides",
-        featuredTitle: "A Beginner's Guide to Getting More from Pokémon GO",
-        featuredText: "Learn about important gameplay features, account progression and ways to make your Pokémon GO experience more enjoyable.",
-        featuredDate: "November 29, 2026",
-        readingTime: "5 min read",
-        readFeatured: "Read Featured Article →",
-        latestLabel: "Stay Informed",
-        latestHeading: "Latest Articles",
-        latestDescription: "Explore our latest guides, tips and gaming updates.",
-        allCategory: "All Articles",
-        tipsCategory: "Tips & Tricks",
-        accountsCategory: "Account Information",
-        newsCategory: "News & Updates",
-        article1Title: "Getting Started with Pokémon GO",
-        article1Description: "Understand the basics of Pokémon GO and learn about the features every player should know.",
-        article2Title: "Useful Tips for Pokémon GO Players",
-        article2Description: "Explore practical gameplay tips that can help you enjoy your Pokémon GO experience.",
-        article3Title: "Understanding Pokémon GO Account Levels",
-        article3Description: "Learn what account levels represent and why progression matters to many Pokémon GO players.",
-        article4Title: "What to Consider Before Buying a Pokémon GO Account",
-        article4Description: "Discover important things to check before choosing a Pokémon GO account from a seller.",
-        article5Title: "Keeping Up with Pokémon GO Updates",
-        article5Description: "Find out why staying informed about game updates and announcements can be useful.",
-        article6Title: "Keeping Your Gaming Account Secure",
-        article6Description: "Learn some general account security practices and ways to protect your login information.",
-        readMore: "Read More →",
-        noResults: "No articles found. Try another search.",
-        newsletterTitle: "Stay Connected with Foster Gaming",
-        newsletterDescription: "Have a question about our accounts or want to learn more about our services? Get in touch with our team.",
-        contactButton: "Contact Foster Gaming",
-        footerDescription: "Your destination for premium Pokémon GO accounts, account swaps and gaming support.",
-        quickLinks: "Quick Links",
-        support: "Support",
-        connect: "Connect With Us",
-        cart: "Shopping Cart",
-        checkout: "Checkout"
+    en:{
+        home:"Home",
+        accounts:"Available Accounts",
+        blog:"Blog",
+        about:"About Us",
+        contact:"Contact",
+        reviews:"Customer Reviews",
+        search:"Search articles...",
+        latest:"Latest Articles",
+        featured:"Featured Article",
+        read:"Read More",
+        noResults:"No articles found",
+        explore:"Explore Our Gaming Blog"
     },
 
-    es: {
-        home: "Inicio",
-        accounts: "Cuentas disponibles",
-        blog: "Blog",
-        about: "Nosotros",
-        contact: "Contacto",
-        reviews: "Reseñas",
-        heroEyebrow: "Revista Foster Gaming",
-        heroTitle: 'Explora el mundo de <span>Pokémon GO</span>',
-        heroDescription: "Descubre guías, consejos sobre cuentas, novedades de Pokémon GO e información útil para tu experiencia de juego.",
-        searchPlaceholder: "Buscar artículos...",
-        searchButton: "Buscar",
-        featuredLabel: "Selección del editor",
-        featuredHeading: "Artículo destacado",
-        featuredDescription: "Una lectura útil seleccionada de Foster Gaming.",
-        guidesCategory: "Guías",
-        featuredTitle: "Guía para principiantes de Pokémon GO",
-        featuredText: "Conoce las funciones importantes del juego y aprende sobre la progresión de las cuentas.",
-        featuredDate: "29 de noviembre de 2026",
-        readingTime: "5 min de lectura",
-        readFeatured: "Leer artículo →",
-        latestLabel: "Mantente informado",
-        latestHeading: "Últimos artículos",
-        latestDescription: "Explora nuestras guías, consejos y novedades.",
-        allCategory: "Todos",
-        tipsCategory: "Consejos",
-        accountsCategory: "Información de cuentas",
-        newsCategory: "Noticias",
-        article1Title: "Cómo empezar en Pokémon GO",
-        article1Description: "Comprende los fundamentos de Pokémon GO y sus funciones principales.",
-        article2Title: "Consejos útiles para jugadores",
-        article2Description: "Descubre consejos prácticos para disfrutar de Pokémon GO.",
-        article3Title: "Niveles de cuenta de Pokémon GO",
-        article3Description: "Aprende qué representan los niveles de cuenta y por qué importa la progresión.",
-        article4Title: "Qué considerar antes de comprar una cuenta",
-        article4Description: "Descubre qué debes comprobar antes de elegir una cuenta.",
-        article5Title: "Mantente al día con Pokémon GO",
-        article5Description: "Descubre por qué es útil conocer las actualizaciones del juego.",
-        article6Title: "Cómo proteger tu cuenta de juego",
-        article6Description: "Aprende prácticas generales para proteger tu información de acceso.",
-        readMore: "Leer más →",
-        noResults: "No se encontraron artículos.",
-        newsletterTitle: "Mantente conectado con Foster Gaming",
-        newsletterDescription: "¿Tienes preguntas sobre nuestras cuentas o servicios? Ponte en contacto con nuestro equipo.",
-        contactButton: "Contactar con Foster Gaming",
-        footerDescription: "Tu destino para cuentas prémium de Pokémon GO, intercambios y asistencia.",
-        quickLinks: "Enlaces rápidos",
-        support: "Ayuda",
-        connect: "Conéctate",
-        cart: "Carrito",
-        checkout: "Pago"
+    es:{
+        home:"Inicio",
+        accounts:"Cuentas disponibles",
+        blog:"Blog",
+        about:"Sobre nosotros",
+        contact:"Contacto",
+        reviews:"Opiniones",
+        search:"Buscar artículos...",
+        latest:"Últimos artículos",
+        featured:"Artículo destacado",
+        read:"Leer más",
+        noResults:"No se encontraron artículos",
+        explore:"Explora nuestro blog"
     },
 
-    fr: {
-        home: "Accueil",
-        accounts: "Comptes disponibles",
-        blog: "Blog",
-        about: "À propos",
-        contact: "Contact",
-        reviews: "Avis",
-        heroEyebrow: "Journal Foster Gaming",
-        heroTitle: 'Explorez le monde de <span>Pokémon GO</span>',
-        heroDescription: "Découvrez des guides, des conseils sur les comptes et les actualités Pokémon GO.",
-        searchPlaceholder: "Rechercher des articles...",
-        searchButton: "Rechercher",
-        featuredLabel: "Choix de la rédaction",
-        featuredHeading: "Article à la une",
-        featuredDescription: "Un article utile sélectionné par Foster Gaming.",
-        guidesCategory: "Guides",
-        featuredTitle: "Guide pour débuter sur Pokémon GO",
-        featuredText: "Découvrez les fonctionnalités importantes du jeu et la progression des comptes.",
-        featuredDate: "29 novembre 2026",
-        readingTime: "5 min de lecture",
-        readFeatured: "Lire l'article →",
-        latestLabel: "Restez informé",
-        latestHeading: "Derniers articles",
-        latestDescription: "Découvrez nos guides, conseils et actualités.",
-        allCategory: "Tous les articles",
-        tipsCategory: "Conseils",
-        accountsCategory: "Informations sur les comptes",
-        newsCategory: "Actualités",
-        article1Title: "Bien débuter sur Pokémon GO",
-        article1Description: "Découvrez les bases de Pokémon GO et ses principales fonctionnalités.",
-        article2Title: "Conseils utiles pour les joueurs",
-        article2Description: "Découvrez des conseils pratiques pour profiter de Pokémon GO.",
-        article3Title: "Comprendre les niveaux de compte",
-        article3Description: "Découvrez ce que représentent les niveaux de compte.",
-        article4Title: "Avant d'acheter un compte Pokémon GO",
-        article4Description: "Découvrez les éléments à vérifier avant de choisir un compte.",
-        article5Title: "Suivre les actualités Pokémon GO",
-        article5Description: "Découvrez pourquoi il est utile de suivre les mises à jour.",
-        article6Title: "Protéger votre compte de jeu",
-        article6Description: "Apprenez les bonnes pratiques pour protéger vos informations.",
-        readMore: "Lire la suite →",
-        noResults: "Aucun article trouvé.",
-        newsletterTitle: "Restez connecté avec Foster Gaming",
-        newsletterDescription: "Des questions sur nos comptes ou nos services ? Contactez notre équipe.",
-        contactButton: "Contacter Foster Gaming",
-        footerDescription: "Votre destination pour les comptes Pokémon GO premium et l'assistance.",
-        quickLinks: "Liens rapides",
-        support: "Assistance",
-        connect: "Nous suivre",
-        cart: "Panier",
-        checkout: "Paiement"
+    fr:{
+        home:"Accueil",
+        accounts:"Comptes disponibles",
+        blog:"Blog",
+        about:"À propos",
+        contact:"Contact",
+        reviews:"Avis clients",
+        search:"Rechercher des articles...",
+        latest:"Derniers articles",
+        featured:"Article à la une",
+        read:"Lire la suite",
+        noResults:"Aucun article trouvé",
+        explore:"Explorez notre blog"
     },
 
-    de: {
-        home: "Startseite",
-        accounts: "Verfügbare Konten",
-        blog: "Blog",
-        about: "Über uns",
-        contact: "Kontakt",
-        reviews: "Bewertungen",
-        heroEyebrow: "Foster Gaming Journal",
-        heroTitle: 'Entdecke die Welt von <span>Pokémon GO</span>',
-        heroDescription: "Entdecke hilfreiche Anleitungen, Kontotipps und Pokémon GO-Neuigkeiten.",
-        searchPlaceholder: "Artikel suchen...",
-        searchButton: "Suchen",
-        featuredLabel: "Empfehlung",
-        featuredHeading: "Empfohlener Artikel",
-        featuredDescription: "Ein hilfreicher Beitrag aus dem Foster Gaming Journal.",
-        guidesCategory: "Anleitungen",
-        featuredTitle: "Einsteigerleitfaden für Pokémon GO",
-        featuredText: "Lerne wichtige Spielfunktionen und die Entwicklung von Konten kennen.",
-        featuredDate: "29. November 2026",
-        readingTime: "5 Min. Lesezeit",
-        readFeatured: "Artikel lesen →",
-        latestLabel: "Bleib informiert",
-        latestHeading: "Neueste Artikel",
-        latestDescription: "Entdecke unsere neuesten Anleitungen und Tipps.",
-        allCategory: "Alle Artikel",
-        tipsCategory: "Tipps & Tricks",
-        accountsCategory: "Kontoinformationen",
-        newsCategory: "Neuigkeiten",
-        article1Title: "Pokémon GO: Erste Schritte",
-        article1Description: "Lerne die Grundlagen und wichtigen Funktionen von Pokémon GO kennen.",
-        article2Title: "Nützliche Tipps für Pokémon GO-Spieler",
-        article2Description: "Praktische Tipps für dein Pokémon GO-Erlebnis.",
-        article3Title: "Pokémon GO-Kontostufen verstehen",
-        article3Description: "Erfahre, was Kontostufen bedeuten und warum Fortschritt wichtig ist.",
-        article4Title: "Vor dem Kauf eines Pokémon GO-Kontos",
-        article4Description: "Wichtige Punkte, die du vor dem Kauf prüfen solltest.",
-        article5Title: "Pokémon GO-Neuigkeiten verfolgen",
-        article5Description: "Warum es hilfreich ist, über Spielupdates informiert zu bleiben.",
-        article6Title: "Dein Spielkonto schützen",
-        article6Description: "Allgemeine Tipps zum Schutz deiner Zugangsdaten.",
-        readMore: "Weiterlesen →",
-        noResults: "Keine Artikel gefunden.",
-        newsletterTitle: "Bleib mit Foster Gaming verbunden",
-        newsletterDescription: "Fragen zu unseren Konten oder Dienstleistungen? Kontaktiere unser Team.",
-        contactButton: "Foster Gaming kontaktieren",
-        footerDescription: "Deine Anlaufstelle für Premium-Pokémon-GO-Konten und Unterstützung.",
-        quickLinks: "Direktlinks",
-        support: "Support",
-        connect: "Verbinde dich",
-        cart: "Warenkorb",
-        checkout: "Kasse"
+    de:{
+        home:"Startseite",
+        accounts:"Verfügbare Konten",
+        blog:"Blog",
+        about:"Über uns",
+        contact:"Kontakt",
+        reviews:"Kundenbewertungen",
+        search:"Artikel suchen...",
+        latest:"Neueste Artikel",
+        featured:"Empfohlener Artikel",
+        read:"Weiterlesen",
+        noResults:"Keine Artikel gefunden",
+        explore:"Entdecke unseren Gaming-Blog"
     },
 
-    pt: {
-        home: "Início",
-        accounts: "Contas disponíveis",
-        blog: "Blog",
-        about: "Sobre",
-        contact: "Contato",
-        reviews: "Avaliações",
-        heroEyebrow: "Revista Foster Gaming",
-        heroTitle: 'Explore o mundo de <span>Pokémon GO</span>',
-        heroDescription: "Descubra guias, dicas de contas e novidades de Pokémon GO.",
-        searchPlaceholder: "Pesquisar artigos...",
-        searchButton: "Pesquisar",
-        featuredLabel: "Destaque",
-        featuredHeading: "Artigo em destaque",
-        featuredDescription: "Uma leitura útil selecionada pela Foster Gaming.",
-        guidesCategory: "Guias",
-        featuredTitle: "Guia para iniciantes em Pokémon GO",
-        featuredText: "Conheça recursos importantes do jogo e a evolução das contas.",
-        featuredDate: "29 de novembro de 2026",
-        readingTime: "5 min de leitura",
-        readFeatured: "Ler artigo →",
-        latestLabel: "Fique informado",
-        latestHeading: "Artigos recentes",
-        latestDescription: "Explore nossos guias, dicas e atualizações.",
-        allCategory: "Todos os artigos",
-        tipsCategory: "Dicas",
-        accountsCategory: "Informações de contas",
-        newsCategory: "Notícias",
-        article1Title: "Começando no Pokémon GO",
-        article1Description: "Entenda os fundamentos e os principais recursos de Pokémon GO.",
-        article2Title: "Dicas úteis para jogadores",
-        article2Description: "Dicas práticas para aproveitar sua experiência em Pokémon GO.",
-        article3Title: "Entendendo os níveis das contas",
-        article3Description: "Saiba o que os níveis representam e por que a progressão importa.",
-        article4Title: "O que considerar antes de comprar uma conta",
-        article4Description: "Descubra o que verificar antes de escolher uma conta.",
-        article5Title: "Acompanhe as atualizações de Pokémon GO",
-        article5Description: "Entenda por que acompanhar as atualizações é importante.",
-        article6Title: "Proteja sua conta de jogo",
-        article6Description: "Aprenda práticas gerais para proteger suas informações.",
-        readMore: "Leia mais →",
-        noResults: "Nenhum artigo encontrado.",
-        newsletterTitle: "Fique conectado com a Foster Gaming",
-        newsletterDescription: "Tem dúvidas sobre nossas contas ou serviços? Entre em contato.",
-        contactButton: "Fale com a Foster Gaming",
-        footerDescription: "Seu destino para contas premium de Pokémon GO e suporte.",
-        quickLinks: "Links rápidos",
-        support: "Suporte",
-        connect: "Conecte-se",
-        cart: "Carrinho",
-        checkout: "Finalizar compra"
+    pt:{
+        home:"Início",
+        accounts:"Contas disponíveis",
+        blog:"Blog",
+        about:"Sobre nós",
+        contact:"Contato",
+        reviews:"Avaliações",
+        search:"Pesquisar artigos...",
+        latest:"Artigos recentes",
+        featured:"Artigo em destaque",
+        read:"Leia mais",
+        noResults:"Nenhum artigo encontrado",
+        explore:"Explore nosso blog"
     },
 
-    ar: {
-        home: "الرئيسية",
-        accounts: "الحسابات المتاحة",
-        blog: "المدونة",
-        about: "من نحن",
-        contact: "اتصل بنا",
-        reviews: "التقييمات",
-        heroEyebrow: "مجلة فوستر جيمينج",
-        heroTitle: 'اكتشف عالم <span>Pokémon GO</span>',
-        heroDescription: "اكتشف الأدلة والنصائح ومعلومات حسابات Pokémon GO.",
-        searchPlaceholder: "ابحث عن المقالات...",
-        searchButton: "بحث",
-        featuredLabel: "اختيار المحرر",
-        featuredHeading: "مقال مميز",
-        featuredDescription: "مقال مفيد من مجلة فوستر جيمينج.",
-        guidesCategory: "أدلة",
-        featuredTitle: "دليل المبتدئين للعبة Pokémon GO",
-        featuredText: "تعرف على ميزات اللعبة المهمة وتطور الحسابات.",
-        featuredDate: "29 نوفمبر 2026",
-        readingTime: "5 دقائق للقراءة",
-        readFeatured: "اقرأ المقال ←",
-        latestLabel: "ابق على اطلاع",
-        latestHeading: "أحدث المقالات",
-        latestDescription: "استكشف أحدث الأدلة والنصائح والتحديثات.",
-        allCategory: "جميع المقالات",
-        tipsCategory: "نصائح وحيل",
-        accountsCategory: "معلومات الحسابات",
-        newsCategory: "الأخبار والتحديثات",
-        article1Title: "البدء في Pokémon GO",
-        article1Description: "تعرف على أساسيات اللعبة والميزات المهمة.",
-        article2Title: "نصائح مفيدة للاعبين",
-        article2Description: "اكتشف نصائح عملية للاستمتاع باللعبة.",
-        article3Title: "فهم مستويات حسابات Pokémon GO",
-        article3Description: "تعرف على معنى مستويات الحساب وأهمية التقدم.",
-        article4Title: "ما يجب مراعاته قبل شراء حساب",
-        article4Description: "تعرف على الأمور التي يجب التحقق منها قبل اختيار الحساب.",
-        article5Title: "متابعة تحديثات Pokémon GO",
-        article5Description: "تعرف على أهمية متابعة تحديثات اللعبة.",
-        article6Title: "حماية حساب الألعاب الخاص بك",
-        article6Description: "تعلم ممارسات عامة لحماية معلومات تسجيل الدخول.",
-        readMore: "اقرأ المزيد ←",
-        noResults: "لم يتم العثور على مقالات.",
-        newsletterTitle: "ابق على تواصل مع فوستر جيمينج",
-        newsletterDescription: "هل لديك سؤال حول حساباتنا أو خدماتنا؟ تواصل مع فريقنا.",
-        contactButton: "اتصل بفوستر جيمينج",
-        footerDescription: "وجهتك لحسابات Pokémon GO المميزة والدعم.",
-        quickLinks: "روابط سريعة",
-        support: "الدعم",
-        connect: "تواصل معنا",
-        cart: "سلة التسوق",
-        checkout: "الدفع"
+    ar:{
+        home:"الرئيسية",
+        accounts:"الحسابات المتاحة",
+        blog:"المدونة",
+        about:"من نحن",
+        contact:"اتصل بنا",
+        reviews:"تقييمات العملاء",
+        search:"ابحث عن المقالات...",
+        latest:"أحدث المقالات",
+        featured:"المقال المميز",
+        read:"اقرأ المزيد",
+        noResults:"لم يتم العثور على مقالات",
+        explore:"استكشف مدونتنا"
     },
 
-    it: {
-        home: "Home",
-        accounts: "Account disponibili",
-        blog: "Blog",
-        about: "Chi siamo",
-        contact: "Contatti",
-        reviews: "Recensioni",
-        heroEyebrow: "Foster Gaming Journal",
-        heroTitle: 'Esplora il mondo di <span>Pokémon GO</span>',
-        heroDescription: "Scopri guide, consigli sugli account e aggiornamenti di Pokémon GO.",
-        searchPlaceholder: "Cerca articoli...",
-        searchButton: "Cerca",
-        featuredLabel: "Scelta della redazione",
-        featuredHeading: "Articolo in evidenza",
-        featuredDescription: "Una lettura utile selezionata da Foster Gaming.",
-        guidesCategory: "Guide",
-        featuredTitle: "Guida per principianti a Pokémon GO",
-        featuredText: "Scopri le funzioni importanti del gioco e la progressione degli account.",
-        featuredDate: "29 novembre 2026",
-        readingTime: "5 min di lettura",
-        readFeatured: "Leggi l'articolo →",
-        latestLabel: "Resta informato",
-        latestHeading: "Ultimi articoli",
-        latestDescription: "Esplora le nostre guide, i consigli e gli aggiornamenti.",
-        allCategory: "Tutti gli articoli",
-        tipsCategory: "Consigli",
-        accountsCategory: "Informazioni account",
-        newsCategory: "Novità",
-        article1Title: "Come iniziare con Pokémon GO",
-        article1Description: "Scopri le basi e le funzioni principali di Pokémon GO.",
-        article2Title: "Consigli utili per i giocatori",
-        article2Description: "Consigli pratici per goderti Pokémon GO.",
-        article3Title: "Capire i livelli degli account",
-        article3Description: "Scopri cosa rappresentano i livelli degli account.",
-        article4Title: "Cosa considerare prima di acquistare un account",
-        article4Description: "Scopri cosa controllare prima di scegliere un account.",
-        article5Title: "Resta aggiornato su Pokémon GO",
-        article5Description: "Scopri perché è utile seguire gli aggiornamenti del gioco.",
-        article6Title: "Proteggi il tuo account di gioco",
-        article6Description: "Scopri le pratiche generali per proteggere le tue credenziali.",
-        readMore: "Leggi di più →",
-        noResults: "Nessun articolo trovato.",
-        newsletterTitle: "Resta in contatto con Foster Gaming",
-        newsletterDescription: "Hai domande sui nostri account o servizi? Contatta il nostro team.",
-        contactButton: "Contatta Foster Gaming",
-        footerDescription: "La tua destinazione per account Pokémon GO premium e assistenza.",
-        quickLinks: "Link rapidi",
-        support: "Assistenza",
-        connect: "Seguici",
-        cart: "Carrello",
-        checkout: "Pagamento"
+    it:{
+        home:"Home",
+        accounts:"Account disponibili",
+        blog:"Blog",
+        about:"Chi siamo",
+        contact:"Contatti",
+        reviews:"Recensioni",
+        search:"Cerca articoli...",
+        latest:"Ultimi articoli",
+        featured:"Articolo in evidenza",
+        read:"Leggi di più",
+        noResults:"Nessun articolo trovato",
+        explore:"Esplora il nostro blog"
     },
 
-    zh: {
-        home: "首页",
-        accounts: "可用账号",
-        blog: "博客",
-        about: "关于我们",
-        contact: "联系我们",
-        reviews: "评价",
-        heroEyebrow: "Foster Gaming 博客",
-        heroTitle: '探索 <span>Pokémon GO</span> 的世界',
-        heroDescription: "发现实用指南、账号建议、Pokémon GO 新闻和游戏信息。",
-        searchPlaceholder: "搜索文章...",
-        searchButton: "搜索",
-        featuredLabel: "编辑推荐",
-        featuredHeading: "精选文章",
-        featuredDescription: "来自 Foster Gaming 的实用文章。",
-        guidesCategory: "指南",
-        featuredTitle: "Pokémon GO 新手指南",
-        featuredText: "了解重要的游戏功能和账号成长。",
-        featuredDate: "2026年11月29日",
-        readingTime: "5分钟阅读",
-        readFeatured: "阅读文章 →",
-        latestLabel: "了解最新资讯",
-        latestHeading: "最新文章",
-        latestDescription: "浏览我们的指南、技巧和游戏更新。",
-        allCategory: "全部文章",
-        tipsCategory: "技巧",
-        accountsCategory: "账号信息",
-        newsCategory: "新闻与更新",
-        article1Title: "开始体验 Pokémon GO",
-        article1Description: "了解 Pokémon GO 的基础知识和主要功能。",
-        article2Title: "玩家实用技巧",
-        article2Description: "探索让游戏体验更好的实用建议。",
-        article3Title: "了解 Pokémon GO 账号等级",
-        article3Description: "了解账号等级的含义以及成长的重要性。",
-        article4Title: "购买 Pokémon GO 账号前需要考虑什么",
-        article4Description: "了解选择账号前需要检查的重要事项。",
-        article5Title: "关注 Pokémon GO 更新",
-        article5Description: "了解关注游戏更新的重要性。",
-        article6Title: "保护你的游戏账号",
-        article6Description: "学习保护登录信息的一般安全方法。",
-        readMore: "阅读更多 →",
-        noResults: "没有找到文章。",
-        newsletterTitle: "与 Foster Gaming 保持联系",
-        newsletterDescription: "对我们的账号或服务有疑问？请联系我们的团队。",
-        contactButton: "联系 Foster Gaming",
-        footerDescription: "优质 Pokémon GO 账号、交换和游戏支持服务。",
-        quickLinks: "快速链接",
-        support: "支持",
-        connect: "关注我们",
-        cart: "购物车",
-        checkout: "结账"
+    zh:{
+        home:"首页",
+        accounts:"可用账号",
+        blog:"博客",
+        about:"关于我们",
+        contact:"联系我们",
+        reviews:"客户评价",
+        search:"搜索文章...",
+        latest:"最新文章",
+        featured:"精选文章",
+        read:"阅读更多",
+        noResults:"没有找到文章",
+        explore:"探索我们的游戏博客"
     }
 
 };
 
 
-function applyLanguage(language) {
+/* =========================================
+   CART COUNT
+========================================= */
 
-    const dictionary = translations[language] || translations.en;
+function updateCartCount() {
 
-    document.querySelectorAll("[data-i18n]").forEach(element => {
+    let cart = [];
 
-        const key = element.dataset.i18n;
+    try {
+        cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    } catch(error) {
+        cart = [];
+    }
 
-        if (dictionary[key]) {
-            element.innerHTML = dictionary[key];
-        }
+    let count = cart.reduce((total,item)=>{
+        return total + (Number(item.quantity) || 1);
+    },0);
 
-    });
+    document.getElementById("cartCount").textContent = count;
 
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-
-        const key = element.dataset.i18nPlaceholder;
-
-        if (dictionary[key]) {
-            element.placeholder = dictionary[key];
-        }
-
-    });
-
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-
-    document.getElementById("languageSelect").value = language;
-
-    localStorage.setItem("foster_language", language);
-
-    filterArticles();
 }
 
 
-const languageSelect = document.getElementById("languageSelect");
+/* =========================================
+   THEME MANAGEMENT
+========================================= */
 
-languageSelect.addEventListener("change", () => {
-    applyLanguage(languageSelect.value);
+function applyTheme() {
+
+    const theme = localStorage.getItem(THEME_KEY) || "light";
+
+    document.body.classList.toggle("dark",theme === "dark");
+
+    document.getElementById("themeToggle").textContent =
+        theme === "dark" ? "☀️" : "🌙";
+
+}
+
+document.getElementById("themeToggle").addEventListener("click",()=>{
+
+    const current = localStorage.getItem(THEME_KEY) || "light";
+
+    localStorage.setItem(
+        THEME_KEY,
+        current === "dark" ? "light" : "dark"
+    );
+
+    applyTheme();
+
 });
 
-const savedLanguage = localStorage.getItem("foster_language") || "en";
 
-applyLanguage(savedLanguage);
+/* =========================================
+   LANGUAGE MANAGEMENT
+========================================= */
+
+function applyLanguage() {
+
+    const language = localStorage.getItem(LANGUAGE_KEY) || "en";
+
+    const dictionary = translations[language] || translations.en;
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("languageSelector").value = language;
+
+    document.querySelectorAll(".desktop-nav a").forEach(link=>{
+
+        const href = link.getAttribute("href");
+
+        if(href === "index.html") link.textContent = dictionary.home;
+        if(href === "accounts.html") link.textContent = dictionary.accounts;
+        if(href === "blog.html") link.textContent = dictionary.blog;
+        if(href === "about.html") link.textContent = dictionary.about;
+        if(href === "contact.html") link.textContent = dictionary.contact;
+        if(href === "reviews.html") link.textContent = dictionary.reviews;
+
+    });
+
+    document.getElementById("blogSearch").placeholder = dictionary.search;
+
+}
+
+document.getElementById("languageSelector").addEventListener("change",function(){
+
+    localStorage.setItem(LANGUAGE_KEY,this.value);
+
+    applyLanguage();
+
+    renderBlog();
+
+});
 
 
-/* FOOTER YEAR */
+/* =========================================
+   BLOG RENDERING
+========================================= */
 
-document.getElementById("year").textContent = new Date().getFullYear();
+let activeCategory = "all";
+
+function renderBlog() {
+
+    const grid = document.getElementById("blogGrid");
+
+    const search = document.getElementById("blogSearch")
+        .value.toLowerCase().trim();
+
+    const sort = document.getElementById("sortPosts").value;
+
+    let posts = BLOG_POSTS.filter(post=>{
+
+        const matchesCategory =
+            activeCategory === "all" ||
+            post.category === activeCategory;
+
+        const matchesSearch =
+            post.title.toLowerCase().includes(search) ||
+            post.description.toLowerCase().includes(search) ||
+            post.categoryName.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+
+    if(sort === "latest") {
+        posts.sort((a,b)=>new Date(b.date)-new Date(a.date));
+    }
+
+    if(sort === "oldest") {
+        posts.sort((a,b)=>new Date(a.date)-new Date(b.date));
+    }
+
+    if(sort === "az") {
+        posts.sort((a,b)=>a.title.localeCompare(b.title));
+    }
+
+
+    grid.innerHTML = "";
+
+
+    posts.forEach(post=>{
+
+        const date = new Date(post.date + "T00:00:00");
+
+        const formattedDate = date.toLocaleDateString(
+            "en-US",
+            {
+                year:"numeric",
+                month:"short",
+                day:"numeric"
+            }
+        );
+
+        grid.innerHTML += `
+
+            <article class="blog-card">
+
+                <a href="blog-post.html?id=${encodeURIComponent(post.id)}">
+
+                    <div class="blog-card-image">
+
+                        <img
+                            src="${post.image}"
+                            alt="${post.title}"
+                            loading="lazy"
+                            onerror="this.style.opacity='.12'"
+                        >
+
+                    </div>
+
+                </a>
+
+                <div class="blog-card-content">
+
+                    <span class="category-label">
+                        ${post.categoryName}
+                    </span>
+
+                    <h3>${post.title}</h3>
+
+                    <div class="post-meta">
+                        ${formattedDate} &nbsp; • &nbsp; ${post.readTime}
+                    </div>
+
+                    <p>${post.description}</p>
+
+                    <a
+                        class="read-more"
+                        href="blog-post.html?id=${encodeURIComponent(post.id)}"
+                    >
+                        Read Article →
+                    </a>
+
+                </div>
+
+            </article>
+
+        `;
+
+    });
+
+
+    document.getElementById("noResults").style.display =
+        posts.length ? "none" : "block";
+
+}
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+document.getElementById("blogSearch").addEventListener("input",renderBlog);
+
+document.getElementById("sortPosts").addEventListener("change",renderBlog);
+
+
+/* =========================================
+   CATEGORY FILTERING
+========================================= */
+
+document.querySelectorAll(".category-filter").forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+        document.querySelectorAll(".category-filter").forEach(item=>{
+            item.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        activeCategory = button.dataset.category;
+
+        renderBlog();
+
+    });
+
+});
+
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+document.getElementById("menuBtn").addEventListener("click",()=>{
+
+    const drawer = document.getElementById("mobileDrawer");
+
+    drawer.classList.toggle("open");
+
+    document.getElementById("menuBtn").textContent =
+        drawer.classList.contains("open") ? "✕" : "☰";
+
+});
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+applyTheme();
+
+applyLanguage();
+
+updateCartCount();
+
+renderBlog();
 
 </script>
 
