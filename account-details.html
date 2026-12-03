@@ -837,6 +837,78 @@ makeAccount("FG015",76,repoImages("Level-76",[
 "IMG_3061.jpeg","IMG_3062.jpeg","IMG_3067.jpeg",
 "IMG_3069.jpeg","IMG_3070.jpeg","IMG_3071.jpeg"
 ])),
+/* =====================================
+   INDIVIDUAL ACCOUNT DESCRIPTIONS
+===================================== */
+
+const ACCOUNT_DESCRIPTIONS = {
+
+    FG001:
+    "Explore this Level 65 Pokémon GO account through its six screenshots. Take a closer look at the account details and available previews before making your purchase.",
+
+    FG002:
+    "Discover this Level 66 Pokémon GO account. Browse its dedicated screenshot collection to get a closer look at the account before placing your order.",
+
+    FG003:
+    "Take a closer look at this Level 67 Pokémon GO account. Six screenshots are available to help you review the account and make an informed purchasing decision.",
+
+    FG004:
+    "Looking for a Level 68 Pokémon GO account? Explore this listing's screenshot gallery and review its available account information before ordering.",
+
+    FG005:
+    "This Level 69 Pokémon GO account comes with six preview screenshots. Explore the gallery and examine the available account details before making your decision.",
+
+    FG006:
+    "Explore this Level 70 Pokémon GO account through its dedicated collection of six screenshots. Review the previews and account information before proceeding.",
+
+    FG007:
+    "Discover another Level 70 Pokémon GO account at Foster Gaming. Browse all six screenshots to get a closer look at this particular listing.",
+
+    FG008:
+    "Check out this Level 70 Pokémon GO account. Its six-image gallery provides an opportunity to inspect the account previews before placing an order.",
+
+    FG009:
+    "Explore this additional Level 70 Pokémon GO listing. Review its six screenshots and account details to decide whether this account meets your expectations.",
+
+    FG010:
+    "Discover this Level 71 Pokémon GO account. Take your time exploring its dedicated screenshot gallery and reviewing the available account information.",
+
+    FG011:
+    "This Level 72 Pokémon GO account is available for purchase. Browse its six screenshots and examine the account previews before proceeding to checkout.",
+
+    FG012:
+    "Explore our Level 73 Pokémon GO listing. Six dedicated screenshots are provided to give you a closer look at the account before purchasing.",
+
+    FG013:
+    "Take a look at this Level 74 Pokémon GO account. Explore its screenshot gallery, review the available previews and proceed when you're ready.",
+
+    FG014:
+    "Discover this Level 75 Pokémon GO account at Foster Gaming. Its six screenshots allow you to examine the listing before making your purchase decision.",
+
+    FG015:
+    "Explore this Level 76 Pokémon GO account through its dedicated image gallery. Review all six screenshots and the available account information before ordering.",
+
+    FG016:
+    "Discover this Level 77 Pokémon GO account. Browse its six account preview images and review the listing details before deciding to purchase.",
+
+    FG017:
+    "Explore this Level 80 Pokémon GO account. Take a closer look at its six screenshots and available account information before placing your order.",
+
+    FG018:
+    "Looking for a Level 80 Pokémon GO account? Check out this individual listing, explore its six-image gallery and review the account previews.",
+
+    FG019:
+    "Here is another Level 80 Pokémon GO account available at Foster Gaming. Browse its dedicated six-screenshot gallery and inspect the listing before ordering."
+
+};
+
+/* APPLY INDIVIDUAL DESCRIPTIONS */
+
+AVAILABLE_ACCOUNTS.forEach(account => {
+    if (ACCOUNT_DESCRIPTIONS[account.id]) {
+        account.description = ACCOUNT_DESCRIPTIONS[account.id];
+    }
+});
 // DEMO IMAGES: Replace with actual Level 77 screenshots later.
 makeAccount("FG016",77,demoImages("FG016")),
 makeAccount("FG017",80,repoImages("Level-80-one",[
